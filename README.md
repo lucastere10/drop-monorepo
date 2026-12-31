@@ -6,7 +6,7 @@ Monorepo: API Django (`apps/api`) + web Next.js (`apps/web`).
 
 ## Pré-requisitos
 
-- Docker + Docker Compose (Postgres local)
+- Acesso ao projeto `drop` no Neon, ou Docker para um Postgres local
 - [uv](https://docs.astral.sh/uv/) e Python 3.12
 - Node 20+ e [pnpm](https://pnpm.io/)
 - [make](https://www.gnu.org/software/make/) (Git Bash, scoop ou chocolatey). Sem make: `.\scripts\dev-up.ps1`
@@ -20,7 +20,7 @@ copy .env.example .env
 make dev
 ```
 
-Isso sobe o Postgres no Compose (`drop` / `drop` / `drop`), roda migrate e seed. Em **dois terminais**:
+Isso roda migrate e seed no banco do `DATABASE_URL`. Em **dois terminais**:
 
 ```text
 make api
@@ -31,9 +31,18 @@ make web
 - API: http://localhost:8000/health/
 - OpenAPI: http://localhost:8000/api/schema/swagger-ui/
 
-`DROP_ENV=local` (default): fila inline, email só no console, arquivos em `var/uploads/`. `DATABASE_URL` no `.env` é ignorado — o banco é o Compose.
+`DROP_ENV=local` (default): fila inline, email só no console, arquivos em `var/uploads/`. 
+### Bancos
 
-Sem make: `.\scripts\dev-up.ps1`. API+DB no Docker: `make up`. Inclui a web (imagem de produção): `make up-full`.
+| Ambiente | Banco | Onde fica o endereço |
+|---|---|---|
+| Local | Neon, branch `develop` | `DATABASE_URL` no `.env` |
+| Release (`drop.caldasdev.com.br`) | Neon, branch `homolog` | secret `drop-env` |
+| Testes | SQLite em memória | – |
+
+Para trabalhar sem internet, deixe o `DATABASE_URL` vazio e rode `make db` antes (Postgres no Docker). Não use **Reset from parent** na `homolog`: ele troca os dados dela pelos da `develop`.
+
+API+DB no Docker: `make up`. Inclui a web (imagem de produção): `make up-full`.
 
 ## Como testar
 
@@ -82,7 +91,8 @@ Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (l
 
 | Target | Ação |
 |--------|------|
-| `make dev` | Postgres + migrate + seed |
+| `make dev` | migrate + seed |
+| `make db` | Postgres local no Docker (opcional) |
 | `make api` / `make web` | API e Next no host |
 | `make test` | ruff + pytest |
 | `make up` / `make up-full` | stack Docker |

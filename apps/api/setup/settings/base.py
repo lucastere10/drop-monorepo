@@ -83,9 +83,10 @@ DATABASES = {
     }
 }
 
-# hml/prod: Neon (or any Postgres URL) from Secret Manager
+# Neon, one branch per environment: "develop" in the local .env, "homolog" in the drop-env
+# secret. Without it, the Postgres of docker-compose above.
 DATABASE_URL = os.getenv("DATABASE_URL", "")
-if DROP_ENV != "local" and DATABASE_URL:
+if DATABASE_URL:
     import urllib.parse as up
 
     u = up.urlparse(DATABASE_URL)

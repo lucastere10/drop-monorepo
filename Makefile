@@ -8,7 +8,7 @@ export DROP_ENV := local
 db:
 	$(COMPOSE) up -d --wait db
 
-migrate: db
+migrate:
 	cd $(API) && uv run python manage.py migrate
 
 seed: migrate
@@ -21,7 +21,7 @@ web:
 	cd $(WEB) && pnpm dev
 
 dev: seed
-	@echo "Postgres is up and migrated."
+	@echo "Database migrated and seeded."
 	@echo "In two terminals:"
 	@echo "  make api"
 	@echo "  make web"

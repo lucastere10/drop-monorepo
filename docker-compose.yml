@@ -25,6 +25,8 @@ services:
       - .env
     environment:
       DROP_ENV: local
+      # Empty: use the db service, and not the Neon branch of the .env.
+      DATABASE_URL: ""
       POSTGRES_HOST: db
       LOCAL_STORAGE_ROOT: /data/uploads
       ALLOWED_HOSTS: "*"
