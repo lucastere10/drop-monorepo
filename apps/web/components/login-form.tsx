@@ -7,8 +7,6 @@ import { Suspense, useEffect, useId, useRef, useState, type RefObject } from "re
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-type AuthMethod = "magic_link" | "google"
-
 const SHELL =
   "mx-auto flex min-h-svh w-full max-w-md flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-16 sm:pt-24 md:pt-28"
 
@@ -26,7 +24,7 @@ function rememberNext(next: string) {
 function readableMessage(message: unknown, fallback: string) {
   if (typeof message !== "string") return fallback
   const text = message.trim()
-  if (!text || text === "Falha ao enviar link." || text === "Google OAuth não configurado.") {
+  if (!text || text === "Falha ao enviar link.") {
     return fallback
   }
   return text
@@ -63,7 +61,6 @@ type LoginSuccessProps = Readonly<{
   email: string
   error: string
   devVerifyUrl: string
-  busy: boolean
   loading: boolean
   statusRef: RefObject<HTMLOutputElement | null>
   onResend: () => void
@@ -74,7 +71,6 @@ function LoginSuccess({
   email,
   error,
   devVerifyUrl,
-  busy,
   loading,
   statusRef,
   onResend,
@@ -97,117 +93,36 @@ function LoginSuccess({
           </Link>
         </p>
       ) : null}
-      <Button type="button" className={ACTION} disabled={busy} onClick={onResend}>
+      <Button type="button" className={ACTION} disabled={loading} onClick={onResend}>
         {loading ? "Enviando…" : "Reenviar link"}
       </Button>
-      <Button type="button" variant="ghost" className={ACTION} disabled={busy} onClick={onEdit}>
+      <Button type="button" variant="ghost" className={ACTION} disabled={loading} onClick={onEdit}>
         Corrigir e-mail
       </Button>
     </output>
   )
 }
 
-type LoginMethodsProps = Readonly<{
+type LoginFieldsProps = Readonly<{
   email: string
-  emailId: string
-  emailRef: RefObject<HTMLInputElement | null>
-  magicError: string
-  magicErrorId: string
-  googleError: string
-  googleErrorId: string
-  showMagic: boolean
-  showGoogle: boolean
-  noMethods: boolean
-  busy: boolean
+  error: string
   loading: boolean
-  googleLoading: boolean
+  emailRef: RefObject<HTMLInputElement | null>
   onEmail: (value: string) => void
-  onMagic: () => void
-  onGoogle: () => void
+  onSubmit: () => void
 }>
 
-function LoginMethods({
-  email,
-  emailId,
-  emailRef,
-  magicError,
-  magicErrorId,
-  googleError,
-  googleErrorId,
-  showMagic,
-  showGoogle,
-  noMethods,
-  busy,
-  loading,
-  googleLoading,
-  onEmail,
-  onMagic,
-  onGoogle,
-}: LoginMethodsProps) {
+function LoginFields({ email, error, loading, emailRef, onEmail, onSubmit }: LoginFieldsProps) {
+  const emailId = useId()
+  const errorId = useId()
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault()
-        onMagic()
+        onSubmit()
       }}
       className="mt-8 flex flex-col gap-4"
     >
-      {showMagic ? (
-        <MagicFields
-          email={email}
-          emailId={emailId}
-          emailRef={emailRef}
-          magicError={magicError}
-          magicErrorId={magicErrorId}
-          busy={busy}
-          loading={loading}
-          onEmail={onEmail}
-        />
-      ) : null}
-      {showMagic && showGoogle ? (
-        <p className="text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          ou
-        </p>
-      ) : null}
-      {showGoogle ? (
-        <GoogleFields
-          googleError={googleError}
-          googleErrorId={googleErrorId}
-          busy={busy}
-          googleLoading={googleLoading}
-          onGoogle={onGoogle}
-        />
-      ) : null}
-      {noMethods ? (
-        <output className="text-sm text-muted-foreground">Nenhum meio de login configurado.</output>
-      ) : null}
-    </form>
-  )
-}
-
-type MagicFieldsProps = Readonly<{
-  email: string
-  emailId: string
-  emailRef: RefObject<HTMLInputElement | null>
-  magicError: string
-  magicErrorId: string
-  busy: boolean
-  loading: boolean
-  onEmail: (value: string) => void
-}>
-
-function MagicFields({
-  email,
-  emailId,
-  emailRef,
-  magicError,
-  magicErrorId,
-  busy,
-  loading,
-  onEmail,
-}: MagicFieldsProps) {
-  return (
-    <>
       <label htmlFor={emailId} className="flex flex-col gap-2 text-sm">
         <span>E-mail</span>
         <input
@@ -222,85 +137,30 @@ function MagicFields({
           spellCheck={false}
           required
           value={email}
-          aria-invalid={magicError ? true : undefined}
-          aria-describedby={magicError ? magicErrorId : undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           onChange={(e) => onEmail(e.target.value)}
-          className={cn(FIELD, magicError ? "border-destructive" : "border-border")}
+          className={cn(FIELD, error ? "border-destructive" : "border-border")}
         />
       </label>
-      {magicError ? <FieldError id={magicErrorId}>{magicError}</FieldError> : null}
-      <Button type="submit" className={ACTION} disabled={busy}>
+      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      <Button type="submit" className={ACTION} disabled={loading}>
         {loading ? "Enviando…" : "Enviar link de acesso"}
       </Button>
-    </>
-  )
-}
-
-type GoogleFieldsProps = Readonly<{
-  googleError: string
-  googleErrorId: string
-  busy: boolean
-  googleLoading: boolean
-  onGoogle: () => void
-}>
-
-function GoogleFields({
-  googleError,
-  googleErrorId,
-  busy,
-  googleLoading,
-  onGoogle,
-}: GoogleFieldsProps) {
-  return (
-    <>
-      <Button
-        type="button"
-        variant="outline"
-        className={ACTION}
-        disabled={busy}
-        aria-describedby={googleError ? googleErrorId : undefined}
-        onClick={onGoogle}
-      >
-        {googleLoading ? "Abrindo o Google…" : "Continuar com Google"}
-      </Button>
-      {googleError ? <FieldError id={googleErrorId}>{googleError}</FieldError> : null}
-    </>
+    </form>
   )
 }
 
 function LoginFormInner() {
   const search = useSearchParams()
   const next = search.get("next") || "/dashboard"
-  const emailId = useId()
-  const magicErrorId = useId()
-  const googleErrorId = useId()
   const emailRef = useRef<HTMLInputElement>(null)
   const statusRef = useRef<HTMLOutputElement>(null)
   const [email, setEmail] = useState("")
   const [sent, setSent] = useState(false)
   const [devVerifyUrl, setDevVerifyUrl] = useState("")
-  const [magicError, setMagicError] = useState("")
-  const [googleError, setGoogleError] = useState("")
+  const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
-  const [googleLoading, setGoogleLoading] = useState(false)
-  const [methods, setMethods] = useState<AuthMethod[] | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch("/api/auth/methods")
-      .then((res) => res.json())
-      .then((data) => {
-        if (cancelled) return
-        const list = Array.isArray(data.methods) ? data.methods : ["magic_link"]
-        setMethods(list.filter((item: string) => item === "magic_link" || item === "google"))
-      })
-      .catch(() => {
-        if (!cancelled) setMethods(["magic_link"])
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   useEffect(() => {
     const saved = sessionStorage.getItem(PENDING_EMAIL_KEY)
@@ -313,14 +173,9 @@ function LoginFormInner() {
     if (sent) statusRef.current?.focus()
   }, [sent])
 
-  const methodsReady = methods !== null
-  const showMagic = !methodsReady || methods.includes("magic_link")
-  const showGoogle = methodsReady && methods.includes("google")
-  const busy = loading || googleLoading
-
   async function sendLink() {
     setLoading(true)
-    setMagicError("")
+    setError("")
     rememberNext(next)
     try {
       const res = await fetch("/api/auth/magic-link", {
@@ -330,7 +185,7 @@ function LoginFormInner() {
       })
       const data = res.status === 204 ? {} : await res.json().catch(() => ({}))
       if (!res.ok && res.status !== 204) {
-        setMagicError(
+        setError(
           readableMessage(data.message, "Não foi possível enviar o link. Confira o e-mail e tente de novo."),
         )
         return
@@ -339,41 +194,16 @@ function LoginFormInner() {
       sessionStorage.setItem(PENDING_EMAIL_KEY, email)
       setSent(true)
     } catch {
-      setMagicError("Sem conexão. Verifique a rede e tente de novo.")
+      setError("Sem conexão. Verifique a rede e tente de novo.")
     } finally {
       setLoading(false)
-    }
-  }
-
-  async function startGoogle() {
-    setGoogleLoading(true)
-    setGoogleError("")
-    rememberNext(next)
-    try {
-      const res = await fetch("/api/auth/google/start")
-      const data = await res.json().catch(() => ({}))
-      if (data.state) sessionStorage.setItem("google_oauth_state", data.state)
-      if (data.authorization_url) {
-        window.location.href = data.authorization_url
-        return
-      }
-      setGoogleError(
-        readableMessage(
-          data.message,
-          "Não foi possível abrir o Google. Tente de novo ou envie um link de acesso.",
-        ),
-      )
-      setGoogleLoading(false)
-    } catch {
-      setGoogleError("Sem conexão. Verifique a rede e tente de novo.")
-      setGoogleLoading(false)
     }
   }
 
   function editEmail() {
     sessionStorage.removeItem(PENDING_EMAIL_KEY)
     setSent(false)
-    setMagicError("")
+    setError("")
     requestAnimationFrame(() => emailRef.current?.focus())
   }
 
@@ -383,32 +213,21 @@ function LoginFormInner() {
       {sent ? (
         <LoginSuccess
           email={email}
-          error={magicError}
+          error={error}
           devVerifyUrl={devVerifyUrl}
-          busy={busy}
           loading={loading}
           statusRef={statusRef}
           onResend={() => void sendLink()}
           onEdit={editEmail}
         />
       ) : (
-        <LoginMethods
+        <LoginFields
           email={email}
-          emailId={emailId}
-          emailRef={emailRef}
-          magicError={magicError}
-          magicErrorId={magicErrorId}
-          googleError={googleError}
-          googleErrorId={googleErrorId}
-          showMagic={showMagic}
-          showGoogle={showGoogle}
-          noMethods={methodsReady && !showMagic && !showGoogle}
-          busy={busy}
+          error={error}
           loading={loading}
-          googleLoading={googleLoading}
+          emailRef={emailRef}
           onEmail={setEmail}
-          onMagic={() => void sendLink()}
-          onGoogle={() => void startGoogle()}
+          onSubmit={() => void sendLink()}
         />
       )}
     </div>

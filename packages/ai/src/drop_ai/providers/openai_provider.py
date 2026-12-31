@@ -2,9 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from openai import OpenAI
-
-from drop_ai.errors import classify_http_error
+from drop_ai.errors import REQUEST_TIMEOUT_SECONDS, classify_http_error
 from drop_ai.profiles import apply_max_tokens, filter_completion_kwargs
 from drop_ai.protocol import CompletionResult, Message
 
@@ -15,7 +13,11 @@ class OpenAIProvider:
     def __init__(self, api_key: str):
         if not api_key:
             raise ValueError("OpenAI API key is required")
-        self._client = OpenAI(api_key=api_key)
+        # Imported here: the SDK costs over a second, and most requests never call an LLM.
+        from openai import OpenAI
+
+        # LLMClient already retries and falls back; SDK retries would multiply the wait.
+        self._client = OpenAI(api_key=api_key, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=0)
 
     def complete(
         self,

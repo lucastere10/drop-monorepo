@@ -16,7 +16,6 @@ Monorepo: API Django (`apps/api`) + web Next.js (`apps/web`).
 ```powershell
 copy .env.example .env
 # OPENAI_API_KEY / GEMINI_API_KEY — necessários para overview, chat, insights
-# GOOGLE_OAUTH_* — opcional; sem as duas, o botão Google some do /login
 
 make dev
 ```
@@ -56,6 +55,28 @@ Web (em `apps/web`): `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 4. Com as keys de LLM no `.env`, gere overview, uma pergunta no chat e um insight.
 
 Para parar o Postgres: `make down`.
+
+## Produção
+
+Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (limpeza e créditos).
+
+- **Publicar:** envie uma branch `release/x.y.z`. O Cloud Build testa a configuração, migra o banco e publica.
+- **Secrets:** um só, `drop-env`, com o conteúdo de um `.env`. A API não sobe se faltar algum valor obrigatório. Para trocar um valor, baixe, edite, envie e apague o arquivo local:
+
+  ```bash
+  gcloud secrets versions access latest --secret=drop-env --out-file=.env.production
+  gcloud secrets versions add drop-env --data-file=.env.production
+  ```
+
+  O valor novo vale para as instâncias que subirem depois; publique de novo para trocar todas. Depois destrua a versão antiga, porque toda versão ativa é cobrada. Use aspas simples nos valores: `NOME='valor'`.
+- **Infra e alertas:** `infra/gcp/setup.sh` cria ou atualiza o acesso ao bucket, a fila, os gatilhos, as verificações de disponibilidade, os alertas por e-mail e o painel. Pode rodar de novo sem duplicar nada.
+
+  ```bash
+  ALERT_EMAIL=voce@exemplo.com WEB_BASE_URL=https://seu-site bash infra/gcp/setup.sh
+  ```
+
+- **Logs:** a API escreve uma linha JSON por evento. No Logs Explorer, filtre por `severity>=ERROR` ou por `jsonPayload.event` (`job.succeeded`, `job.retry`, `job.failed`, `job.abandoned`, `llm.complete`).
+- **Verificações:** `/health/live/` não usa o banco, para o Neon poder dormir. `/health/` testa o banco.
 
 ## Makefile
 

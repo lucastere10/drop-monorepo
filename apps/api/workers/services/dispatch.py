@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import logging
+
 from django.db import transaction
 
 from accounts.services.credits import debit
 from core.models import Analysis
 from workers.models import Job
+from workers.services.lifecycle import fail_job
 from workers.services.queue import get_queue
+
+logger = logging.getLogger(__name__)
 
 
 @transaction.atomic
@@ -30,10 +35,19 @@ def enqueue_job(
         debit(user, action=credit_action, reference_id=str(job.id))
         job.credits_debited = True
         job.save(update_fields=["credits_debited"])
-    job_id = str(job.id)
 
     def _dispatch():
-        get_queue().enqueue(Job.objects.get(pk=job_id))
+        try:
+            get_queue().enqueue(job)
+        except Exception:
+            # Already committed: without this the job waits forever and the credits are lost.
+            logger.exception(
+                "enqueue failed id=%s type=%s",
+                job.id,
+                job_type,
+                extra={"fields": {"event": "job.enqueue_failed", "job_type": job_type}},
+            )
+            fail_job(job.id, "Não foi possível iniciar o processamento. Tente de novo.")
 
     transaction.on_commit(_dispatch)
     return job

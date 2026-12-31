@@ -66,8 +66,9 @@ def test_resolve_chain_applies_code_fallbacks_and_dedupes():
     )
     chain = reg.resolve_chain("chat")
     assert [(c.provider, c.model) for c in chain] == [
-        ("openai", "gpt-4o-mini"),
+        ("openai", "gpt-5.6-luna"),
         ("gemini", "gemini-3.5-flash"),
+        ("openai", "gpt-4o-mini"),
     ]
     assert chain[0].max_tokens == 2048
     assert chain[1].max_tokens == 2048
@@ -185,7 +186,7 @@ def test_client_logs_primary_success(caplog):
     with caplog.at_level(logging.INFO, logger="drop_ai"):
         client.complete({"use": "chat", "messages": [{"role": "user", "content": "hi"}]})
     assert "provider=openai" in caplog.text
-    assert "model=gpt-4o-mini" in caplog.text
+    assert "model=gpt-5.6-luna" in caplog.text
     assert "fallback=false" in caplog.text
 
 

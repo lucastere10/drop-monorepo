@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from datetime import timedelta
 from pathlib import Path
 
@@ -8,6 +9,8 @@ from django.utils import timezone
 
 from core.models import Analysis, UploadedFile
 from core.services.storage import get_storage
+
+logger = logging.getLogger(__name__)
 
 
 def cleanup_expired_uploads(*, days: int = 30) -> int:
@@ -19,10 +22,7 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
     for analysis in expired.select_related("uploaded_file"):
         key = analysis.uploaded_file.storage_key
         analysis.delete()
-        try:
-            storage.delete(key)
-        except Exception:  # noqa: BLE001
-            pass
+        _delete_file(storage, key)
         deleted += 1
 
     cutoff = timezone.now() - timedelta(days=days)
@@ -32,18 +32,24 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
             continue
         if uf.analyses.exists() and uf.user_id is not None:
             continue
-        try:
-            storage.delete(uf.storage_key)
-        except Exception:  # noqa: BLE001
-            pass
+        _delete_file(storage, uf.storage_key)
         uf.delete()
         deleted += 1
 
     root = Path(settings.LOCAL_STORAGE_ROOT)
     if root.exists():
         keys = set(UploadedFile.objects.values_list("storage_key", flat=True))
+        # The folder is shared by all instances: a recent file may be an upload in progress.
+        recent = (timezone.now() - timedelta(days=1)).timestamp()
         for path in root.iterdir():
-            if path.is_file() and path.name not in keys:
+            if path.is_file() and path.name not in keys and path.stat().st_mtime < recent:
                 path.unlink(missing_ok=True)
 
     return deleted
+
+
+def _delete_file(storage, key: str) -> None:
+    try:
+        storage.delete(key)
+    except OSError:
+        logger.exception("could not delete upload")

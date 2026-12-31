@@ -14,7 +14,6 @@ from core.serializers import (
 )
 from core.services.claim import ClaimError, claim_anonymous_analysis
 from core.services.limits import RateLimited, check_ai_jobs, check_upload
-from core.services.pipeline import IngestError, create_analysis_from_upload
 from workers.services.dispatch import enqueue_job
 
 
@@ -59,7 +58,9 @@ class AnalysisListCreateView(APIView):
         return [IsAuthenticated()]
 
     def get(self, request):
-        qs = Analysis.objects.filter(user=request.user).order_by("-created_at")
+        # `summary` is a large JSON the list does not show.
+        fields = AnalysisListSerializer.Meta.fields
+        qs = Analysis.objects.filter(user=request.user).order_by("-created_at").only(*fields)
         return Response(AnalysisListSerializer(qs, many=True).data)
 
     def post(self, request):
@@ -77,6 +78,9 @@ class AnalysisListCreateView(APIView):
                 {"code": exc.code, "message": exc.message, "details": {}},
                 status=status.HTTP_429_TOO_MANY_REQUESTS,
             )
+        # Imported here: pandas is slow to load and only uploads need it in this module.
+        from core.services.pipeline import IngestError, create_analysis_from_upload
+
         try:
             analysis = create_analysis_from_upload(user=user, uploaded=uploaded)
         except IngestError as exc:

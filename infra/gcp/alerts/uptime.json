@@ -1,0 +1,29 @@
+{
+  "displayName": "Drop: fora do ar",
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "O endereço indicado não respondeu em 10 segundos para mais de uma região.\n\nVeja se houve um deploy recente. Para voltar à versão anterior: Cloud Run > serviço > Revisões > Gerenciar tráfego."
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "Falha em mais de uma região",
+      "conditionThreshold": {
+        "filter": "resource.type=\"uptime_url\" AND metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.labels.check_id=starts_with(\"drop-\")",
+        "aggregations": [
+          {
+            "alignmentPeriod": "600s",
+            "perSeriesAligner": "ALIGN_NEXT_OLDER",
+            "crossSeriesReducer": "REDUCE_COUNT_FALSE",
+            "groupByFields": ["resource.label.host"]
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 1,
+        "duration": "0s",
+        "trigger": { "count": 1 }
+      }
+    }
+  ],
+  "alertStrategy": { "autoClose": "1800s" }
+}

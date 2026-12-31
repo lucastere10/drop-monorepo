@@ -32,7 +32,8 @@ class LLMClient:
 
     def complete(self, req: CompletionRequest) -> CompletionResult:
         chain = self.registry.resolve_chain(req["use"])
-        last_unavailable: Exception | None = None
+        last_unavailable: ModelUnavailableError | None = None
+        any_transient = False
         use = req["use"]
 
         for index, cfg in enumerate(chain):
@@ -58,6 +59,7 @@ class LLMClient:
             response_format = req.get("response_format")
             last_exc: Exception | None = None
             for attempt in range(self.max_retries + 1):
+                started = time.monotonic()
                 try:
                     result = provider.complete(
                         model=cfg.model,
@@ -71,6 +73,18 @@ class LLMClient:
                         result["provider"],
                         result["model"],
                         "true" if using_fallback else "false",
+                        extra={
+                            "fields": {
+                                "event": "llm.complete",
+                                "use": use,
+                                "provider": result["provider"],
+                                "model": result["model"],
+                                "fallback": using_fallback,
+                                "duration_ms": round((time.monotonic() - started) * 1000),
+                                "input_tokens": result.get("input_tokens"),
+                                "output_tokens": result.get("output_tokens"),
+                            }
+                        },
                     )
                     return result
                 except ModelUnavailableError as exc:
@@ -86,6 +100,7 @@ class LLMClient:
 
             if isinstance(last_exc, ModelUnavailableError):
                 last_unavailable = last_exc
+                any_transient = any_transient or last_exc.transient
                 logger.warning(
                     "llm fallback use=%s from=%s to=%s reason=%s",
                     use,
@@ -98,5 +113,6 @@ class LLMClient:
             raise last_exc
 
         if last_unavailable is not None:
+            last_unavailable.transient = any_transient
             raise last_unavailable
         raise RuntimeError("No LLM provider available")

@@ -47,17 +47,6 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.email
 
 
-class SocialAccount(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="social_accounts")
-    provider = models.CharField(max_length=32)  # google
-    provider_subject = models.CharField(max_length=255)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        unique_together = ("provider", "provider_subject")
-
-
 class MagicLinkToken(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = models.EmailField(db_index=True)

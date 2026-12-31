@@ -4,8 +4,8 @@
 # Defaults below are PLACEHOLDERS (example.com), not real hosts.
 #   develop → hml:  _DROP_ENV=hml  + real _WEB_BASE_URL / _API_BASE_URL
 #   main    → prod: _DROP_ENV=prod + real URLs
-# Secrets: Secret Manager names drop-* mounted at deploy.
-# Scheduler jobs are created by hand (see docs/runbooks/deploy.md).
+# Secrets: a single one, drop-env, with the content of a .env file (see README).
+# Bucket access, queue limits and alerts: infra/gcp/setup.sh (safe to run again).
 
 substitutions:
   _REGION: us-central1
@@ -16,13 +16,13 @@ substitutions:
   _WEB_BASE_URL: "https://drop.example.com"
   _API_BASE_URL: "https://api.drop.example.com"
   _ALLOWED_HOSTS: "*"
-  _GOOGLE_OAUTH_CLIENT_ID: ""
   _EMAIL_FROM: "onboarding@resend.dev"
   _LLM_OVERVIEW: openai:gpt-5.6-luna
   _LLM_INSIGHTS: openai:gpt-5.6-luna
   _LLM_CHAT: openai:gpt-5.6-luna
   _LLM_CHARTS: openai:gpt-5.6-luna
   _CLOUD_TASKS_QUEUE: drop-jobs
+  _UPLOADS_BUCKET: drop-uploads
   _SCHEDULER_CRON_RENEW: "0 3 1 * *"
   _SCHEDULER_CRON_CLEANUP: "0 4 * * *"
   _SCHEDULER_TZ: America/Sao_Paulo
@@ -37,15 +37,29 @@ images:
   - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/api:${SHORT_SHA}
   - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/api:latest
 
-# Only secrets a build step references ($$VAR). Cloud Run mounts the rest via --set-secrets.
 availableSecrets:
   secretManager:
-    - versionName: projects/${PROJECT_ID}/secrets/drop-database-secret/versions/latest
-      env: DATABASE_URL
-    - versionName: projects/${PROJECT_ID}/secrets/drop-django-secret-key/versions/latest
-      env: DJANGO_SECRET_KEY
+    - versionName: projects/${PROJECT_ID}/secrets/drop-env/versions/latest
+      env: SECRET_FILE
 
 steps:
+  # An empty URL in the trigger deploys "successfully" and takes the site down.
+  - id: check-config
+    name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    env:
+      - WEB_BASE_URL=${_WEB_BASE_URL}
+      - API_BASE_URL=${_API_BASE_URL}
+      - ALLOWED_HOSTS=${_ALLOWED_HOSTS}
+    args:
+      - -ceu
+      - |
+        for name in WEB_BASE_URL API_BASE_URL ALLOWED_HOSTS; do
+          case "$${!name}" in
+            "" | *example.com*) echo "Set _$$name in the Cloud Build trigger."; exit 1 ;;
+          esac
+        done
+
   - id: build-api
     name: gcr.io/cloud-builders/docker
     args:
@@ -70,17 +84,17 @@ steps:
     name: ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/api:${SHORT_SHA}
     entrypoint: bash
     secretEnv:
-      - DATABASE_URL
-      - DJANGO_SECRET_KEY
+      - SECRET_FILE
     args:
       - -c
       - |
         set -euo pipefail
-        export DATABASE_URL="$$DATABASE_URL"
-        export DJANGO_SECRET_KEY="$$DJANGO_SECRET_KEY"
+        # Same path Cloud Run uses. This container ends with the step.
+        mkdir -p /secrets
+        printf '%s' "$$SECRET_FILE" > /secrets/drop.env
         export DROP_ENV=${_DROP_ENV}
         cd /opt/drop/apps/api
-        uv run python manage.py migrate --noinput
+        python manage.py migrate --noinput
     waitFor: ["push-api"]
 
   - id: deploy-api
@@ -97,5 +111,15 @@ steps:
           --service-account=${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com \
           --allow-unauthenticated \
           --port=8080 \
-          --set-env-vars="DROP_ENV=${_DROP_ENV},WEB_BASE_URL=${_WEB_BASE_URL},API_BASE_URL=${_API_BASE_URL},ALLOWED_HOSTS=${_ALLOWED_HOSTS},GOOGLE_OAUTH_CLIENT_ID=${_GOOGLE_OAUTH_CLIENT_ID},EMAIL_FROM=${_EMAIL_FROM},GCP_PROJECT=${PROJECT_ID},GCP_LOCATION=${_REGION},CLOUD_TASKS_QUEUE=${_CLOUD_TASKS_QUEUE},LLM_OVERVIEW=${_LLM_OVERVIEW},LLM_INSIGHTS=${_LLM_INSIGHTS},LLM_CHAT=${_LLM_CHAT},LLM_CHARTS=${_LLM_CHARTS}" \
-          --set-secrets=DATABASE_URL=drop-database-secret:latest,DJANGO_SECRET_KEY=drop-django-secret-key:latest,RESEND_API_KEY=drop-resend-key:latest,OPENAI_API_KEY=drop-openai-api-key:latest,GEMINI_API_KEY=drop-gemini-api-key:latest,GOOGLE_OAUTH_CLIENT_SECRET=drop-google-oauth-client-secret:latest,INTERNAL_WORKER_TOKEN=drop-internal-worker-token:latest
+          --cpu=1 \
+          --memory=1Gi \
+          --cpu-boost \
+          --timeout=300 \
+          --concurrency=16 \
+          --min-instances=0 \
+          --max-instances=4 \
+          --execution-environment=gen2 \
+          --add-volume=name=uploads,type=cloud-storage,bucket=${_UPLOADS_BUCKET} \
+          --add-volume-mount=volume=uploads,mount-path=/data/uploads \
+          --set-env-vars="^|^DROP_ENV=${_DROP_ENV}|WEB_BASE_URL=${_WEB_BASE_URL}|API_BASE_URL=${_API_BASE_URL}|ALLOWED_HOSTS=${_ALLOWED_HOSTS}|EMAIL_FROM=${_EMAIL_FROM}|GCP_PROJECT=${PROJECT_ID}|GCP_LOCATION=${_REGION}|CLOUD_TASKS_QUEUE=${_CLOUD_TASKS_QUEUE}|LLM_OVERVIEW=${_LLM_OVERVIEW}|LLM_INSIGHTS=${_LLM_INSIGHTS}|LLM_CHAT=${_LLM_CHAT}|LLM_CHARTS=${_LLM_CHARTS}" \
+          --set-secrets=/secrets/drop.env=drop-env:latest

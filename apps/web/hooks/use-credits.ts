@@ -15,6 +15,5 @@ export function useCredits() {
       if (!res.ok) return null
       return (await res.json()) as CreditsSnapshot
     },
-    refetchInterval: 30_000,
   })
 }

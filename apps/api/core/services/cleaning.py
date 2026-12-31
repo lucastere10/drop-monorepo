@@ -4,7 +4,6 @@ from typing import Any
 
 import pandas as pd
 
-
 BOOL_MAP = {
     "sim": True,
     "não": False,
@@ -20,7 +19,7 @@ BOOL_MAP = {
 
 def clean_dataframe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Light deterministic cleaning. Returns (cleaned_df, cleaning_report)."""
-    rows_before = int(len(df))
+    rows_before = len(df)
     cols_before = list(df.columns)
     out = df.copy()
     out.columns = [str(c).strip() for c in out.columns]
@@ -83,7 +82,7 @@ def clean_dataframe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
 
     report = {
         "rows_before": rows_before,
-        "rows_after": int(len(out)),
+        "rows_after": len(out),
         "cols_before": len(cols_before),
         "cols_after": int(out.shape[1]),
         "columns_dropped": [str(c) for c in empty_cols],

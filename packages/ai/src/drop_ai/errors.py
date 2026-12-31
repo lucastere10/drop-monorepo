@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+import httpx
+
+# Cloud Run ends a request at 300s. This leaves room for the whole fallback chain.
+REQUEST_TIMEOUT_SECONDS = 60
+
 
 class ModelUnavailableError(Exception):
     """The requested model cannot be used right now (missing, 404, overloaded)."""
@@ -11,12 +16,16 @@ class ModelUnavailableError(Exception):
         provider: str,
         model: str,
         retryable: bool = False,
+        transient: bool | None = None,
         cause: Exception | None = None,
     ):
         super().__init__(message)
         self.provider = provider
         self.model = model
+        # retryable: try this same model again now.
+        # transient: the whole job may work if the queue runs it again later.
         self.retryable = retryable
+        self.transient = retryable if transient is None else transient
         self.cause = cause
 
 
@@ -49,6 +58,17 @@ def classify_http_error(
     msg = str(exc).lower()
     code = status_code
 
+    if isinstance(exc, httpx.TransportError) or isinstance(exc.__cause__, httpx.TransportError):
+        # Timeout or dropped connection. Waiting again costs too much, so go to the next model.
+        return ModelUnavailableError(
+            f"Model unreachable: {provider}:{model}",
+            provider=provider,
+            model=model,
+            retryable=False,
+            transient=True,
+            cause=exc,
+        )
+
     if code == 404 or any(marker in msg for marker in _NOT_FOUND_MARKERS):
         return ModelUnavailableError(
             f"Model unavailable: {provider}:{model}",
@@ -57,7 +77,7 @@ def classify_http_error(
             retryable=False,
             cause=exc,
         )
-    if code in {429, 503, 529} or any(marker in msg for marker in _OVERLOAD_MARKERS):
+    if code in {429, 500, 502, 503, 504, 529} or any(marker in msg for marker in _OVERLOAD_MARKERS):
         return ModelUnavailableError(
             f"Model overloaded: {provider}:{model}",
             provider=provider,

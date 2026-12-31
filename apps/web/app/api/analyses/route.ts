@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 
-import { apiFetchWithAuth } from "@/lib/api"
+import { apiFetchWithAuth, hasSession } from "@/lib/api"
 import { setAuthCookies } from "@/lib/auth-cookies"
 
 async function proxy(path: string, init?: RequestInit) {
@@ -17,6 +17,9 @@ async function proxy(path: string, init?: RequestInit) {
 }
 
 export async function GET() {
+  if (!(await hasSession())) {
+    return NextResponse.json({ code: "no_session", message: "Sem sessão." }, { status: 401 })
+  }
   return proxy("/api/analyses/")
 }
 

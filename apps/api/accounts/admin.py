@@ -5,7 +5,6 @@ from accounts.models import (
     CreditAccount,
     CreditTransaction,
     MagicLinkToken,
-    SocialAccount,
     Tier,
     User,
 )
@@ -17,17 +16,12 @@ class CreditAccountInline(admin.StackedInline):
     extra = 0
 
 
-class SocialAccountInline(admin.TabularInline):
-    model = SocialAccount
-    extra = 0
-
-
 @admin.register(User)
 class UserAdmin(admin.ModelAdmin):
     list_display = ("email", "first_name", "last_name", "is_staff", "is_active", "date_joined")
     search_fields = ("email",)
     list_filter = ("is_staff", "is_active")
-    inlines = [CreditAccountInline, SocialAccountInline]
+    inlines = [CreditAccountInline]
     actions = ["adjust_plus_100"]
 
     @admin.action(description="Ajustar +100 créditos")

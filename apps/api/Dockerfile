@@ -1,31 +1,35 @@
+FROM python:3.12-slim AS builder
+
+ENV UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1 \
+    UV_PYTHON=/usr/local/bin/python3.12 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv
+
+RUN pip install --no-cache-dir uv==0.13.9
+
+WORKDIR /opt/drop
+COPY pyproject.toml uv.lock ./
+COPY packages ./packages
+COPY apps/api/pyproject.toml ./apps/api/pyproject.toml
+# --locked: install exactly what uv.lock says, or fail if it is out of date.
+RUN uv sync --locked --no-editable --package drop-api
+
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    UV_LINK_MODE=copy \
-    UV_COMPILE_BYTECODE=1
-
-# /opt/drop stays intact when Cloud Build mounts the source over /workspace.
-WORKDIR /opt/drop
-
-RUN apt-get update && apt-get install -y --no-install-recommends curl build-essential libpq-dev \
-    && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir uv
-
-COPY pyproject.toml /opt/drop/pyproject.toml
-COPY packages /opt/drop/packages
-COPY apps/api /opt/drop/apps/api
-
-WORKDIR /opt/drop/apps/api
-RUN uv sync --all-extras
-
-ENV PATH="/opt/drop/apps/api/.venv/bin:$PATH" \
+ENV PYTHONUNBUFFERED=1 \
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONPATH=/opt/drop/apps/api \
     DROP_ENV=prod \
     DJANGO_SETTINGS_MODULE=setup.settings.production \
-    LOCAL_STORAGE_ROOT=/data/uploads \
-    PYTHONPATH=/opt/drop/apps/api
+    LOCAL_STORAGE_ROOT=/data/uploads
 
-RUN mkdir -p /data/uploads
+# /opt/drop stays intact when Cloud Build mounts the source over /workspace.
+WORKDIR /opt/drop/apps/api
+COPY --from=builder /opt/venv /opt/venv
+COPY apps/api ./
+RUN python -m compileall -q . && mkdir -p /data/uploads
 
 EXPOSE 8080
-CMD ["sh", "-c", "uv run python manage.py migrate --noinput && uv run gunicorn setup.wsgi:application --bind 0.0.0.0:${PORT:-8080} --workers 2"]
+# Nothing else may run here: every instance repeats this command when it starts, with a
+# person waiting. Installs belong to the build, and migrations to the deploy pipeline.
+CMD ["gunicorn", "-c", "gunicorn.conf.py", "setup.wsgi:application"]

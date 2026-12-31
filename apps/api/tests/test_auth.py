@@ -30,21 +30,6 @@ def api():
     return APIClient()
 
 
-def test_auth_methods_without_google(api, settings):
-    settings.GOOGLE_OAUTH_CLIENT_ID = ""
-    settings.GOOGLE_OAUTH_CLIENT_SECRET = ""
-    resp = api.get("/api/auth/methods/")
-    assert resp.status_code == 200
-    assert resp.json()["methods"] == ["magic_link"]
-
-
-def test_auth_methods_with_google(api, settings):
-    settings.GOOGLE_OAUTH_CLIENT_ID = "client-id"
-    settings.GOOGLE_OAUTH_CLIENT_SECRET = "client-secret"
-    resp = api.get("/api/auth/methods/")
-    assert resp.json()["methods"] == ["magic_link", "google"]
-
-
 def test_magic_link_local_returns_dev_url(api, db, settings):
     settings.DROP_ENV = "local"
     resp = api.post("/api/auth/magic-link/", {"email": "dev@example.com"}, format="json")

@@ -16,6 +16,9 @@ _SETTINGS_FILE = Path(__file__).resolve()
 BASE_DIR = _SETTINGS_FILE.parents[2]  # apps/api
 REPO_ROOT = _SETTINGS_FILE.parents[4]  # monorepo root
 
+# Production: the drop-env secret, mounted by Cloud Run. Variables of the service win over it.
+# interpolate=False: a password may contain "$".
+load_dotenv("/secrets/drop.env", interpolate=False)
 load_dotenv(REPO_ROOT / ".env")
 load_dotenv(BASE_DIR / ".env")
 
@@ -93,7 +96,16 @@ if DROP_ENV != "local" and DATABASE_URL:
         "PASSWORD": u.password or "",
         "HOST": u.hostname or "",
         "PORT": str(u.port or 5432),
-        "OPTIONS": {"sslmode": "require"} if "neon.tech" in (u.hostname or "") else {},
+        # Opening a connection to Neon takes about 1s, so each thread keeps its own. Neon
+        # drops them when it sleeps (5 min idle); the health check then opens a new one.
+        "CONN_MAX_AGE": 300,
+        "CONN_HEALTH_CHECKS": True,
+        # Neon's "-pooler" host shares connections between transactions.
+        "DISABLE_SERVER_SIDE_CURSORS": "-pooler" in (u.hostname or ""),
+        "OPTIONS": {
+            "connect_timeout": 10,
+            **({"sslmode": "require"} if "neon.tech" in (u.hostname or "") else {}),
+        },
     }
 
 AUTH_USER_MODEL = "accounts.User"
@@ -150,13 +162,6 @@ API_BASE_URL = _ENV["api_base_url"] or os.getenv("API_BASE_URL", "http://localho
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
 EMAIL_FROM = os.getenv("EMAIL_FROM", "Drop <onboarding@resend.dev>")
 
-GOOGLE_OAUTH_CLIENT_ID = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "")
-GOOGLE_OAUTH_CLIENT_SECRET = os.getenv("GOOGLE_OAUTH_CLIENT_SECRET", "")
-GOOGLE_OAUTH_REDIRECT_URI = (
-    os.getenv("GOOGLE_OAUTH_REDIRECT_URI", "").strip()
-    or f"{WEB_BASE_URL.rstrip('/')}/auth/google/callback"
-)
-
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
@@ -190,6 +195,10 @@ GCP_PROJECT = os.getenv("GCP_PROJECT", "")
 GCP_LOCATION = os.getenv("GCP_LOCATION", "us-central1")
 CLOUD_TASKS_QUEUE = os.getenv("CLOUD_TASKS_QUEUE", "drop-jobs")
 CLOUD_TASKS_SERVICE_ACCOUNT = os.getenv("CLOUD_TASKS_SERVICE_ACCOUNT", "")
+# The drop-jobs queue must allow at least this many attempts (infra/gcp/setup.sh).
+JOB_MAX_ATTEMPTS = 3
+# Longer than all attempts together. After this, an unfinished job is given up and refunded.
+JOB_STALE_MINUTES = 20
 INTERNAL_WORKER_TOKEN = os.getenv("INTERNAL_WORKER_TOKEN", "dev-internal-token")
 
 MAGIC_LINK_TTL_MINUTES = int(os.getenv("MAGIC_LINK_TTL_MINUTES", "10"))
@@ -209,6 +218,7 @@ LOGGING = {
         "structured": {
             "format": "%(asctime)s %(levelname)s %(name)s correlation_id=%(correlation_id)s %(message)s",
         },
+        "json": {"()": "setup.json_log.JsonFormatter"},
     },
     "filters": {
         "correlation": {
@@ -218,7 +228,7 @@ LOGGING = {
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "formatter": "structured",
+            "formatter": "structured" if DROP_ENV == "local" else "json",
             "filters": ["correlation"],
         },
     },

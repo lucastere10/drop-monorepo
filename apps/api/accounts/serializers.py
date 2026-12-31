@@ -44,11 +44,6 @@ class MagicLinkVerifySerializer(serializers.Serializer):
     token = serializers.CharField()
 
 
-class GoogleCallbackSerializer(serializers.Serializer):
-    code = serializers.CharField()
-    state = serializers.CharField()
-
-
 class CreditTransactionSerializer(serializers.ModelSerializer):
     class Meta:
         model = CreditTransaction

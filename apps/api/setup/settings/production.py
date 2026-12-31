@@ -1,6 +1,21 @@
 import os
 
+from django.core.exceptions import ImproperlyConfigured
+
 from .base import *
+
+# The defaults in base.py are for development. Without this check, a missing value would
+# start the API with a public signing key and worker token.
+_REQUIRED = (
+    "DATABASE_URL",
+    "DJANGO_SECRET_KEY",
+    "INTERNAL_WORKER_TOKEN",
+    "OPENAI_API_KEY",
+    "RESEND_API_KEY",
+)
+_missing = [name for name in _REQUIRED if not os.getenv(name)]
+if DROP_ENV != "local" and _missing:
+    raise ImproperlyConfigured(f"Missing in the drop-env secret: {', '.join(_missing)}")
 
 DEBUG = False
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "*").split(",") if h.strip()]
@@ -14,7 +29,7 @@ def _csrf_origins(*urls: str) -> list[str]:
     origins: list[str] = []
     for raw in urls:
         value = (raw or "").strip().rstrip("/")
-        if value.startswith("https://") or value.startswith("http://"):
+        if value.startswith(("https://", "http://")):
             origins.append(value)
     return origins
 

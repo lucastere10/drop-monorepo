@@ -2,49 +2,83 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 
-from django.db import transaction
+from django.db import InterfaceError, OperationalError, transaction
 from drop_agents import PassthroughLLMRunner
 from drop_ai.protocol import Message as LLMMessage
 
-from accounts.services.credits import refund
 from core.models import Analysis, ChartSpec, Insight, Message
 from core.services.tools import AnalysisTools
 from workers.models import Job
+from workers.services.lifecycle import FINISHED, fail_job
 from workers.services.llm_factory import get_llm_client
 
 logger = logging.getLogger(__name__)
 
 
-def run_job(job_id: str) -> None:
+class RetryJob(Exception):
+    """A passing problem (network, rate limit, database): the queue should deliver again."""
+
+
+def _is_transient(exc: Exception) -> bool:
+    return getattr(exc, "transient", False) or isinstance(exc, (OperationalError, InterfaceError))
+
+
+def run_job(job_id: str, *, attempt: int = 1, max_attempts: int = 1) -> None:
+    """Run a job once. Raises RetryJob when it is worth another delivery.
+
+    The queue only delivers again after the previous attempt has ended, so a job still
+    marked as running on a later attempt was cut short, and this attempt takes it over.
+    """
     with transaction.atomic():
         # of=("self",): Postgres forbids FOR UPDATE on nullable outer joins (Job.user).
         job = Job.objects.select_for_update(of=("self",)).get(pk=job_id)
-        if job.status in {Job.Status.SUCCEEDED, Job.Status.RUNNING}:
+        if job.status in FINISHED or (job.status == Job.Status.RUNNING and attempt == 1):
             return
         job.status = Job.Status.RUNNING
         job.save(update_fields=["status", "updated_at"])
 
+    started = time.monotonic()
+    fields = {
+        "job_id": str(job.id),
+        "job_type": job.job_type,
+        "analysis_id": job.analysis_id,
+        "attempt": attempt,
+    }
     try:
         result = _execute(job)
-        job.refresh_from_db()
-        if job.status == Job.Status.SUCCEEDED:
-            return
-        job.status = Job.Status.SUCCEEDED
-        job.result = result
-        job.save(update_fields=["status", "result", "updated_at"])
     except Exception as exc:
-        logger.exception("job failed id=%s", job_id)
-        job.refresh_from_db()
-        job.status = Job.Status.FAILED
-        job.error = str(exc)
-        job.save(update_fields=["status", "error", "updated_at"])
-        if job.job_type == "ai_dashboard" and job.analysis_id:
-            Analysis.objects.filter(pk=job.analysis_id).update(dashboard_job_id=None)
-        if job.credits_debited and not job.credits_refunded and job.credit_action and job.user_id:
-            refund(job.user, action=job.credit_action, reference_id=str(job.id))
-            job.credits_refunded = True
-            job.save(update_fields=["credits_refunded", "updated_at"])
+        fields["duration_ms"] = round((time.monotonic() - started) * 1000)
+        if attempt < max_attempts and _is_transient(exc):
+            logger.warning(
+                "job will retry id=%s type=%s attempt=%s: %s",
+                job_id,
+                job.job_type,
+                attempt,
+                exc,
+                extra={"fields": {"event": "job.retry", **fields}},
+            )
+            raise RetryJob(str(exc)) from exc
+        logger.exception(
+            "job failed id=%s type=%s",
+            job_id,
+            job.job_type,
+            extra={"fields": {"event": "job.failed", **fields}},
+        )
+        fail_job(job.id, str(exc))
+        return
+
+    job.status = Job.Status.SUCCEEDED
+    job.result = result
+    job.save(update_fields=["status", "result", "updated_at"])
+    fields["duration_ms"] = round((time.monotonic() - started) * 1000)
+    logger.info(
+        "job succeeded id=%s type=%s",
+        job_id,
+        job.job_type,
+        extra={"fields": {"event": "job.succeeded", **fields}},
+    )
 
 
 def _execute(job: Job) -> dict:
@@ -158,8 +192,15 @@ def handle_chat(job: Job) -> dict:
     conversation_id = (job.payload or {}).get("conversation_id")
     conversation = resolve_conversation(analysis, conversation_id)
 
-    Message.objects.create(conversation=conversation, role=Message.Role.USER, content=question)
-    history = list(conversation.messages.order_by("created_at").values("role", "content")[:20])
+    # A retried job must not repeat the question.
+    Message.objects.get_or_create(
+        conversation=conversation,
+        role=Message.Role.USER,
+        meta__job_id=str(job.id),
+        defaults={"content": question, "meta": {"job_id": str(job.id)}},
+    )
+    latest = conversation.messages.order_by("-created_at").values("role", "content")[:20]
+    history = list(reversed(latest))
     llm_messages: list[LLMMessage] = [
         {"role": m["role"], "content": m["content"]}  # type: ignore[misc]
         for m in history
@@ -257,10 +298,9 @@ def handle_cron_renew(job: Job) -> dict:
 
 def handle_cron_cleanup(job: Job) -> dict:
     from core.services.cleanup import cleanup_expired_uploads
+    from workers.services.lifecycle import fail_stale_jobs
 
-    deleted = cleanup_expired_uploads()
-    return {"deleted": deleted}
-
+    return {"deleted": cleanup_expired_uploads(), "abandoned_jobs": fail_stale_jobs()}
 
 
 def _compile_planned(analysis: Analysis, *, min_charts: int, max_charts: int, source: str) -> list[ChartSpec]:

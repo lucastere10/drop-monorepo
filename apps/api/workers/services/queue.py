@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from functools import lru_cache
 from typing import Protocol
 
 from django.conf import settings
@@ -26,11 +27,19 @@ class InlineQueueBackend:
             logger.exception("inline queue job crashed job_id=%s type=%s", job.id, job.job_type)
 
 
+@lru_cache(maxsize=1)
+def _tasks_client():
+    # One client per process: each new one opens a channel and fetches a token.
+    from google.cloud import tasks_v2
+
+    return tasks_v2.CloudTasksClient()
+
+
 class CloudTasksQueueBackend:
     def enqueue(self, job: Job) -> None:
         from google.cloud import tasks_v2
 
-        client = tasks_v2.CloudTasksClient()
+        client = _tasks_client()
         parent = client.queue_path(
             settings.GCP_PROJECT, settings.GCP_LOCATION, settings.CLOUD_TASKS_QUEUE
         )

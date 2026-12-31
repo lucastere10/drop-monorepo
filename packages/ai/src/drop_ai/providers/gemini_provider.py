@@ -2,10 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from google import genai
-from google.genai import types
-
-from drop_ai.errors import classify_http_error
+from drop_ai.errors import REQUEST_TIMEOUT_SECONDS, classify_http_error
 from drop_ai.profiles import apply_max_tokens, filter_completion_kwargs
 from drop_ai.protocol import CompletionResult, Message
 
@@ -16,7 +13,14 @@ class GeminiProvider:
     def __init__(self, api_key: str):
         if not api_key:
             raise ValueError("Gemini API key is required")
-        self._client = genai.Client(api_key=api_key)
+        # Imported here: the SDK costs over a second, and most requests never call an LLM.
+        from google import genai
+        from google.genai import types
+
+        self._client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000),
+        )
 
     def complete(
         self,
@@ -26,6 +30,8 @@ class GeminiProvider:
         max_tokens: int | None = None,
         response_format: dict[str, Any] | None = None,
     ) -> CompletionResult:
+        from google.genai import types
+
         system_parts = [m["content"] for m in messages if m["role"] == "system"]
         contents: list[types.Content] = []
         for m in messages:

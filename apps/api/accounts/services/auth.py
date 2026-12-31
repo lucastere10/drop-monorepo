@@ -4,12 +4,11 @@ import hashlib
 import secrets
 from datetime import timedelta
 
-import httpx
 from django.conf import settings
 from django.utils import timezone
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from accounts.models import MagicLinkToken, SocialAccount, User
+from accounts.models import MagicLinkToken, User
 from notifications.email import get_email_backend
 from setup.http import client_ip
 
@@ -71,70 +70,4 @@ def verify_magic_link(raw_token: str) -> dict:
     row.used_at = timezone.now()
     row.save(update_fields=["used_at"])
     user, _ = User.objects.get_or_create(email=row.email.lower())
-    return issue_tokens(user)
-
-
-def available_auth_methods() -> list[str]:
-    methods = ["magic_link"]
-    if settings.GOOGLE_OAUTH_CLIENT_ID and settings.GOOGLE_OAUTH_CLIENT_SECRET:
-        methods.append("google")
-    return methods
-
-
-def google_start() -> dict:
-    if not settings.GOOGLE_OAUTH_CLIENT_ID or not settings.GOOGLE_OAUTH_CLIENT_SECRET:
-        raise AuthError("oauth_not_configured", "Google OAuth não configurado.")
-    state = secrets.token_urlsafe(24)
-    params = {
-        "client_id": settings.GOOGLE_OAUTH_CLIENT_ID,
-        "redirect_uri": settings.GOOGLE_OAUTH_REDIRECT_URI,
-        "response_type": "code",
-        "scope": "openid email profile",
-        "access_type": "online",
-        "include_granted_scopes": "true",
-        "state": state,
-        "prompt": "select_account",
-    }
-    from urllib.parse import urlencode
-
-    url = "https://accounts.google.com/o/oauth2/v2/auth?" + urlencode(params)
-    return {"authorization_url": url, "state": state}
-
-
-def google_callback(*, code: str, state: str) -> dict:  # state validated by BFF
-    if not settings.GOOGLE_OAUTH_CLIENT_ID or not settings.GOOGLE_OAUTH_CLIENT_SECRET:
-        raise AuthError("oauth_not_configured", "Google OAuth não configurado.")
-    with httpx.Client(timeout=20) as client:
-        token_resp = client.post(
-            "https://oauth2.googleapis.com/token",
-            data={
-                "code": code,
-                "client_id": settings.GOOGLE_OAUTH_CLIENT_ID,
-                "client_secret": settings.GOOGLE_OAUTH_CLIENT_SECRET,
-                "redirect_uri": settings.GOOGLE_OAUTH_REDIRECT_URI,
-                "grant_type": "authorization_code",
-            },
-        )
-        token_resp.raise_for_status()
-        access = token_resp.json()["access_token"]
-        info = client.get(
-            "https://www.googleapis.com/oauth2/v3/userinfo",
-            headers={"Authorization": f"Bearer {access}"},
-        )
-        info.raise_for_status()
-        payload = info.json()
-    email = (payload.get("email") or "").lower()
-    sub = payload.get("sub")
-    if not email or not sub:
-        raise AuthError("oauth_failed", "Não foi possível obter email do Google.")
-    user, _ = User.objects.get_or_create(
-        email=email,
-        defaults={
-            "first_name": payload.get("given_name") or "",
-            "last_name": payload.get("family_name") or "",
-        },
-    )
-    SocialAccount.objects.get_or_create(
-        provider="google", provider_subject=sub, defaults={"user": user}
-    )
     return issue_tokens(user)

@@ -23,6 +23,22 @@ images:
   - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/web:latest
 
 steps:
+  # An empty URL in the trigger deploys "successfully" and takes the site down.
+  - id: check-config
+    name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    env:
+      - API_BASE_URL=${_API_BASE_URL}
+      - NEXT_PUBLIC_API_URL=${_NEXT_PUBLIC_API_URL}
+    args:
+      - -ceu
+      - |
+        for name in API_BASE_URL NEXT_PUBLIC_API_URL; do
+          case "$${!name}" in
+            "" | *example.com*) echo "Set _$$name in the Cloud Build trigger."; exit 1 ;;
+          esac
+        done
+
   - id: build-web
     name: gcr.io/cloud-builders/docker
     args:

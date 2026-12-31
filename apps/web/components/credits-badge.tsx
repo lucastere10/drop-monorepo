@@ -10,7 +10,6 @@ export function CreditsBadge() {
       if (!res.ok) return null
       return res.json()
     },
-    refetchInterval: 30_000,
   })
   if (!data) return null
   return (

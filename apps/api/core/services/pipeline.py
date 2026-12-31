@@ -27,29 +27,21 @@ class IngestError(Exception):
         super().__init__(message)
 
 
-def load_stored_dataframe(storage_key: str, *, original_name: str = ""):
+def load_stored_dataframe(storage_key: str):
     """Read a stored file and apply the same cleaning used at upload."""
-    storage = get_storage()
     try:
-        path = storage.open(storage_key)
+        path = get_storage().open(storage_key)
     except FileNotFoundError:
-        finder = getattr(storage, "find_unique_named", None)
-        path = finder(original_name) if finder and original_name else None
-        if path is None:
-            raise ValueError(
-                "O arquivo original não está mais disponível. "
-                "Envie o CSV novamente para montar o dashboard."
-            ) from None
+        raise ValueError(
+            "O arquivo original não está mais disponível. "
+            "Envie o arquivo novamente para montar os gráficos."
+        ) from None
     df = read_dataframe(path)
     return clean_dataframe(df)
 
 
 def load_analysis_dataframe(analysis: Analysis):
-    uploaded = analysis.uploaded_file
-    df, _cleaning = load_stored_dataframe(
-        uploaded.storage_key,
-        original_name=uploaded.original_name,
-    )
+    df, _cleaning = load_stored_dataframe(analysis.uploaded_file.storage_key)
     return df
 
 

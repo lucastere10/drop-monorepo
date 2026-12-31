@@ -7,20 +7,12 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from accounts.serializers import (
-    GoogleCallbackSerializer,
     MagicLinkRequestSerializer,
     MagicLinkVerifySerializer,
     UserSerializer,
     UserUpdateSerializer,
 )
 from accounts.services import auth as auth_services
-
-
-class AuthMethodsView(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        return Response({"methods": auth_services.available_auth_methods()})
 
 
 class MagicLinkRequestView(APIView):
@@ -54,43 +46,6 @@ class MagicLinkVerifyView(APIView):
         except auth_services.AuthError as exc:
             return Response(
                 {"code": exc.code, "message": exc.message, "details": {}},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        return Response(tokens)
-
-
-class GoogleStartView(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        try:
-            data = auth_services.google_start()
-        except auth_services.AuthError as exc:
-            return Response(
-                {"code": exc.code, "message": exc.message, "details": {}},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        return Response(data)
-
-
-class GoogleCallbackView(APIView):
-    permission_classes = [AllowAny]
-
-    def post(self, request):
-        ser = GoogleCallbackSerializer(data=request.data)
-        ser.is_valid(raise_exception=True)
-        try:
-            tokens = auth_services.google_callback(
-                code=ser.validated_data["code"], state=ser.validated_data["state"]
-            )
-        except auth_services.AuthError as exc:
-            return Response(
-                {"code": exc.code, "message": exc.message, "details": {}},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        except Exception:  # noqa: BLE001
-            return Response(
-                {"code": "oauth_failed", "message": "Falha no login Google.", "details": {}},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         return Response(tokens)

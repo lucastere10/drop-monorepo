@@ -1,16 +1,27 @@
 
+import logging
+
 from django.http import JsonResponse
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
+logger = logging.getLogger(__name__)
+
+
+def live(_request):
+    """For the uptime check. It skips the database so Neon can still sleep when idle."""
+    return JsonResponse({"status": "ok"})
 
 
 def health(_request):
     from django.db import connection
 
     try:
-        connection.ensure_connection()
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
         db_ok = True
-    except Exception:  # noqa: BLE001
+    except Exception:
+        logger.exception("database unavailable")
         db_ok = False
     status = 200 if db_ok else 503
     return JsonResponse({"status": "ok" if db_ok else "degraded", "db": db_ok}, status=status)
@@ -18,6 +29,7 @@ def health(_request):
 
 urlpatterns = [
     path("health/", health),
+    path("health/live/", live),
     path("admin/", __import__("django.contrib.admin", fromlist=["site"]).site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(

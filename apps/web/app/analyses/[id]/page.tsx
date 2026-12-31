@@ -19,14 +19,20 @@ import type { ChartItem, DashboardLayout } from "@/lib/dashboard-layout"
 import { interestHref, type InterestFeature } from "@/lib/interest"
 import { buildSuggestedQuestions } from "@/lib/suggested-questions"
 
+/** Asks every second at first, then every 3s. A retried job can take a few minutes. */
 async function pollJob(jobId: string) {
-  for (let i = 0; i < 60; i++) {
+  const deadline = Date.now() + 5 * 60_000
+  for (let i = 0; Date.now() < deadline; i++) {
     const res = await fetch(`/api/jobs/${jobId}`)
-    const data = await res.json()
-    if (data.status === "succeeded" || data.status === "failed") return data
-    await new Promise((r) => setTimeout(r, 1000))
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === "succeeded" || data.status === "failed") return data
+    } else if (res.status < 500) {
+      throw new Error("Não foi possível acompanhar o processamento.")
+    }
+    await new Promise((r) => setTimeout(r, i < 15 ? 1000 : 3000))
   }
-  throw new Error("Timeout do job")
+  throw new Error("Ainda processando. Recarregue a página em alguns minutos.")
 }
 
 export default function AnalysisDetailPage() {
@@ -75,13 +81,6 @@ export default function AnalysisDetailPage() {
       const res = await fetch(`/api/analyses/${id}`)
       if (!res.ok) throw new Error("Falha")
       return res.json()
-    },
-    refetchInterval: (query) => {
-      const d = query.state.data as { overview_job_id?: string; overview_text?: string } | undefined
-      if (d?.overview_job_id && !(d.overview_text && d.overview_text.length > 160)) {
-        return 2000
-      }
-      return false
     },
   })
 
@@ -168,7 +167,7 @@ export default function AnalysisDetailPage() {
       if (cRes.ok) setCharts(await cRes.json())
     }
     void loadExtras()
-  }, [id, data?.id])
+  }, [id])
 
   // Restore default conversation history when authenticated.
   useEffect(() => {

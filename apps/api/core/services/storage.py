@@ -19,6 +19,8 @@ class StorageBackend(Protocol):
 
 
 class LocalStorageBackend:
+    """Plain files. On Cloud Run the folder is the mounted uploads bucket (see infra/)."""
+
     def __init__(self, root: Path | None = None):
         self.root = Path(root or settings.LOCAL_STORAGE_ROOT)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -36,17 +38,6 @@ class LocalStorageBackend:
             raise FileNotFoundError(key)
         return path
 
-    def find_unique_named(self, original_name: str) -> Path | None:
-        """Return the only stored file whose name ends with this original filename."""
-        name = Path(original_name).name
-        if not name or not self.root.exists():
-            return None
-        suffix = f"_{name}"
-        matches = [p for p in self.root.iterdir() if p.is_file() and p.name.endswith(suffix)]
-        if len(matches) == 1:
-            return matches[0]
-        return None
-
     def delete(self, key: str) -> None:
         path = self.root / key
         if path.exists():
@@ -54,6 +45,4 @@ class LocalStorageBackend:
 
 
 def get_storage() -> StorageBackend:
-    if settings.STORAGE_BACKEND == "local":
-        return LocalStorageBackend()
     return LocalStorageBackend()
