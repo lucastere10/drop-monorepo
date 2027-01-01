@@ -84,3 +84,27 @@ const FIRST_NAMES = new Set(
 
 export const isFirstName = (word: string | undefined) =>
   word !== undefined && FIRST_NAMES.has(word)
+
+/** The most common surnames in Brazil, for people whose first name is not in the list above. */
+const SURNAMES = new Set(
+  `
+  silva santos oliveira souza sousa rodrigues ferreira alves pereira lima gomes costa ribeiro
+  martins carvalho almeida lopes soares fernandes vieira barbosa rocha dias nascimento andrade
+  moreira nunes marques machado mendes freitas cardoso ramos goncalves santana teixeira araujo
+  pinto moura cavalcante cavalcanti correia correa castro melo mello azevedo batista campos
+  monteiro reis borges medeiros farias pires miranda guimaraes barros duarte cunha siqueira
+  nogueira tavares macedo xavier coelho bezerra figueiredo queiroz assis fonseca amaral neves
+  pacheco aguiar leite menezes magalhaes brito peixoto viana rezende morais moraes braga
+  `
+    .trim()
+    .split(/\s+/)
+)
+
+/** "Jucineide Silva": two words or more, and one of them is a common name or surname. */
+export function looksLikeFullName(text: string): boolean {
+  const [first, ...others] = words(text)
+  return (
+    others.length > 0 &&
+    (isFirstName(first) || others.some((word) => SURNAMES.has(word)))
+  )
+}

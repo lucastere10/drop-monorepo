@@ -9,7 +9,7 @@ import {
   isCpf,
 } from "./patterns"
 import { parseDate, parseNumber } from "./values"
-import { isFirstName, words } from "./words"
+import { isFirstName, looksLikeFullName, words } from "./words"
 
 export type Decision =
   | { action: "keep" }
@@ -20,6 +20,9 @@ const set = (text: string) => new Set(text.trim().split(/\s+/))
 
 const CPF_TITLE = set("cpf cpfcnpj cic")
 const CNPJ_TITLE = set("cnpj cgc cnpjcpf")
+/** May hold any document, so the number has to look like one. */
+const DOCUMENT_TITLE = set("documento documentos doc docs")
+const CONTACT_TITLE = set("contato contatos contact")
 const EMAIL_TITLE = set("email emails mail")
 const PHONE_TITLE = set(
   "telefone telefones tel fone fones celular celulares cel whatsapp whats wpp zap phone mobile fax"
@@ -49,6 +52,8 @@ const PERSON_TITLE = set(`
   membro doador doadora tutor tutora associado corretor corretora consultor consultora
   instrutor instrutora enfermeiro enfermeira segurado pessoa autor autora
   customer client patient student employee user person owner contact seller buyer driver
+  participante participantes integrante integrantes convidado convidada favorecido favorecida
+  tecnico tecnica resp dono dona pagador recebedor sacado cedente avalista fiador quem
   firstname lastname fullname surname cli vend func
 `)
 const NAME_TITLE = set("nome nomes name names nm")
@@ -59,7 +64,7 @@ const OTHER_TITLE = set(`
   gender idade age desde data date dt nota score avaliacao quantidade qtd qtde total valor
   value preco price custo cargo funcao setor departamento area equipe time turno plano plan
   cidade city municipio bairro uf estado state pais country regiao region cep loja store
-  filial unidade empresa company fantasia razao social fornecedor supplier marca brand modelo
+  filial unidade empresa company fantasia fornecedor supplier marca brand modelo
   produto produtos product item itens sku servico service curso disciplina materia turma
   projeto campanha evento arquivo file banco agencia rede site url categoria colecao linha
   taxa percentual pct media mes ano satisfacao renda income fidelidade novo nova
@@ -76,6 +81,9 @@ const THINGS = set(`
   prato receita ingrediente equipamento veiculo veiculos imovel imoveis canal canais
 `)
 
+/** Titles of things that are written like a person's name: "Porto Alegre", "Dom Casmurro". */
+const NAMED_TITLE = set("descricao description titulo title assunto destino")
+
 const has = (title: string[], list: Set<string>) =>
   title.some((word) => list.has(word))
 
@@ -91,8 +99,19 @@ function titleWords(name: string): string[] {
   })
 }
 
+/** `indicado por`, `criado_por` and `approved_by` end with who did it. */
+const isPersonTitle = (title: string[]) =>
+  has(title, PERSON_TITLE) || /^(por|by)$/.test(title.at(-1) ?? "")
+
 const LETTERS_ONLY = /^[\p{L}\p{M}.'’´` -]{2,}$/u
+/** "Kwame Osei" and "KWAME DE OSEI", but not "Camiseta básica". */
+const NAME_SHAPE =
+  /^\p{Lu}[\p{L}'’]+(\s+(d[aeo]s?|e|von|van|del?|\p{Lu}[\p{L}'’]*\.?)){1,5}$/u
 const YES_OR_NO = set("sim nao yes no s n true false verdadeiro falso")
+const STREET =
+  /^(r\.|rua|av\.?|avenida|travessa|tv\.|alameda|al\.|rodovia|rod\.|estrada|praça)\s.*\d/i
+/** "PIX RECEBIDO ANA LIMA": a bank statement has the name of the other person. */
+const TRANSFER = /^(pix|ted|doc|tev|transf\S*)\s+\S+\s+\p{L}{2,}/iu
 /** "C0001" and "Cliente 12" identify someone only inside the company. */
 const CODE = /^\p{L}{0,8}[-_ .#]?\d+$/u
 
@@ -142,18 +161,21 @@ export function decide(
   const yesNo = share((text) => YES_OR_NO.has(words(text).join(" ")))
   if (has(title, OTHER_PERSONAL_TITLE) && yesNo < 0.5) return freeText
 
+  if (share((text) => STREET.test(text)) >= 0.5) return freeText
+  if (share((text) => TRANSFER.test(text)) >= 0.1) return freeText
+
   const isPersonName = (text: string) =>
     LETTERS_ONLY.test(text) && isFirstName(words(text)[0])
   const firstNames = share(isPersonName)
   const person: Decision = { action: "protect", kind: "name" }
   const isThing = has(title, THINGS) || has(words(table), THINGS)
 
-  if (has(title, PERSON_TITLE) && !isOther) {
+  if (isPersonTitle(title) && !isOther) {
     if (yesNo < 0.5 && share(isCode) < 0.5) return person
   } else if (has(title, NAME_TITLE)) {
     if (firstNames >= 0.3) return person
-    const letters = share((text) => LETTERS_ONLY.test(text))
-    if (!isThing && !isOther && letters >= 0.5) return person
+    if (!isThing && !isOther && yesNo < 0.5 && share(isCode) < 0.5)
+      return person
   }
 
   const isList =
@@ -163,11 +185,18 @@ export function decide(
   const written = share(isThing ? looksWritten : looksLikeSentence)
   if (written >= 0.2 && !isList) return freeText
 
-  // No title helps, but most cells start with a first name.
+  // No title helps, but most cells look like a name.
   const fullNames = share(
-    (text) => isPersonName(text) && words(text).length > 1
+    (text) => LETTERS_ONLY.test(text) && looksLikeFullName(text)
   )
   if (fullNames >= 0.6 || (firstNames >= 0.8 && counts.size > 2)) return person
+
+  // Many different values, all written like a name, under a title that says nothing. They may
+  // be something else, but a wrong label in a chart costs less than a name that leaks.
+  const areVaried = counts.size >= 5 && counts.size / texts.length >= 0.5
+  const shaped = share((text) => NAME_SHAPE.test(text))
+  const isNamed = isThing || isOther || has(title, NAMED_TITLE)
+  if (!isNamed && areVaried && shaped >= 0.8) return person
 
   return { action: "keep" }
 }
@@ -209,13 +238,19 @@ function formats(
       return has(title, CPF_TITLE) ? "cpf" : "cnpj"
     }
   }
+  // Typed wrong, or made up. The punctuation leaves no doubt of what it is.
+  const dotted = share((text) => /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(text))
+  const isDocument = (text: string) => /^(\d{11}|\d{14})$/.test(text)
+  if (dotted >= 0.5) return "cpf"
+  if (has(title, DOCUMENT_TITLE) && share(isDocument) >= 0.5) return "cpf"
   if (counts.size > 4 && shortCpf >= 0.8) return "cpf"
   if (counts.size > 4 && shortCnpj >= 0.8) return "cnpj"
 
   if (has(title, EMAIL_TITLE) && share((t) => t.includes("@")) >= 0.2) {
     return "email"
   }
-  if (has(title, PHONE_TITLE) && share(isLong(8, 14)) >= 0.5) return "phone"
+  const isPhoneTitle = has(title, PHONE_TITLE) || has(title, CONTACT_TITLE)
+  if (isPhoneTitle && share(isLong(8, 14)) >= 0.5) return "phone"
   if (counts.size > 4 && share(isBareMobile) >= 0.8) return "phone"
   return null
 }

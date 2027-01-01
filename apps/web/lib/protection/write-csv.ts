@@ -1,19 +1,18 @@
 import type { Cell } from "./table"
-import { parseNumber } from "./values"
+
+const FORMULA = /^'?[=+\-@\t\r](?![\d.,]+%?$)[\s\S]/
 
 /**
  * A spreadsheet would run a text that starts like this as a formula. The quote on the left
- * disarms it, and the API takes it off when it reads the table.
+ * disarms it. The API refuses a text without the quote, and takes it off when it reads the
+ * table: change both together (core/services/protected_upload.py).
  */
-export function disarm(text: string): string {
-  const isFormula = /^'?[=+\-@\t\r]/.test(text) && text.length > 1
-  return isFormula && parseNumber(text) === null ? `'${text}` : text
-}
+export const disarm = (text: string) => (FORMULA.test(text) ? `'${text}` : text)
 
 /** UTF-8, comma, one line per row, empty for null. */
 export function writeCsv(header: string[], columns: Cell[][]): string {
   const size = columns[0]?.length ?? 0
-  const lines = [header.map(quote).join(",")]
+  const lines = [header.map(disarm).map(quote).join(",")]
   for (let row = 0; row < size; row++) {
     const cells = columns.map((column) => quote(String(column[row] ?? "")))
     // A blank line would be skipped by most readers.
