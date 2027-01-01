@@ -36,6 +36,8 @@ example and the types together. `apps/api/tests/test_contracts.py` checks the ex
   group, so the reader sees how much the groups overlap.
 - `requested` is a chart that a person asked for in the chat. It comes from a query, not from a
   test, so `p_value` is null.
+- The caveat `incomplete_period` says that one of the periods of a `requested` chart has less data
+  than the others, such as a year whose data starts in July.
 - `scope` says that only part of the rows was used, such as one region. Show it next to the chart.
 
 **report**

@@ -122,6 +122,7 @@ _CAVEATS = {
     "many_empty_values": "muitos valores vazios",
     "not_a_cause": "andam juntos, mas não prova causa",
     "depends_on_quality_issue": "depende de dados com problema",
+    "incomplete_period": "um dos períodos está incompleto: não diga que ele cresceu ou caiu",
 }
 
 

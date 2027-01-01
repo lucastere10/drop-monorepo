@@ -351,6 +351,7 @@ def change(all_companies: dict[str, Company], only: str = "") -> list[dict]:
     out = []
     for name, new, pairs in (
         (SHOP, False, known.shop_changes_tuned()),
+        (SHOP, True, known.shop_changes_new()),
         (DESK, True, known.desk_changes_new()),
     ):
         company = all_companies[name]

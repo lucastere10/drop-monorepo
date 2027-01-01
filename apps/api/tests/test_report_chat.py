@@ -1,5 +1,5 @@
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pandas as pd
 import pytest
@@ -9,6 +9,7 @@ from rest_framework.test import APIClient
 from accounts.models import ActionCost
 from core.models import ProtectedUpload, RateLimitEvent, Report, ReportMessage
 from core.services.cleanup import cleanup_expired_uploads
+from core.services.report import periods
 from core.services.report.chat import Agent
 from core.services.report.compose import compose
 from core.services.report.facts import fill
@@ -195,6 +196,204 @@ def test_finds_the_numbers_that_nothing_explains(answer, wrong):
     known = Known()
     known.add(480509.02, 0.563, 4.54, 3680, "2026-06-01")
     assert unknown(answer, known) == wrong
+
+
+# --- periods that are not complete ------------------------------------------------------------------
+
+HALF_YEAR = periods.Coverage(date(2025, 7, 1), date(2026, 12, 31))
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "labels"),
+    [
+        ("2025-07-01", "2026-12-31", ["2025"]),
+        ("2025-01-04", "2026-12-30", []),
+        (
+            "2025-03-03",
+            "2026-09-10",
+            [
+                "2025",
+                "2026",
+                "primeiro semestre de 2025",
+                "segundo semestre de 2026",
+                "primeiro trimestre de 2025",
+                "terceiro trimestre de 2026",
+                "setembro de 2026",
+            ],
+        ),
+    ],
+)
+def test_finds_the_periods_that_are_not_complete(first, last, labels):
+    covered = periods.Coverage(date.fromisoformat(first), date.fromisoformat(last))
+    assert [p.label for p in covered.incomplete()] == labels
+
+
+YEARS = [[2025, 100.0], [2026, 300.0]]
+TOTAL = [[200.0]]
+
+
+@pytest.mark.parametrize(
+    ("answer", "rows", "labels"),
+    [
+        ("Em 2026 foram R$ 200 a mais que em 2025.", TOTAL, ["2025"]),
+        ("2026 vendeu mais, com R$ 300.", YEARS, ["2025"]),
+        ("A receita de 2025 foi R$ 100.", TOTAL, []),
+        ("Em 2026 foram R$ 200 a mais, mas os dados de 2025 só começam em 01/07/2025.", TOTAL, []),
+        ("Nos mesmos meses, 2026 vendeu R$ 50 a mais que 2025.", TOTAL, []),
+        ("Março de 2026 vendeu mais que fevereiro de 2026.", TOTAL, []),
+        ("De 01/07/2025 a 31/12/2026 foram 2.025 pedidos.", TOTAL, []),
+        ("O segundo semestre de 2026 superou o segundo semestre de 2025.", TOTAL, []),
+        ("O Sul vendeu mais.", YEARS, []),
+    ],
+)
+def test_finds_a_comparison_that_is_not_fair(answer, rows, labels):
+    found = periods.unfair(answer, [({"pedidos.data": HALF_YEAR}, rows)])
+    assert [period.label for period, _ in found] == labels
+
+
+def test_a_month_that_has_just_begun_is_not_a_fall():
+    covered = {"pedidos.data": periods.Coverage(date(2026, 1, 1), date(2026, 6, 8))}
+    rows = [[f"2026-{month:02d}-01", 10] for month in range(1, 7)]
+    found = periods.unfair("As vendas caíram em junho, depois de maio.", [(covered, rows)])
+    assert [p.label for p, _ in found] == ["junho de 2026"]
+    assert periods.notice(found) == (
+        "Os dados de junho de 2026 só vão até 08/06/2026, então a comparação não é entre períodos "
+        "iguais."
+    )
+    # The best of six months does not depend on the one that is not complete.
+    assert periods.unfair("O melhor mês foi março.", [(covered, rows)]) == []
+
+
+BY_YEAR = query("SELECT year(data) AS ano, sum(valor) FROM pedidos GROUP BY 1 ORDER BY 1")
+
+
+def test_the_ai_learns_which_periods_are_not_complete():
+    fair = "Em 2026 foram R$ 60,50. Os dados de 2025 só começam em 01/12/2025."
+    llm = Script(BY_YEAR, fair)
+    assert agent(llm).answer("2026 foi melhor que 2025?", []).text == fair
+    assert json.loads(llm.told())["datas"] == {
+        "pedidos.data": {
+            "de": "2025-12-01",
+            "ate": "2026-02-20",
+            # The rows are years, so the halves and the quarters do not matter.
+            "incompletos": ["2025", "2026"],
+        }
+    }
+
+
+def test_does_the_same_sum_with_the_days_that_all_years_have():
+    days = pd.to_datetime(["2025-07-01", "2025-12-31", "2026-02-01", "2026-08-10", "2026-12-31"])
+    sales = pd.DataFrame({"data": days, "valor": [10.0, 20.0, 500.0, 5.0, 7.0]})
+    sql = "SELECT year(data) AS ano, sum(valor) FROM vendas GROUP BY 1 ORDER BY 1"
+    llm = Script(query(sql), "Em 2026 foram R$ 512,00, mas os dados de 2025 só começam em julho.")
+    answer = agent(llm, tables={"vendas": sales}).answer("2026 foi melhor que 2025?", [])
+    told = json.loads(llm.told())
+    assert told["linhas"] == [[2025, 30.0], [2026, 512.0]]
+    assert told["mesmos_dias"] == {
+        "quais": "de 1º de julho a 31 de dezembro de cada ano",
+        "linhas": [[2025, 30.0], [2026, 12.0]],
+        "quem_tem_o_maior_valor": {
+            "no_total": {"sum(valor)": "2026"},
+            "nos_mesmos_dias": {"sum(valor)": "2025"},
+        },
+    }
+    # Who opens the workings sees both.
+    assert [q["reason"] for q in answer.queries] == [
+        "Somando",
+        "A mesma conta, só de 1º de julho a 31 de dezembro de cada ano",
+    ]
+    # In one row, and when the query already has the same months.
+    both = "SELECT sum(valor) FILTER (year(data) = 2026) - sum(valor) FILTER (year(data) = 2025) FROM vendas"
+    llm = Script(query(both), query(sql.replace("GROUP", "WHERE month(data) >= 7 GROUP")), "Certo.")
+    agent(llm, tables={"vendas": sales}).answer("?", [])
+    assert json.loads(llm.told(1))["mesmos_dias"]["linhas"] == [[-18.0]]
+    assert set(json.loads(llm.told(2))) == {"colunas", "linhas"}
+
+
+def test_nothing_to_warn_about_when_the_query_compares_the_same_days():
+    days = pd.to_datetime(["2025-07-01", "2025-12-31", "2026-02-01", "2026-08-10", "2026-12-31"])
+    sales = pd.DataFrame({"data": days, "valor": [10.0, 20.0, 500.0, 5.0, 7.0]})
+    halves = (
+        "SELECT CASE WHEN data < DATE '2026-01-01' THEN '2º semestre de 2025' ELSE "
+        "'2º semestre de 2026' END AS periodo, sum(valor) FROM vendas WHERE month(data) > 6 GROUP BY 1"
+    )
+    text = "Foram R$ 30,00 em 2025 e R$ 12,00 em 2026."
+    with_ends = halves.replace("sum(valor)", "sum(valor), min(data), max(data)")
+    for sql in (halves, with_ends, halves.replace("2º semestre de ", "")):
+        llm = Script(query(sql), text)
+        assert agent(llm, tables={"vendas": sales}).answer("Compare os semestres", []).text == text
+        assert set(json.loads(llm.told())) == {"colunas", "linhas"}, sql
+    # From one year to the other, all in one sum.
+    whole = "SELECT sum(valor) FROM vendas WHERE data BETWEEN '2025-07-01' AND '2026-12-31'"
+    llm = Script(query(whole), "Foram R$ 542,00.")
+    answer = agent(llm, tables={"vendas": sales}).answer("E no total?", [])
+    assert "mesmos_dias" not in json.loads(llm.told()) and len(answer.queries) == 1
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT count(*) FROM pedidos WHERE data >= '2026-01-01'",
+        "SELECT data, id FROM pedidos LIMIT 1",
+        "SELECT data::text, valor FROM pedidos",
+        "SELECT month(data) AS mes, count(*) FROM pedidos GROUP BY 1",
+        "SELECT year(data) AS ano, month(data) AS mes, count(*) FROM pedidos GROUP BY 1, 2",
+        "SELECT date_trunc('week', data), count(*) FROM pedidos GROUP BY 1",
+        "SELECT date_trunc('quarter', data), count(*) FROM pedidos GROUP BY 1",
+        "SELECT min(data), max(data) FROM pedidos",
+        "SELECT data FROM pedidos WHERE false",
+        "SELECT count(*) FROM pedidos p JOIN clientes c USING (cliente) WHERE year(p.data) = 2026",
+    ],
+)
+def test_any_query_with_a_date_gets_an_answer(sql):
+    llm = Script(query(sql), "Certo.")
+    agent(llm).answer("?", [])
+    assert "linhas" in json.loads(llm.told())
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "kind", "label"),
+    [
+        ("2025-07-01", "2026-12-31", "year", "de 1º de julho a 31 de dezembro de cada ano"),
+        ("2025-01-01", "2026-06-08", "year", "de 1º de janeiro a 8 de junho de cada ano"),
+        ("2026-01-01", "2026-06-20", "month", "do dia 1 ao dia 20 de cada mês"),
+        ("2026-01-01", "2026-06-02", "month", None),  # Two days say little.
+        ("2025-11-01", "2026-03-31", "year", None),  # No day in common.
+        ("2025-07-01", "2025-12-31", "year", None),  # Only one year.
+        ("2025-01-01", "2026-12-31", "year", None),  # Nothing is missing.
+    ],
+)
+def test_the_days_that_all_periods_have(first, last, kind, label):
+    covered = periods.Coverage(date.fromisoformat(first), date.fromisoformat(last))
+    same = periods.same_days(covered, kind)
+    assert (same.label if same else None) == label
+
+
+def test_a_comparison_without_the_warning_goes_back_and_then_gets_it_from_code():
+    llm = Script(BY_YEAR, *["Em 2026 foram R$ 60,50, mais que em 2025."] * 3)
+    answer = agent(llm).answer("2026 foi melhor que 2025?", [])
+    assert "sem avisar" in llm.told()
+    assert answer.text.endswith(
+        "Os dados de 2025 só começam em 01/12/2025; os dados de 2026 só vão até "
+        "20/02/2026, então a comparação não é entre períodos iguais."
+    )
+    assert answer.unchecked == []
+
+
+def test_a_chart_by_year_says_that_one_is_not_complete():
+    def made(sql, x):
+        call = {"tool": "make_chart", "args": {"sql": sql, "type": "bar", "x_label": x, "x_format":
+                "text", "y_label": "Pedidos", "y_format": "integer"}}
+        it = agent(Script(call, "Certo."))
+        it.answer("?", [])
+        finding = list(it.aliases.by_alias.values())[-1]
+        follows_contract("finding", finding)
+        return finding["caveats"]
+
+    assert made("SELECT year(data)::text, count(*) FROM pedidos GROUP BY 1", "Ano") == [
+        "incomplete_period"
+    ]
+    assert made("SELECT regiao, count(*) FROM clientes GROUP BY 1", "Região") == []
 
 
 # --- charts on request ------------------------------------------------------------------------------

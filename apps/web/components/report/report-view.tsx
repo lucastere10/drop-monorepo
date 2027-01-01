@@ -9,6 +9,7 @@ const CAVEATS: Record<Finding["caveats"][number], string> = {
   many_empty_values: "Há muitos valores vazios nesta conta.",
   not_a_cause: "Os dois andam juntos, mas isso não prova a causa.",
   depends_on_quality_issue: "Depende de uma das ressalvas no fim do relatório.",
+  incomplete_period: "Um dos períodos tem menos dados do que os outros: não compare o total dele.",
 }
 
 const CHART_NAMES: Record<ChartType, string> = {

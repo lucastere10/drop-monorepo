@@ -75,7 +75,7 @@
         }
       }
     },
-    "caveats": { "type": "array", "items": { "enum": ["small_sample", "many_empty_values", "not_a_cause", "depends_on_quality_issue"] } }
+    "caveats": { "type": "array", "items": { "enum": ["small_sample", "many_empty_values", "not_a_cause", "depends_on_quality_issue", "incomplete_period"] } }
   },
   "allOf": [
     { "if": { "properties": { "kind": { "const": "threshold" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "strip" } } } } } },

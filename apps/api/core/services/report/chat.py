@@ -18,7 +18,7 @@ from functools import cached_property
 import pandas as pd
 from django.utils import timezone
 
-from core.services.report import check
+from core.services.report import check, periods
 from core.services.report.facts import Aliases, describe, needed, prepare
 from core.services.report.numbers import Known, unknown
 from core.services.report.query import QueryRefused, Warehouse
@@ -49,6 +49,15 @@ tabelas nem títulos.
 - Escreva números no formato brasileiro: 1.234,5 e R$ 1.234,50. Diga o período e o filtro usados \
 quando isso mudar o sentido.
 - Se a pergunta tiver mais de um sentido, escolha o mais provável e diga qual foi.
+- Ao comparar anos, semestres, trimestres ou meses, veja "datas" no resultado da consulta. Se um \
+período comparado estiver em "incompletos", responda primeiro o que foi perguntado, com os números \
+de "linhas", e depois diga em uma frase o dia em que os dados começam ou terminam. Se vier \
+"mesmos_dias", é a mesma consulta só com os dias que todos os períodos têm, que o programa já fez \
+por você: conte também esse \
+resultado, que é a comparação justa, e veja em "quem_tem_o_maior_valor" se ela muda quem está na \
+frente. Nunca diga o que acontece nos mesmos \
+meses sem esses números. Se não houver "incompletos", ou se a pergunta não comparar períodos, não \
+toque no assunto.
 - Se a pergunta fala de algo que não está nas tabelas, como vendedor ou lucro, diga que os dados \
 não têm isso. Nunca troque por algo parecido sem avisar.
 - Se nenhuma linha atende ao filtro, diga que não há dados, e de quando a quando eles vão. Não \
@@ -234,6 +243,8 @@ class Agent:
 
     steps: list[str] = field(default_factory=list)
     queries: list[dict] = field(default_factory=list)
+    # For each query, the days that its date columns cover, and its rows.
+    dated: list[tuple[dict[str, periods.Coverage], list[list]]] = field(default_factory=list)
     changed: bool = False
 
     def __post_init__(self) -> None:
@@ -278,7 +289,7 @@ class Agent:
         ]
         deadline = time.monotonic() + SECONDS
         corrections = 0
-        text, missing = "", []
+        text, missing, uneven = "", [], []
         try:
             for turn in range(1, MAX_TURNS + 1):
                 last = turn == MAX_TURNS or time.monotonic() > deadline
@@ -295,18 +306,21 @@ class Agent:
                     continue
                 text = result["content"].strip()
                 missing = unknown(text, self.known)
-                if text and not missing:
+                uneven = periods.unfair(text, self.dated)
+                if text and not missing and not uneven:
                     break
                 if last or corrections >= MAX_CORRECTIONS:
                     break
                 corrections += 1
                 messages += [
                     {"role": "assistant", "content": text or "(vazio)"},
-                    {"role": "user", "content": _correction(missing)},
+                    {"role": "user", "content": _correction(text, missing, uneven)},
                 ]
         finally:
             if "warehouse" in self.__dict__:
                 self.warehouse.close()
+        if text and uneven:
+            text += f"\n\n{periods.notice(uneven)}"
         logger.info(
             "chat answered turns=%s queries=%s corrections=%s unchecked=%s",
             turn,
@@ -320,6 +334,7 @@ class Agent:
                     "queries": len(self.queries),
                     "corrections": corrections,
                     "unchecked": len(missing),
+                    "uneven_periods": len(uneven),
                     "changed": self.changed,
                 }
             },
@@ -349,7 +364,8 @@ class Agent:
         except (ToolRefused, QueryRefused, ChartRefused) as exc:
             out = {"erro": str(exc)}
         except (KeyError, TypeError, ValueError) as exc:
-            logger.info("chat tool misused tool=%s", call["name"], exc_info=True)
+            # A mistake of ours looks the same to the AI, so it has to be easy to find in the log.
+            logger.warning("chat tool failed tool=%s", call["name"], exc_info=True)
             out = {"erro": f"Argumentos errados: {type(exc).__name__}. Confira a descrição."}
         return {
             "role": "tool",
@@ -419,7 +435,63 @@ class Agent:
                 f"Só as primeiras {ROWS_TO_AI} de {len(result.rows)}{' ou mais' * result.cut}. "
                 "Agrupe ou filtre se precisar do resto."
             )
-        return out
+        return {**out, **self._dates(sql, result.rows)}
+
+    def _dates(self, sql: str, rows: list[list]) -> dict:
+        """Which periods of the query are not complete. Nothing when all of them are."""
+        covered = periods.coverage(sql, self.tables)
+        kind = periods.compared_kind(sql, rows)
+        days = {name: periods.same_days(cover, kind) for name, cover in covered.items()}
+        fair = self._same_days(sql, rows, {k: v for k, v in days.items() if v}) if any(days.values()) else {}
+        if fair is None:
+            return {}
+        self.dated.append((covered, rows))
+        found = {
+            name: {
+                "de": cover.first,
+                "ate": cover.last,
+                "incompletos": [p.label for p in incomplete],
+            }
+            for name, cover in covered.items()
+            if (incomplete := periods.relevant(cover, rows))
+        }
+        return {**({"datas": found} if found else {}), **fair}
+
+    def _same_days(
+        self, sql: str, rows: list[list], days: dict[str, periods.SameDays]
+    ) -> dict | None:
+        """The same query, only with the days that all the periods have. None when that changes
+        nothing: the query already compares the same days, and there is nothing to warn about."""
+        tables = dict(self.tables)
+        for name, same in days.items():
+            table, column = name.rsplit(".", 1)
+            tables[table] = tables[table][same.rows(tables[table][column])]
+        house = Warehouse(tables)
+        try:
+            fair = house.run(sql)
+        except QueryRefused:
+            return {}
+        finally:
+            house.close()
+        if fair.rows == rows:
+            return None
+        label = "; ".join(dict.fromkeys(same.label for same in days.values()))
+        self.known.add_rows(fair.rows)
+        self.known.add_text(" ".join(str(n) for same in days.values() for n in (*same.since, *same.until)))
+        self.queries.append(
+            {
+                "reason": f"A mesma conta, só {label}",
+                "sql": sql,
+                "columns": fair.columns,
+                "rows": fair.rows[:20],
+                "total": len(fair.rows),
+            }
+        )
+        out = {"quais": label, "linhas": fair.rows[:ROWS_TO_AI]}
+        total, same = (periods.largest(fair.columns, r) for r in (rows, fair.rows))
+        if total and same:
+            out["quem_tem_o_maior_valor"] = {"no_total": total, "nos_mesmos_dias": same}
+        return {"mesmos_dias": out}
 
     def _part(self, args: dict) -> dict:
         from core.services.findings import analyze, words
@@ -467,13 +539,16 @@ class Agent:
                 sql,
             )
         )
+        if periods.compares_incomplete(result.rows, periods.coverage(sql, self.tables)):
+            finding["caveats"].append("incomplete_period")
         taken = {f["id"] for f in self.aliases.by_alias.values()}
         base, n = finding["id"], 2
         while finding["id"] in taken:
             finding["id"], n = f"{base}_{n}", n + 1
         self.known.add_rows(result.rows)
         self._learn(finding)
-        return {"grafico": describe(self.aliases.add(finding), finding)}
+        out = {"grafico": describe(self.aliases.add(finding), finding)}
+        return {**out, **self._dates(sql, result.rows)}
 
     def _edit(self, args: dict) -> dict:
         draft = copy.deepcopy(self.content)
@@ -571,10 +646,21 @@ class Agent:
             raise ToolRefused("Ação desconhecida.")
 
 
-def _correction(missing: list[str]) -> str:
-    if not missing:
+def _correction(text: str, missing: list[str], uneven: list) -> str:
+    if not text:
         return "A resposta veio vazia. Responda à pergunta."
-    return (
-        f"O programa não achou de onde vêm estes números da sua resposta: {', '.join(missing)}. "
-        "Peça-os com query_data, ou responda sem eles. Não comente esta mensagem com a pessoa."
-    )
+    out = []
+    if missing:
+        out.append(
+            f"O programa não achou de onde vêm estes números da sua resposta: {', '.join(missing)}. "
+            "Peça-os com query_data, ou responda sem eles."
+        )
+    if uneven:
+        out.append(
+            f"A resposta compara períodos sem avisar que um deles está incompleto. "
+            f"{periods.notice(uneven)} Acrescente isso em uma frase curta, e o resultado de "
+            '"mesmos_dias", se veio na consulta.'
+        )
+    # Without this, the next answer may bring only the correction.
+    out.append("A pessoa não viu a resposta anterior: escreva-a inteira de novo, já corrigida.")
+    return " ".join([*out, "Não comente esta mensagem com a pessoa."])

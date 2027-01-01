@@ -127,7 +127,7 @@ _ADJECTIVES = _words(
     "unitario unitaria medio media total bruto liquido final inicial maximo minimo mensal anual "
     "diario real"
 )
-_MONTHS = (
+MONTHS = (
     "janeiro",
     "fevereiro",
     "março",
@@ -210,5 +210,5 @@ def swap_marks(text: str) -> str:
 
 
 def day(value: date, *, whole_month: bool) -> str:
-    month = f"{_MONTHS[value.month - 1]} de {value.year}"
+    month = f"{MONTHS[value.month - 1]} de {value.year}"
     return month if whole_month else f"{value.day} de {month}"
