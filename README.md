@@ -105,6 +105,8 @@ apps/api         Django + DRF (uv)
 apps/web         Next.js + shadcn
 packages/ai      LLM OpenAI / Gemini
 infra/cloudbuild
+contracts        Formatos trocados entre navegador, API e relatório
+examples         Empresa fictícia de exemplo e o gabarito dela
 ```
 
 ## Docs

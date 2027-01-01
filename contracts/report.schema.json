@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "headline", "summary", "blocks", "quality", "next_steps", "findings"],
+  "properties": {
+    "version": { "const": 1 },
+    "headline": { "$ref": "#/$defs/text" },
+    "summary": { "$ref": "#/$defs/text" },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "finding_id", "title", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "finding_id": { "type": "string" },
+          "title": { "$ref": "#/$defs/text" },
+          "text": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "quality": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "columns", "count", "total", "message"],
+        "properties": {
+          "code": { "enum": ["missing_match", "duplicate", "value_mismatch", "empty_values", "different_spelling"] },
+          "columns": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "table.column" },
+          "count": { "type": "integer", "minimum": 1 },
+          "total": { "type": "integer", "minimum": 1 },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "next_steps": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/text" } },
+    "findings": { "type": "array", "minItems": 1, "items": { "$ref": "finding.schema.json" }, "description": "The ones used by the blocks" }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([^0-9{]|\\{\\{[a-z0-9_:.>-]+#[a-z][a-z0-9_]*\\}\\})+$",
+      "description": "No digits. A number is {{finding_id#fact_id}}"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "kind", "columns", "strength", "p_value", "n", "facts", "chart", "caveats"],
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9_:.>-]+$", "description": "Same data, same id" },
+    "kind": { "enum": ["threshold", "relation", "category_cross", "change_over_time", "concentration", "before_after"] },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["table", "name", "role"],
+        "properties": {
+          "table": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "enum": ["measure", "group", "time", "place", "identifier"] }
+        }
+      }
+    },
+    "strength": { "type": "number", "minimum": 0, "maximum": 1 },
+    "p_value": { "type": "number", "minimum": 0, "maximum": 1 },
+    "n": { "type": "integer", "minimum": 1, "description": "Rows behind the finding" },
+    "facts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/fact" } },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "x", "y", "data", "marks"],
+      "properties": {
+        "type": { "enum": ["strip", "scatter", "heatmap", "line", "pareto", "dumbbell"] },
+        "x": { "$ref": "#/$defs/axis" },
+        "y": { "$ref": "#/$defs/axis" },
+        "data": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": ["number", "string"] },
+              "y": { "type": ["number", "string"] },
+              "value": { "type": "number", "description": "strip and scatter: how many rows; heatmap: the cell; pareto: running share in percent; dumbbell: y is before, value is after" },
+              "highlight": { "type": "boolean" }
+            }
+          }
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["axis", "at", "label"],
+            "properties": {
+              "axis": { "enum": ["x", "y"] },
+              "at": { "type": ["number", "string"] },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "caveats": { "type": "array", "items": { "enum": ["small_sample", "many_empty_values", "not_a_cause", "depends_on_quality_issue"] } }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "threshold" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "strip" } } } } } },
+    { "if": { "properties": { "kind": { "const": "relation" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "scatter" } } } } } },
+    { "if": { "properties": { "kind": { "const": "category_cross" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "heatmap" } } } } } },
+    { "if": { "properties": { "kind": { "const": "change_over_time" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "line" } } } } } },
+    { "if": { "properties": { "kind": { "const": "concentration" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "pareto" } } } } } },
+    { "if": { "properties": { "kind": { "const": "before_after" } } }, "then": { "properties": { "chart": { "properties": { "type": { "const": "dumbbell" } } } } } }
+  ],
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "value", "format"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Unique in the finding" },
+        "label": { "type": "string" },
+        "value": { "type": ["number", "string"] },
+        "format": { "enum": ["integer", "decimal", "percent", "currency", "date", "text"], "description": "percent: 57.2 means 57,2%" }
+      }
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "format"],
+      "properties": {
+        "label": { "type": "string" },
+        "format": { "enum": ["integer", "decimal", "percent", "currency", "date", "text"] }
+      }
+    }
+  }
+}
