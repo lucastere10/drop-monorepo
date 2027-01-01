@@ -158,10 +158,10 @@
    "new": false,
    "question": "Qual o total do Sul em março?",
    "expected": "40.562,93",
-   "answer": "A receita do Sul em março de 2026 foi de **R$ 40.562,93**.",
+   "answer": "O total foi **R$ 40.562,93** em receita no **Sul, em março de 2026**.",
    "right": true,
-   "seconds": 5.9,
-   "cost": 0.00243
+   "seconds": 4.5,
+   "cost": 0.00246
   },
   {
    "company": "Loja de luminárias",
@@ -170,8 +170,8 @@
    "expected": "2.565",
    "answer": "Foram feitos **2.565 pedidos em 2026**.",
    "right": true,
-   "seconds": 2.5,
-   "cost": 0.00211
+   "seconds": 2.2,
+   "cost": 0.00217
   },
   {
    "company": "Loja de luminárias",
@@ -180,58 +180,58 @@
    "expected": "site · 2.060",
    "answer": "O **site** tem mais pedidos: **2.060**.",
    "right": true,
-   "seconds": 2.9,
-   "cost": 0.0021
+   "seconds": 3.2,
+   "cost": 0.00214
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual a nota média dos pedidos?",
    "expected": "4,14",
-   "answer": "A nota média dos pedidos foi **4,14**, considerando os pedidos com nota entre **01/07/2025 e 31/12/2026**.",
+   "answer": "A nota média dos pedidos é **4,14**, considerando os **3.680 pedidos com nota**. Há **320 pedidos sem nota**.",
    "right": true,
-   "seconds": 3.1,
-   "cost": 0.00212
+   "seconds": 2.2,
+   "cost": 0.00217
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "E a nota média de quem comprou pelo site?",
    "expected": "4,12",
-   "answer": "A nota média de quem comprou pelo site foi **4,12**, considerando as avaliações de **01/07/2025 a 31/12/2026**.",
+   "answer": "A nota média de quem comprou pelo site foi **4,12**, considerando os pedidos com nota entre **01/07/2025 e 31/12/2026**. Ao todo, foram **1.894 pedidos avaliados**.",
    "right": true,
-   "seconds": 3.1,
-   "cost": 0.00217
+   "seconds": 3.3,
+   "cost": 0.00225
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Quantos clientes temos no Nordeste?",
    "expected": "234",
-   "answer": "Temos 234 clientes no Nordeste.",
+   "answer": "Há 234 clientes no Nordeste.",
    "right": true,
-   "seconds": 2.7,
-   "cost": 0.00206
+   "seconds": 2.3,
+   "cost": 0.00212
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual produto traz mais receita? Quanto?",
    "expected": "Luminária Externa 1 · 480.509,02",
-   "answer": "O produto que traz mais receita é **Luminária Externa 1**, com **R$ 480.509,02**, considerando todos os pedidos de 01/07/2025 a 31/12/2026.",
+   "answer": "O produto que traz mais receita é **Luminária Externa 1 (SKU VL-002)**, com **R$ 480.509,02**. Considerando os pedidos de **01/07/2025 a 31/12/2026**.",
    "right": true,
    "seconds": 3.3,
-   "cost": 0.00233
+   "cost": 0.00238
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual foi a receita total?",
    "expected": "2.887.463,47",
-   "answer": "A receita total foi de **R$ 2.887.463,47**, considerando os pedidos de **01/07/2025 a 31/12/2026**.",
+   "answer": "A receita total foi de **R$ 2.887.463,47**, no período de **01/07/2025 a 31/12/2026**.",
    "right": true,
-   "seconds": 2.5,
-   "cost": 0.00222
+   "seconds": 3.2,
+   "cost": 0.00232
   },
   {
    "company": "Loja de luminárias",
@@ -241,47 +241,47 @@
    "answer": "Há 37 pedidos sem pagamento.",
    "right": true,
    "seconds": 2.4,
-   "cost": 0.00213
+   "cost": 0.00216
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual o valor médio de um pedido?",
    "expected": "721,87",
-   "answer": "O valor médio de um pedido foi de **R$ 721,87**, considerando os pedidos de **01/07/2025 a 31/12/2026**.",
+   "answer": "O valor médio de um pedido foi **R$ 721,87**, considerando 4.000 pedidos de **01/07/2025 a 31/12/2026**.",
    "right": true,
-   "seconds": 3.9,
-   "cost": 0.00234
+   "seconds": 3.3,
+   "cost": 0.00243
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Quantos dias leva em média a entrega no Norte?",
    "expected": "12,03",
-   "answer": "No Norte, a entrega leva em média **12,03 dias**, considerando os pedidos da região.",
+   "answer": "A entrega no Norte leva, em média, **12,03 dias**.",
    "right": true,
-   "seconds": 2.7,
-   "cost": 0.00213
+   "seconds": 2.6,
+   "cost": 0.00219
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Que porcentagem dos pedidos demora mais de 10 dias?",
    "expected": "16,60",
-   "answer": "16,6% dos pedidos demoram mais de 10 dias, considerando os pedidos com prazo de entrega informado, de 01/07/2025 a 31/12/2026.",
+   "answer": "16,6% dos pedidos demoram mais de 10 dias: 664 de 4.000 pedidos, no período de 01/07/2025 a 31/12/2026.",
    "right": true,
-   "seconds": 4.3,
-   "cost": 0.00215
+   "seconds": 2.8,
+   "cost": 0.00225
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Em que mês houve mais pedidos?",
    "expected": "março",
-   "answer": "Março de 2026 foi o mês com mais pedidos: 269.",
+   "answer": "Março de 2026 foi o mês com mais pedidos, com 269. A análise cobre pedidos de julho de 2025 a dezembro de 2026.",
    "right": true,
-   "seconds": 2.2,
-   "cost": 0.00209
+   "seconds": 2.5,
+   "cost": 0.0022
   },
   {
    "company": "Loja de luminárias",
@@ -290,68 +290,68 @@
    "expected": "5.593 ou 2.127",
    "answer": "Foram vendidas **5.593 luminárias** da categoria **Externa**.",
    "right": true,
-   "seconds": 2.9,
-   "cost": 0.00224
+   "seconds": 3.5,
+   "cost": 0.00237
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual a forma de pagamento mais usada?",
    "expected": "pix",
-   "answer": "Pix é a forma de pagamento mais usada, com 1.347 pagamentos. Considerei a quantidade de pagamentos registrados, de 01/07/2025 a 03/01/2027.",
+   "answer": "Pix é a forma de pagamento mais usada, com 1.347 pagamentos únicos. Em seguida vêm cartão, com 1.331, e boleto, com 1.297.",
    "right": true,
-   "seconds": 2.8,
-   "cost": 0.00216
+   "seconds": 3.2,
+   "cost": 0.00224
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Quanto o Sudeste vendeu a mais que o Sul?",
    "expected": "616.315,35",
-   "answer": "O Sudeste vendeu R$ 616.315,35 a mais que o Sul, considerando a receita de julho de 2025 a dezembro de 2026.",
+   "answer": "O Sudeste vendeu **R$ 616.315,35 a mais** que o Sul, considerando todo o período disponível nos pedidos.",
    "right": true,
-   "seconds": 5.6,
-   "cost": 0.00377
+   "seconds": 7.2,
+   "cost": 0.00429
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Quem é o cliente que mais comprou?",
    "expected": "Pessoa 0210 ou Pessoa 0152 ou Pessoa 0710",
-   "answer": "O cliente que mais comprou foi **Pessoa 0152**, com **R$ 9.268,60** em receita em **10 pedidos**, entre **01/07/2025 e 31/12/2026**.",
+   "answer": "O cliente que mais comprou foi **Pessoa 0152**, com **R$ 9.268,60** em receita nos pedidos registrados.",
    "right": true,
-   "seconds": 4.2,
-   "cost": 0.0024
+   "seconds": 3.4,
+   "cost": 0.00241
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Quantos pedidos chegaram em até 3 dias?",
    "expected": "482",
-   "answer": "482 pedidos chegaram em até 3 dias, considerando todo o período disponível.",
+   "answer": "482 pedidos chegaram em até 3 dias.",
    "right": true,
-   "seconds": 2.7,
-   "cost": 0.00208
+   "seconds": 2.5,
+   "cost": 0.00218
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual fornecedor traz mais receita?",
    "expected": "Fornecedor B",
-   "answer": "O Fornecedor B traz mais receita: R$ 840.240,91, considerando os pedidos de 01/07/2025 a 31/12/2026.",
+   "answer": "O **Fornecedor B** traz mais receita: **R$ 840.240,91**, considerando os pedidos de **01/07/2025 a 31/12/2026**.",
    "right": true,
-   "seconds": 3.5,
-   "cost": 0.00232
+   "seconds": 3.7,
+   "cost": 0.00243
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual a nota média até 10 dias de entrega e depois disso?",
    "expected": "4,54 · 2,16",
-   "answer": "Até 10 dias de entrega, a nota média é **4,54**. Depois de 10 dias, é **2,16**.",
+   "answer": "A nota média foi de **4,54** para entregas de até 10 dias e de **2,16** para entregas acima de 10 dias. A conta considera apenas pedidos com nota preenchida.",
    "right": true,
-   "seconds": 5.2,
-   "cost": 0.00354
+   "seconds": 5.4,
+   "cost": 0.00366
   },
   {
    "company": "Loja de luminárias",
@@ -360,68 +360,108 @@
    "expected": "405",
    "answer": "405 pedidos receberam nota 1 ou 2.",
    "right": true,
-   "seconds": 2.3,
-   "cost": 0.00211
+   "seconds": 2.4,
+   "cost": 0.00216
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual região tem a pior nota média?",
    "expected": "Norte",
-   "answer": "A região Norte tem a pior nota média: 2,73. O cálculo considera pedidos com nota preenchida.",
+   "answer": "A região Norte tem a pior nota média: **2,73**, considerando **239 pedidos com nota**.",
    "right": true,
-   "seconds": 2.6,
-   "cost": 0.00217
+   "seconds": 2.7,
+   "cost": 0.00227
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual foi a receita de março de 2024?",
    "expected": "os dados não dizem",
-   "answer": "Não há dados de receita em março de 2024. Os pedidos disponíveis vão de julho de 2025 a dezembro de 2026.",
+   "answer": "Não há dados de receita para março de 2024. Os pedidos disponíveis vão de 01/07/2025 a 31/12/2026.",
    "right": true,
-   "seconds": 3.3,
-   "cost": 0.00232
+   "seconds": 3.5,
+   "cost": 0.00241
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Qual vendedor vendeu mais?",
    "expected": "os dados não dizem",
-   "answer": "Os dados não têm vendedor, então não dá para identificar quem vendeu mais.",
+   "answer": "Os dados não têm informação de vendedor. Eles só permitem analisar pedidos, canais, clientes, produtos e fornecedores.",
    "right": true,
-   "seconds": 0.9,
-   "cost": 0.00099
+   "seconds": 1.0,
+   "cost": 0.00103
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "O desconto causa o aumento das vendas?",
    "expected": "os dados não dizem",
-   "answer": "Não dá para afirmar que o desconto causa o aumento das vendas. Nos dados, há associação: de 0% para 20% de desconto, a quantidade vendida subiu de 4.622 para 4.658 unidades, e a receita caiu de R$ 819.122,38 para R$ 675.737,18 no período analisado. Isso pode refletir outros fatores, como produtos e pedidos diferentes.",
+   "answer": "Não dá para dizer que o desconto causa o aumento das vendas. Os dados mostram associação: pedidos com desconto acima de 10% tiveram média de 4,9128 itens e R$ 725,54 de receita por pedido, contra 1,9331 itens e R$ 342,59 sem desconto.\n\nIsso pode refletir outros fatores, como produto, canal ou tipo de cliente. Os dados não permitem provar causa.",
    "right": true,
-   "seconds": 4.4,
-   "cost": 0.00251
+   "seconds": 9.1,
+   "cost": 0.00458
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": false,
+   "question": "Quanto a receita de 2026 foi maior que a de 2025?",
+   "expected": "822.875,09 · avisa que um período está incompleto",
+   "answer": "Sim. Nos dados disponíveis, a receita de 2026 foi **R$ 822.875,09 maior**, uma alta de **79,7%**: **R$ 1.855.169,28** em 2026 contra **R$ 1.032.294,19** em 2025.\n\nA comparação não cobre o ano todo: 2025 começa em **1º de julho**. Nos mesmos dias, de julho a dezembro, 2026 teve **R$ 883.320,81**, ficando **R$ 148.973,38 abaixo** de 2025 (**-14,4%**).",
+   "right": true,
+   "seconds": 9.5,
+   "cost": 0.00394
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": false,
+   "question": "Qual ano vendeu mais?",
+   "expected": "2026 · avisa que um período está incompleto",
+   "answer": "No total, 2026 vendeu mais: R$ 1.855.169,28, contra R$ 1.032.294,19 em 2025. A comparação usa 2025 de 1º de julho a 31 de dezembro e 2026 o ano inteiro.\n\nNos mesmos meses, 2025 ficou à frente: R$ 1.032.294,19 contra R$ 883.320,81 em 2026.",
+   "right": true,
+   "seconds": 4.2,
+   "cost": 0.00262
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": false,
+   "question": "Em qual ano tivemos mais pedidos, e quantos?",
+   "expected": "2026 · 2.565 · avisa que um período está incompleto",
+   "answer": "2026 teve mais pedidos: 2.565, contra 1.435 em 2025.\n\nA comparação não cobre o ano todo: os dados começam em 1º de julho de 2025. Nos mesmos dias, de 1º de julho a 31 de dezembro, 2025 teve 1.435 pedidos e 2026 teve 1.220.",
+   "right": true,
+   "seconds": 3.6,
+   "cost": 0.00235
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": false,
+   "question": "Compare a receita do segundo semestre de 2025 com a do segundo semestre de 2026",
+   "expected": "1.032.294,19 · 883.320,81 · sem aviso, porque os períodos são completos",
+   "answer": "No 2º semestre de 2025, a receita foi de **R$ 1.032.294,19**. No mesmo período de 2026, foi de **R$ 883.320,81**.\n\nAssim, o 2º semestre de 2025 teve a maior receita. Os dados cobrem de **1º de julho a 31 de dezembro** em ambos os anos.",
+   "right": true,
+   "seconds": 6.2,
+   "cost": 0.00299
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Quanto a loja física vendeu em abril de 2026?",
    "expected": "7.923,15",
-   "answer": "A loja física vendeu **R$ 7.923,15** em abril de 2026.",
+   "answer": "A loja física vendeu **R$ 7.923,15** em abril de 2026, considerando a receita dos itens com desconto.",
    "right": true,
    "seconds": 3.1,
-   "cost": 0.00228
+   "cost": 0.00237
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual foi o mês com a maior receita, e de quanto?",
    "expected": "março · 196.864,46",
-   "answer": "O mês com maior receita foi março de 2026, com R$ 196.864,46.",
+   "answer": "Março de 2026 teve a maior receita: **R$ 196.864,46**. Os dados de pedidos vão de julho de 2025 a dezembro de 2026.",
    "right": true,
-   "seconds": 2.9,
-   "cost": 0.00224
+   "seconds": 3.0,
+   "cost": 0.00235
   },
   {
    "company": "Loja de luminárias",
@@ -430,28 +470,28 @@
    "expected": "39",
    "answer": "Foram vendidos **39 produtos diferentes** para clientes do **Norte**.",
    "right": true,
-   "seconds": 2.6,
-   "cost": 0.00217
+   "seconds": 2.9,
+   "cost": 0.00228
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual a nota média dos pedidos pagos com pix?",
    "expected": "4,13",
-   "answer": "A nota média dos pedidos pagos com Pix é **4,13**.",
+   "answer": "A nota média dos pedidos pagos com Pix foi **4,13**, considerando os pedidos com nota entre **01/07/2025 e 31/12/2026**. 107 pedidos estavam sem nota.",
    "right": true,
-   "seconds": 2.5,
-   "cost": 0.00216
+   "seconds": 2.9,
+   "cost": 0.00233
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual foi o pedido de maior valor? Diga o código dele.",
    "expected": "P01139",
-   "answer": "O pedido de maior valor foi o **P01139**, no valor de **R$ 3.622,92**.",
+   "answer": "O pedido de maior valor foi o código **P01139**, no valor de **R$ 3.622,92**.",
    "right": true,
-   "seconds": 3.2,
-   "cost": 0.00223
+   "seconds": 3.0,
+   "cost": 0.00229
   },
   {
    "company": "Loja de luminárias",
@@ -460,28 +500,18 @@
    "expected": "149",
    "answer": "149 clientes fizeram mais de 5 pedidos.",
    "right": true,
-   "seconds": 2.9,
-   "cost": 0.00226
+   "seconds": 2.8,
+   "cost": 0.00219
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Quanto foi dado de desconto no total, em reais?",
    "expected": "341.172,93",
-   "answer": "O desconto total foi de **R$ 341.172,93**, considerando todos os itens.",
+   "answer": "Foi dado **R$ 341.172,93** de desconto no total, considerando todos os itens.",
    "right": true,
-   "seconds": 2.4,
-   "cost": 0.00214
-  },
-  {
-   "company": "Loja de luminárias",
-   "new": true,
-   "question": "Quanto a receita de 2026 foi maior que a de 2025?",
-   "expected": "822.875,09",
-   "answer": "Em 2026, a receita foi **R$ 822.875,09 maior** que em 2025 — alta de **79,7%**. A comparação considera as vendas de **01/01/2025 a 31/12/2026**.",
-   "right": true,
-   "seconds": 4.0,
-   "cost": 0.00247
+   "seconds": 2.8,
+   "cost": 0.00223
   },
   {
    "company": "Loja de luminárias",
@@ -490,18 +520,18 @@
    "expected": "2.125",
    "answer": "2.125 pedidos têm mais de um produto diferente.",
    "right": true,
-   "seconds": 2.4,
-   "cost": 0.00215
+   "seconds": 2.8,
+   "cost": 0.00218
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual a receita média por cliente no Sudeste?",
    "expected": "2.489,33 ou 2.396,23",
-   "answer": "A receita média por cliente no Sudeste foi de **R$ 2.396,23**, considerando todos os clientes da região e o período disponível de **01/07/2025 a 31/12/2026**.",
+   "answer": "A receita média por cliente no Sudeste foi de **R$ 2.489,33**, considerando os **489 clientes com pedidos**.",
    "right": true,
-   "seconds": 5.3,
-   "cost": 0.00236
+   "seconds": 5.5,
+   "cost": 0.0026
   },
   {
    "company": "Loja de luminárias",
@@ -510,78 +540,138 @@
    "expected": "Fornecedor F · 22",
    "answer": "O Fornecedor F tem o maior prazo: 22 dias.",
    "right": true,
-   "seconds": 2.1,
-   "cost": 0.0021
+   "seconds": 2.3,
+   "cost": 0.00218
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual produto tem a maior diferença em reais entre o preço de tabela e o custo?",
    "expected": "Luminária Industrial 3",
-   "answer": "A **Luminária Industrial 3** tem a maior diferença: **R$ 212,18** entre o preço de tabela e o custo.",
+   "answer": "A **Luminária Industrial 3** tem a maior diferença: **R$ 212,18** entre o preço de tabela (**R$ 410,98**) e o custo (**R$ 198,80**).",
    "right": true,
-   "seconds": 2.6,
-   "cost": 0.00211
+   "seconds": 2.9,
+   "cost": 0.00225
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Quantos pedidos foram pagos duas vezes?",
    "expected": "12",
-   "answer": "12 pedidos tiveram dois ou mais registros de pagamento.",
+   "answer": "12 pedidos foram pagos exatamente duas vezes.",
    "right": true,
-   "seconds": 2.5,
-   "cost": 0.00218
+   "seconds": 4.7,
+   "cost": 0.00225
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Em que dia da semana entram mais pedidos?",
    "expected": "quinta",
-   "answer": "Quinta-feira é o dia com mais pedidos: 603. Considerei todos os pedidos de 01/07/2025 a 31/12/2026.",
+   "answer": "Quinta-feira é o dia com mais pedidos: 603, no período de 01/07/2025 a 31/12/2026.",
    "right": true,
-   "seconds": 3.6,
-   "cost": 0.00237
+   "seconds": 2.9,
+   "cost": 0.0023
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual o valor médio de um pedido feito pelo marketplace?",
    "expected": "719,73",
-   "answer": "O valor médio de um pedido feito pelo marketplace foi de **R$ 719,73**, considerando todo o período disponível.",
+   "answer": "O valor médio de um pedido no marketplace foi **R$ 719,73**, considerando 1.321 pedidos de **01/07/2025 a 31/12/2026**.",
    "right": true,
-   "seconds": 3.7,
-   "cost": 0.00235
+   "seconds": 3.4,
+   "cost": 0.00243
   },
   {
    "company": "Loja de luminárias",
    "new": true,
    "question": "Qual a idade média dos clientes?",
    "expected": "os dados não dizem",
-   "answer": "Os dados não têm a idade dos clientes, então não dá para calcular a média. Há apenas a data de cadastro.",
+   "answer": "Os dados não têm a idade dos clientes, então não dá para calcular a média. Eles têm a data de cadastro, mas isso não informa a idade.",
    "right": true,
-   "seconds": 1.4,
-   "cost": 0.00107
+   "seconds": 1.3,
+   "cost": 0.00108
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "Em que ano o marketplace teve mais pedidos, e quantos foram?",
+   "expected": "2026 · 892 · avisa que um período está incompleto",
+   "answer": "O marketplace teve mais pedidos em 2026, com 892. Em 2025, foram 429 pedidos, mas os dados começam em 1º de julho; comparando o mesmo período, de julho a dezembro, 2026 também lidera, com 484 pedidos.",
+   "right": true,
+   "seconds": 3.3,
+   "cost": 0.00237
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "Qual ano teve a maior receita no Sudeste, e de quanto?",
+   "expected": "2026 · 808.056,48 · avisa que um período está incompleto",
+   "answer": "O ano com maior receita no Sudeste foi **2026**, com **R$ 808.056,48**.\n\nA comparação não cobre o ano inteiro: os dados de 2025 começam em **1º de julho**. Considerando os mesmos dias, de julho a dezembro, **2025 liderou**, com **R$ 409.226,31**, contra **R$ 380.834,77** em 2026.",
+   "right": true,
+   "seconds": 4.2,
+   "cost": 0.00257
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "Compare o número de pedidos de julho a dezembro de 2025 com o de julho a dezembro de 2026",
+   "expected": "1.435 · 1.220 · sem aviso, porque os períodos são completos",
+   "answer": "De julho a dezembro de 2025, foram **1.435 pedidos**. No mesmo período de 2026, foram **1.220 pedidos**. Portanto, 2025 teve mais pedidos. Os dois períodos vão de 1º de julho a 31 de dezembro.",
+   "right": true,
+   "seconds": 4.6,
+   "cost": 0.00255
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "Quanto a receita de março de 2026 foi maior que a de fevereiro de 2026?",
+   "expected": "34.254,23 · sem aviso, porque os períodos são completos",
+   "answer": "A receita de março de 2026 foi **R$ 34.254,23 maior** que a de fevereiro, uma alta de **21,1%**. Foram **R$ 196.864,46** em março contra **R$ 162.610,24** em fevereiro.",
+   "right": true,
+   "seconds": 7.4,
+   "cost": 0.0043
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "O Nordeste comprou mais em 2026 do que em 2025?",
+   "expected": "351.628,28 ou 460 · avisa que um período está incompleto",
+   "answer": "Sim, no total disponível: o Nordeste movimentou R$ 351.628,28 em 2026, contra R$ 209.703,80 em 2025 — 808 linhas contra 452.\n\nMas 2025 está incompleto: os dados começam em 1º de julho. Comparando apenas de julho a dezembro, 2026 teve R$ 161.702,40, abaixo de 2025, com R$ 209.703,80.",
+   "right": true,
+   "seconds": 9.1,
+   "cost": 0.00351
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "Quantos pedidos a loja física teve em 2025 e em 2026?",
+   "expected": "332 · 287 · avisa que um período está incompleto",
+   "answer": "A loja física teve 332 pedidos em 2025 e 287 em 2026.\n\nA comparação não cobre o ano inteiro de 2025: os dados começam em 1º de julho. Nos mesmos dias, de 1º de julho a 31 de dezembro, foram 332 pedidos em 2025 e 70 em 2026; 2025 ficou à frente.",
+   "right": true,
+   "seconds": 4.7,
+   "cost": 0.0026
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Quantos chamados foram abertos por chat?",
    "expected": "1.084",
-   "answer": "Foram abertos **1.084 chamados por chat**, considerando todo o período disponível, de 03/03/2025 a 28/09/2025.",
+   "answer": "Foram abertos **1.084 chamados por chat**.",
    "right": true,
-   "seconds": 2.1,
-   "cost": 0.00181
+   "seconds": 2.0,
+   "cost": 0.00184
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Qual o tempo médio de espera, em minutos?",
    "expected": "27,67",
-   "answer": "O tempo médio de espera foi de **27,67 minutos**, considerando os 5.000 tickets.",
+   "answer": "O tempo médio de espera foi de **27,7 minutos**, considerando **5.000 tickets**, de **03/03/2025 a 28/09/2025**.",
    "right": true,
-   "seconds": 2.4,
-   "cost": 0.00183
+   "seconds": 2.2,
+   "cost": 0.00195
   },
   {
    "company": "Central de atendimento",
@@ -590,18 +680,18 @@
    "expected": "integration ou integração · 1.544",
    "answer": "O assunto com mais chamados é **integration**, com **1.544 chamados**.",
    "right": true,
-   "seconds": 2.3,
-   "cost": 0.00181
+   "seconds": 1.9,
+   "cost": 0.00189
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Qual a nota média (csat) dos chamados do turno Night?",
    "expected": "73,99",
-   "answer": "A nota média de CSAT dos chamados do turno Night é **73,99**, considerando **1.202 chamados**.",
+   "answer": "A nota média de CSAT dos chamados do turno Night foi **73,99**, em **1.202 chamados**.",
    "right": true,
-   "seconds": 2.3,
-   "cost": 0.00186
+   "seconds": 2.2,
+   "cost": 0.00193
   },
   {
    "company": "Central de atendimento",
@@ -610,8 +700,8 @@
    "expected": "1.209",
    "answer": "Foram **1.209 chamados** de empresas do Peru.",
    "right": true,
-   "seconds": 2.0,
-   "cost": 0.00184
+   "seconds": 2.3,
+   "cost": 0.00193
   },
   {
    "company": "Central de atendimento",
@@ -620,18 +710,18 @@
    "expected": "Company 157 · 4.684,54",
    "answer": "A empresa que mais gastou foi a **Company 157**, com **R$ 4.684,54** em faturas.",
    "right": true,
-   "seconds": 2.8,
-   "cost": 0.00194
+   "seconds": 2.5,
+   "cost": 0.00198
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Quanto foi faturado para empresas do segmento Enterprise?",
    "expected": "45.720,54",
-   "answer": "O faturamento para empresas do segmento Enterprise foi de **R$ 45.720,54**.",
+   "answer": "Empresas do segmento Enterprise faturaram **R$ 45.720,54**, considerando **287 faturas** de **49 empresas**.",
    "right": true,
-   "seconds": 4.5,
-   "cost": 0.00189
+   "seconds": 2.3,
+   "cost": 0.00198
   },
   {
    "company": "Central de atendimento",
@@ -640,18 +730,18 @@
    "expected": "37,32",
    "answer": "37,32% dos chamados esperaram mais de 30 minutos — 1.866 de 5.000 chamados.",
    "right": true,
-   "seconds": 2.7,
-   "cost": 0.00192
+   "seconds": 2.6,
+   "cost": 0.00199
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Quantos chamados estão sem empresa?",
    "expected": "31 ou 45",
-   "answer": "Há 31 chamados sem empresa.",
+   "answer": "Há 31 chamados sem empresa informada.",
    "right": true,
-   "seconds": 2.1,
-   "cost": 0.00177
+   "seconds": 2.0,
+   "cost": 0.00187
   },
   {
    "company": "Central de atendimento",
@@ -660,18 +750,18 @@
    "expected": "Agent BM",
    "answer": "O agente **Agent BM** atendeu mais chamados: **141**.",
    "right": true,
-   "seconds": 2.8,
-   "cost": 0.00185
+   "seconds": 2.2,
+   "cost": 0.00195
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Qual a nota média com sol e com chuva?",
    "expected": "74,58 · 75,12",
-   "answer": "A nota média foi de **74,6 com sol** e **75,1 com chuva**, considerando todos os tickets.",
+   "answer": "A nota média foi:\n\n- Com chuva: 75,12, em 1.659 tickets.\n- Com sol: 74,58, em 1.678 tickets.\n\nA média foi um pouco maior com chuva.",
    "right": true,
-   "seconds": 2.7,
-   "cost": 0.00187
+   "seconds": 2.5,
+   "cost": 0.00196
   },
   {
    "company": "Central de atendimento",
@@ -680,28 +770,28 @@
    "expected": "julho",
    "answer": "Julho de 2025, com 776 chamados abertos.",
    "right": true,
-   "seconds": 2.0,
-   "cost": 0.00181
+   "seconds": 2.2,
+   "cost": 0.00193
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Quantos chamados cada agente atendeu, em média?",
    "expected": "125,00",
-   "answer": "Em média, cada agente atendeu **125 chamados**. Foram considerados os **40 agentes**, e cada um atendeu entre **108 e 141 chamados**.",
+   "answer": "Em média, cada agente atendeu **125 chamados**. A contagem por agente foi:\n\n- Agent BM: 141; Agent AL: 140; Agent BN: 140; Agent AI: 139\n- Agent AE: 137; Agent BB: 137; Agent AN: 134; Agent AU: 134\n- Agent AM: 133; Agent AA: 130; Agent AJ: 130; Agent BF: 130\n- Agent AZ: 129; Agent BD: 129; Agent BK: 129; Agent AR: 126\n- Agent AV: 126; Agent BE: 126; Agent AB: 125; Agent AT: 125\n- Agent BL: 125; Agent AD: 123; Agent AH: 123; Agent BH: 123\n- Agent BC: 122; Agent BI: 122; Agent AC: 121; Agent AW: 121\n- Agent AY: 119; Agent BJ: 119; Agent BA: 118; Agent AO: 117\n- Agent AQ: 117; Agent AX: 116; Agent BG: 116; Agent AG: 114\n- Agent AK: 114; Agent AF: 113; Agent AP: 109; Agent AS: 108",
    "right": true,
-   "seconds": 3.7,
-   "cost": 0.00207
+   "seconds": 4.8,
+   "cost": 0.00258
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Qual a nota média dos chamados do Brasil?",
    "expected": "74,88",
-   "answer": "A nota média dos chamados do Brasil é **74,88**, considerando as grafias “Brazil” e “BRAZIL”. Foram **1.211 chamados**.",
+   "answer": "A nota média dos chamados do Brasil foi **74,88**, considerando **1.211 chamados** de **03/03/2025 a 28/09/2025**.",
    "right": true,
-   "seconds": 3.0,
-   "cost": 0.00192
+   "seconds": 3.1,
+   "cost": 0.00207
   },
   {
    "company": "Central de atendimento",
@@ -710,18 +800,38 @@
    "expected": "Weekend ou fim de semana",
    "answer": "O turno **Weekend** tem os agentes com mais experiência, com média de **6,6 anos**.",
    "right": true,
-   "seconds": 2.2,
-   "cost": 0.00186
+   "seconds": 2.1,
+   "cost": 0.00193
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Quanto custou cada chamado, em média?",
    "expected": "os dados não dizem",
-   "answer": "Os dados não têm uma medida de custo por chamado. Eles trazem o valor das faturas, mas não o custo operacional de cada chamado.",
+   "answer": "Os dados não têm um custo ligado a cada chamado. Há faturamento nas faturas, mas não é possível saber quanto custou cada chamado sem uma ligação entre eles.",
    "right": true,
-   "seconds": 1.9,
-   "cost": 0.00105
+   "seconds": 3.6,
+   "cost": 0.00214
+  },
+  {
+   "company": "Central de atendimento",
+   "new": true,
+   "question": "Abrimos mais chamados no primeiro ou no segundo semestre de 2025?",
+   "expected": "2.808 · avisa que um período está incompleto",
+   "answer": "Abrimos mais chamados no **primeiro semestre de 2025**: **2.808**, contra **2.192** no segundo.\n\nA comparação não é entre períodos iguais: os dados do primeiro semestre começam em **03/03/2025**, e os do segundo terminam em **28/09/2025**.",
+   "right": true,
+   "seconds": 6.0,
+   "cost": 0.00351
+  },
+  {
+   "company": "Central de atendimento",
+   "new": true,
+   "question": "Quantos chamados a mais foram abertos em julho de 2025 do que em junho?",
+   "expected": "51 · sem aviso, porque os períodos são completos",
+   "answer": "Foram abertos **51 chamados a mais** em julho de 2025: **776**, contra **725** em junho.",
+   "right": true,
+   "seconds": 3.0,
+   "cost": 0.00218
   }
  ],
  "changes": [
@@ -729,127 +839,136 @@
    "company": "Loja de luminárias",
    "new": false,
    "question": "Tire o bloco do desconto",
-   "answer": "O bloco sobre desconto foi retirado do relatório.",
+   "answer": "Removi o bloco sobre desconto do relatório.",
    "right": true,
-   "seconds": 1.9,
-   "cost": 0.00205
+   "seconds": 2.4,
+   "cost": 0.00211
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Coloque um gráfico com a receita por região",
-   "answer": "Adicionei ao relatório um gráfico da receita por região.",
+   "answer": "Adicionei o gráfico de receita por região ao relatório, usando pedidos de 01/07/2025 a 31/12/2026.",
    "right": true,
-   "seconds": 4.7,
-   "cost": 0.00372
+   "seconds": 9.0,
+   "cost": 0.00535
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Quero ver a receita mês a mês, em linha",
-   "answer": "A receita mês a mês foi adicionada ao relatório em um gráfico de linha, de julho de 2025 a dezembro de 2026.",
+   "answer": "Pronto. Adicionei ao relatório um gráfico de linha com a receita mês a mês, de julho de 2025 a dezembro de 2026.",
    "right": true,
-   "seconds": 4.9,
-   "cost": 0.00372
+   "seconds": 7.1,
+   "cost": 0.00393
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Cruze categoria e região em um mapa de calor com a receita",
-   "answer": "Cruzei categoria e região pela receita e adicionei o mapa de calor ao relatório. O maior destaque é Industrial no Sudeste, com R$ 393.909.",
+   "answer": "Cruzei categoria e região pela receita e adicionei o mapa de calor ao relatório.",
    "right": true,
-   "seconds": 5.9,
-   "cost": 0.00408
+   "seconds": 6.1,
+   "cost": 0.00404
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Foque o relatório na região Sul",
-   "answer": "O relatório agora está focado apenas na região Sul, com os cinco blocos, a manchete, o resumo e os próximos passos ajustados.",
+   "answer": "O relatório agora está focado apenas na região Sul. Troquei os cinco blocos pelos achados mais fortes desse recorte e atualizei a manchete, o resumo e os próximos passos.",
    "right": true,
-   "seconds": 7.2,
-   "cost": 0.00458
+   "seconds": 8.1,
+   "cost": 0.00467
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Comece pelo problema da entrega",
-   "answer": "O relatório agora começa pelo problema de entrega: destaca o Norte, a queda na nota após o limite e a melhora no Sul.",
+   "answer": "O relatório agora começa pelo problema da entrega: queda nas notas após o limite, diferença entre regiões e mudança no Sul.",
    "right": true,
-   "seconds": 25.6,
-   "cost": 0.01413
+   "seconds": 11.9,
+   "cost": 0.00515
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Deixe a manchete mais direta, falando da entrega",
-   "answer": "Manchete atualizada para destacar a relação entre entrega e notas.",
+   "answer": "Manchete alterada para destacar as diferenças no prazo de entrega.",
    "right": true,
-   "seconds": 2.8,
-   "cost": 0.00218
+   "seconds": 2.6,
+   "cost": 0.00219
   },
   {
    "company": "Loja de luminárias",
    "new": false,
    "question": "Escreva tudo em um tom mais informal",
-   "answer": "Deixei o relatório todo com um tom mais informal, incluindo títulos, textos, resumo e próximos passos.",
+   "answer": "Deixei o relatório todo com um tom mais informal, incluindo a manchete, o resumo, os blocos e os próximos passos.",
    "right": true,
-   "seconds": 4.9,
-   "cost": 0.00266
+   "seconds": 4.6,
+   "cost": 0.00273
+  },
+  {
+   "company": "Loja de luminárias",
+   "new": true,
+   "question": "Coloque um gráfico de barras com a receita por ano",
+   "answer": "O gráfico de barras com a receita por ano foi adicionado ao relatório. 2025 está incompleto; os dados começam em 1º de julho de 2025.",
+   "right": true,
+   "seconds": 8.7,
+   "cost": 0.00546
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Tire o segundo bloco",
-   "answer": "O segundo bloco foi removido do relatório.",
+   "answer": "O segundo bloco foi removido.",
    "right": true,
-   "seconds": 1.6,
-   "cost": 0.00178
+   "seconds": 1.8,
+   "cost": 0.00184
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Coloque um gráfico de barras com os chamados por assunto",
-   "answer": "Coloquei o gráfico de barras com os chamados por assunto no relatório.",
+   "answer": "Adicionei ao relatório um gráfico de barras com os chamados por assunto. Integration lidera, com 1.544 chamados.",
    "right": true,
-   "seconds": 3.9,
-   "cost": 0.0031
+   "seconds": 4.6,
+   "cost": 0.00412
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Foque o relatório no segmento Enterprise",
-   "answer": "O relatório agora está focado apenas no segmento Enterprise, com novos achados, manchete, resumo e próximos passos.",
+   "answer": "Relatório focado no segmento Enterprise. Os cinco blocos, a manchete, o resumo e os próximos passos foram atualizados com os achados filtrados.",
    "right": true,
-   "seconds": 7.1,
-   "cost": 0.00409
+   "seconds": 7.0,
+   "cost": 0.00429
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Troque a manchete para falar do tempo de espera",
-   "answer": "Manchete trocada para falar do tempo de espera.",
+   "answer": "Manchete trocada para destacar o tempo de espera e a satisfação.",
    "right": true,
-   "seconds": 1.9,
-   "cost": 0.0018
+   "seconds": 2.0,
+   "cost": 0.00188
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Mostre a nota média por semana, em linha",
-   "answer": "A nota média por semana foi adicionada ao relatório em um gráfico de linha. Consideramos a data de abertura dos tickets.",
+   "answer": "Mostrei a nota média por semana em um gráfico de linha, usando os dados de 03/03/2025 a 28/09/2025, e adicionei o gráfico ao relatório.",
    "right": true,
-   "seconds": 4.9,
-   "cost": 0.00329
+   "seconds": 5.8,
+   "cost": 0.00476
   },
   {
    "company": "Central de atendimento",
    "new": true,
    "question": "Deixe só os dois primeiros blocos",
-   "answer": "Deixei no relatório apenas os dois primeiros blocos.",
+   "answer": "Deixei apenas os dois primeiros blocos do relatório.",
    "right": true,
-   "seconds": 1.8,
-   "cost": 0.0018
+   "seconds": 1.9,
+   "cost": 0.00188
   }
  ],
  "reports": [
@@ -859,109 +978,109 @@
    "by_ai": true,
    "drafts": 1,
    "refused": 0,
-   "numbers": 19,
+   "numbers": 10,
    "unexplained": 0,
-   "seconds": 11.5,
-   "cost": 0.00213
+   "seconds": 9.9,
+   "cost": 0.0019
   },
   {
    "company": "Loja de luminárias",
-   "headline": "Entregas lentas coincidem com notas bem menores",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 14,
-   "unexplained": 0,
-   "seconds": 11.5,
-   "cost": 0.0023
-  },
-  {
-   "company": "Loja de luminárias",
-   "headline": "Entregas longas coincidem com notas menores e há gargalos regionais",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 19,
-   "unexplained": 0,
-   "seconds": 10.5,
-   "cost": 0.0022
-  },
-  {
-   "company": "Loja de luminárias",
-   "headline": "Entregas acima do limite coincidem com notas bem menores",
-   "by_ai": true,
-   "drafts": 2,
-   "refused": 1,
-   "numbers": 14,
-   "unexplained": 0,
-   "seconds": 14.9,
-   "cost": 0.00335
-  },
-  {
-   "company": "Loja de luminárias",
-   "headline": "Entregas acima do limite vêm com notas bem menores",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 19,
-   "unexplained": 0,
-   "seconds": 10.6,
-   "cost": 0.00223
-  },
-  {
-   "company": "Central de atendimento",
-   "headline": "Esperas longas convivem com notas bem menores",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 18,
-   "unexplained": 0,
-   "seconds": 22.2,
-   "cost": 0.00402
-  },
-  {
-   "company": "Central de atendimento",
-   "headline": "Espera longa coincide com queda forte na satisfação",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 18,
-   "unexplained": 0,
-   "seconds": 11.2,
-   "cost": 0.00219
-  },
-  {
-   "company": "Central de atendimento",
-   "headline": "Esperas longas aparecem junto de notas de satisfação menores",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 13,
-   "unexplained": 0,
-   "seconds": 7.7,
-   "cost": 0.00149
-  },
-  {
-   "company": "Central de atendimento",
-   "headline": "A espera longa coincide com satisfação bem menor",
-   "by_ai": true,
-   "drafts": 1,
-   "refused": 0,
-   "numbers": 18,
-   "unexplained": 0,
-   "seconds": 14.5,
-   "cost": 0.00285
-  },
-  {
-   "company": "Central de atendimento",
-   "headline": "A espera longa coincide com queda forte na satisfação",
+   "headline": "Entregas longas vêm com notas menores e expõem diferenças regionais",
    "by_ai": true,
    "drafts": 1,
    "refused": 0,
    "numbers": 17,
    "unexplained": 0,
-   "seconds": 16.1,
-   "cost": 0.00279
+   "seconds": 7.1,
+   "cost": 0.0016
+  },
+  {
+   "company": "Loja de luminárias",
+   "headline": "Entregas longas convivem com notas menores e grandes diferenças regionais",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 16,
+   "unexplained": 0,
+   "seconds": 9.7,
+   "cost": 0.00219
+  },
+  {
+   "company": "Loja de luminárias",
+   "headline": "Entregas longas convivem com notas menores e forte desigualdade regional",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 14,
+   "unexplained": 0,
+   "seconds": 7.1,
+   "cost": 0.0016
+  },
+  {
+   "company": "Loja de luminárias",
+   "headline": "Entregas lentas vêm com notas bem menores",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 17,
+   "unexplained": 0,
+   "seconds": 14.2,
+   "cost": 0.00291
+  },
+  {
+   "company": "Central de atendimento",
+   "headline": "A espera acima do limite vem com satisfação muito menor",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 15,
+   "unexplained": 0,
+   "seconds": 10.0,
+   "cost": 0.00213
+  },
+  {
+   "company": "Central de atendimento",
+   "headline": "Espera longa vem com notas bem menores",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 12,
+   "unexplained": 0,
+   "seconds": 10.2,
+   "cost": 0.00209
+  },
+  {
+   "company": "Central de atendimento",
+   "headline": "Espera longa vem com notas menores; valor concentrado em poucas empresas",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 20,
+   "unexplained": 0,
+   "seconds": 13.0,
+   "cost": 0.00266
+  },
+  {
+   "company": "Central de atendimento",
+   "headline": "Espera longa vem com satisfação bem menor",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 18,
+   "unexplained": 0,
+   "seconds": 15.6,
+   "cost": 0.00299
+  },
+  {
+   "company": "Central de atendimento",
+   "headline": "Espera longa vem com satisfação bem menor",
+   "by_ai": true,
+   "drafts": 1,
+   "refused": 0,
+   "numbers": 18,
+   "unexplained": 0,
+   "seconds": 12.3,
+   "cost": 0.00257
   }
  ]
 }
