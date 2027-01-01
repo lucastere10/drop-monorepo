@@ -109,6 +109,20 @@
         "mean_before": 10.97,
         "mean_after": 6.0
       }
+    },
+    {
+      "kind": "group_difference",
+      "columns": [
+        "clientes.regiao",
+        "pedidos.dias_entrega"
+      ],
+      "expect": {
+        "group": "Norte",
+        "mean": 12.03,
+        "mean_elsewhere": 6.81,
+        "other_end": "Sudeste",
+        "mean_other_end": 5.05
+      }
     }
   ],
   "obvious": [

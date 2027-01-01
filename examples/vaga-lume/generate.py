@@ -217,6 +217,10 @@ def truth(tables: dict[str, list[dict]], errors: dict, best_sellers: set[str]) -
 
     rated = [o for o in tables["pedidos"] if o["nota"] is not None]
     south = [o for o in tables["pedidos"] if region.get(o["id_cliente"]) == "Sul"]
+    took = defaultdict(list)
+    for o in tables["pedidos"]:
+        if o["id_cliente"] in region:
+            took[region[o["id_cliente"]]].append(o["dias_entrega"])
     store = defaultdict(int)
     for o in tables["pedidos"]:
         if o["canal"] == "loja física":
@@ -298,6 +302,17 @@ def truth(tables: dict[str, list[dict]], errors: dict, best_sellers: set[str]) -
                     "from": NEW_CARRIER.isoformat(),
                     "mean_before": mean(o["dias_entrega"] for o in south if o["data"] < NEW_CARRIER),
                     "mean_after": mean(o["dias_entrega"] for o in south if o["data"] >= NEW_CARRIER),
+                },
+            },
+            {
+                "kind": "group_difference",
+                "columns": ["clientes.regiao", "pedidos.dias_entrega"],
+                "expect": {
+                    "group": "Norte",
+                    "mean": mean(took["Norte"]),
+                    "mean_elsewhere": mean(d for r, days in took.items() if r != "Norte" for d in days),
+                    "other_end": "Sudeste",
+                    "mean_other_end": mean(took["Sudeste"]),
                 },
             },
         ],

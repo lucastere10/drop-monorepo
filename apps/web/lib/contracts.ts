@@ -57,8 +57,16 @@ export type FindingKind =
   | "change_over_time"
   | "concentration"
   | "before_after"
+  | "group_difference"
 
-export type ChartType = "strip" | "scatter" | "heatmap" | "line" | "pareto" | "dumbbell"
+export type ChartType =
+  | "strip"
+  | "scatter"
+  | "heatmap"
+  | "line"
+  | "pareto"
+  | "dumbbell"
+  | "interval"
 export type ValueFormat = "integer" | "decimal" | "percent" | "currency" | "date" | "text"
 
 export type Fact = { id: string; label: string; value: number | string; format: ValueFormat }
@@ -68,8 +76,18 @@ export type FindingChart = {
   type: ChartType
   x: ChartAxis
   y: ChartAxis
-  /** `value`: rows (strip, scatter), cell (heatmap), running share (pareto), after (dumbbell). */
-  data: { x: number | string; y: number | string; value?: number; highlight?: boolean }[]
+  /**
+   * `value`: rows (strip, scatter, interval), cell (heatmap), running share (pareto), after
+   * (dumbbell). `low` and `high`: where the middle half of the rows is (interval).
+   */
+  data: {
+    x: number | string
+    y: number | string
+    value?: number
+    low?: number
+    high?: number
+    highlight?: boolean
+  }[]
   marks: { axis: "x" | "y"; at: number | string; label: string }[]
 }
 

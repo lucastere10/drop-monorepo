@@ -71,6 +71,13 @@ def test_a_chart_of_the_wrong_type_is_refused(findings):
         check("finding", findings[0])
 
 
+def test_a_difference_between_groups_needs_its_range(findings):
+    finding = next(f for f in findings if f["kind"] == "group_difference")
+    del finding["chart"]["data"][0]["low"]
+    with pytest.raises(ValidationError):
+        check("finding", finding)
+
+
 def test_example_facts_match_the_answer_key(findings):
     truth = _load(ROOT / "examples/vaga-lume/truth.json")
     for expected in truth["findings"]:
