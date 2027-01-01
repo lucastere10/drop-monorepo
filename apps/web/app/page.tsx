@@ -190,8 +190,8 @@ export default function HomePage() {
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">Dados limpos, Insights claros.</p>
           {PROTECTION_READY ? (
-            <p className="mt-1 text-sm">
-              Os nomes ficam no seu computador.{" "}
+            <p className="mt-1 text-balance text-sm">
+              Os nomes que o Drop reconhece ficam no seu computador.{" "}
               <button
                 type="button"
                 disabled={loading}
