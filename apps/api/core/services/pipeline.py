@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from django.conf import settings
 from django.db import transaction
 
 from accounts.services.credits import InsufficientCredits, debit
@@ -8,6 +7,7 @@ from core.models import Analysis, UploadedFile
 from core.services.cleaning import clean_dataframe
 from core.services.deterministic_charts import save_deterministic_charts
 from core.services.ingest import read_dataframe
+from core.services.limits import tier_limits
 from core.services.profiling import profile_dataframe
 from core.services.storage import get_storage
 
@@ -45,19 +45,9 @@ def load_analysis_dataframe(analysis: Analysis):
     return df
 
 
-def _tier_limits(user):
-    if user is not None and hasattr(user, "credit_account"):
-        tier = user.credit_account.tier
-        return tier.max_upload_mb, tier.max_rows
-    return (
-        int(getattr(settings, "ANONYMOUS_MAX_UPLOAD_MB", 5)),
-        int(getattr(settings, "ANONYMOUS_MAX_ROWS", 20_000)),
-    )
-
-
 @transaction.atomic
 def create_analysis_from_upload(*, user, uploaded) -> Analysis:
-    max_upload_mb, max_rows = _tier_limits(user)
+    max_upload_mb, max_rows = tier_limits(user)
     name = uploaded.name
     size = uploaded.size
     max_bytes = max_upload_mb * 1024 * 1024

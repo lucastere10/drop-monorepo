@@ -14,6 +14,7 @@ from core.views import (
     ShareView,
 )
 from core.views_interest import ProductInterestView
+from core.views_uploads import ProtectedUploadView
 from workers.views import JobDetailView
 
 urlpatterns = [
@@ -29,5 +30,6 @@ urlpatterns = [
     path("analyses/<uuid:pk>/charts-list/", AnalysisChartsView.as_view()),
     path("jobs/<uuid:pk>/", JobDetailView.as_view()),
     path("share/<str:token>/", ShareView.as_view()),
+    path("uploads/", ProtectedUploadView.as_view()),
     path("interests/", ProductInterestView.as_view()),
 ]

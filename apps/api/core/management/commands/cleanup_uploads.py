@@ -6,7 +6,7 @@ from core.services.cleanup import cleanup_expired_uploads
 
 
 class Command(BaseCommand):
-    help = "Delete expired anonymous analyses and old upload files"
+    help = "Delete expired uploads, anonymous analyses and old upload files"
 
     def add_arguments(self, parser):
         parser.add_argument("--days", type=int, default=30)

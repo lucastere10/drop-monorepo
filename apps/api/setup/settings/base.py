@@ -152,6 +152,8 @@ CORS_ALLOWED_ORIGINS = (
 )
 CORS_ALLOW_CREDENTIALS = True
 
+PROTECTED_UPLOAD_SCHEMA = REPO_ROOT / "contracts" / "protected-upload.schema.json"
+
 # Ports — derived from DROP_ENV (ADR-013)
 QUEUE_BACKEND = _ENV["queue"]
 EMAIL_BACKEND_KIND = _ENV["email"]
@@ -209,6 +211,9 @@ RATE_LIMIT_AUTH_UPLOAD_PER_HOUR = int(os.getenv("RATE_LIMIT_AUTH_UPLOAD_PER_HOUR
 RATE_LIMIT_AI_JOBS_PER_HOUR = int(os.getenv("RATE_LIMIT_AI_JOBS_PER_HOUR", "40"))
 RATE_LIMIT_INTEREST_PER_HOUR = int(os.getenv("RATE_LIMIT_INTEREST_PER_HOUR", "5"))
 ANONYMOUS_ANALYSIS_TTL_HOURS = int(os.getenv("ANONYMOUS_ANALYSIS_TTL_HOURS", "24"))
+# Masked tables are deleted after this, for people with an account too. Without an account,
+# the hours above apply.
+PROTECTED_UPLOAD_TTL_DAYS = int(os.getenv("PROTECTED_UPLOAD_TTL_DAYS", "30"))
 ANONYMOUS_MAX_UPLOAD_MB = int(os.getenv("ANONYMOUS_MAX_UPLOAD_MB", "5"))
 ANONYMOUS_MAX_ROWS = int(os.getenv("ANONYMOUS_MAX_ROWS", "20000"))
 

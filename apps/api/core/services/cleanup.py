@@ -7,16 +7,24 @@ from pathlib import Path
 from django.conf import settings
 from django.utils import timezone
 
-from core.models import Analysis, UploadedFile
+from core.models import Analysis, ProtectedTable, ProtectedUpload, UploadedFile
 from core.services.storage import get_storage
 
 logger = logging.getLogger(__name__)
 
 
 def cleanup_expired_uploads(*, days: int = 30) -> int:
-    """Delete expired anonymous analyses and stale upload files. Returns deleted count."""
+    """Delete expired data and stale upload files. Returns deleted count."""
     storage = get_storage()
     deleted = 0
+
+    # With or without an account.
+    for upload in ProtectedUpload.objects.filter(expires_at__lt=timezone.now()):
+        keys = list(upload.tables.values_list("storage_key", flat=True))
+        upload.delete()
+        for key in keys:
+            _delete_file(storage, key)
+        deleted += 1
 
     expired = Analysis.objects.filter(user__isnull=True, expires_at__lt=timezone.now())
     for analysis in expired.select_related("uploaded_file"):
@@ -39,6 +47,7 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
     root = Path(settings.LOCAL_STORAGE_ROOT)
     if root.exists():
         keys = set(UploadedFile.objects.values_list("storage_key", flat=True))
+        keys.update(ProtectedTable.objects.values_list("storage_key", flat=True))
         # The folder is shared by all instances: a recent file may be an upload in progress.
         recent = (timezone.now() - timedelta(days=1)).timestamp()
         for path in root.iterdir():
