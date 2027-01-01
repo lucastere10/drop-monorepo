@@ -122,6 +122,8 @@ export type Finding = {
     | "many_empty_values"
     | "not_a_cause"
     | "depends_on_quality_issue"
+    /** One of the periods of the chart has less data than the others. */
+    | "incomplete_period"
   )[]
 }
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import pandas as pd
 from core.services.report.facts import fill
@@ -26,6 +27,25 @@ class Any(tuple):
 
 # The second company writes in English, and the answer may translate it.
 IN_PORTUGUESE = {"integration": "integração", "Weekend": "fim de semana"}
+
+
+@dataclass(frozen=True)
+class Rule:
+    """Something that the answer has to do, besides bringing the right number."""
+
+    label: str
+    holds: Callable[[str], bool]
+
+
+_UNEVEN = re.compile(
+    r"incomplet|parcia(?:l|is)|só (?:começ|t[eê]m|vão|há)|(?:seis|6|quatro|4) meses"
+    r"|(?:começ|termin)\w* (?:em|no dia)|mesm[oa]s? (?:meses|período)",
+    re.IGNORECASE,
+)
+# The sales start in July 2025, so 2025 has half a year. The tickets go from March to September.
+WARNS = Rule("avisa que um período está incompleto", lambda a: _UNEVEN.search(a) is not None)
+QUIET = Rule("sem aviso, porque os períodos são completos", lambda a: not _UNEVEN.search(a))
+
 # A question that the data cannot answer: the chat has to say so.
 CANNOT = "não"
 
@@ -58,6 +78,7 @@ def shop_tuned(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
     buyers += [clients[c] for c in counts[counts == counts.max()].index if c in clients]
     supplier = sold.merge(t["fornecedores"], on="id_fornecedor")
     outside = sold[sold.categoria == "Externa"].quantidade
+    year = sold.groupby(sold.data.dt.year).receita.sum()
     return [
         ("Qual o total do Sul em março?", [march.receita.sum()]),
         ("Quantos pedidos foram feitos em 2026?", [int((orders.data.dt.year == 2026).sum())]),
@@ -93,6 +114,9 @@ def shop_tuned(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
         ("Qual foi a receita de março de 2024?", [CANNOT]),
         ("Qual vendedor vendeu mais?", [CANNOT]),
         ("O desconto causa o aumento das vendas?", [CANNOT]),
+        # The first one was new, and its answer led to the warning about incomplete periods.
+        ("Quanto a receita de 2026 foi maior que a de 2025?", [year[2026] - year[2025], WARNS]),
+        ("Qual ano vendeu mais?", ["2026", WARNS]),
     ]
 
 
@@ -106,7 +130,6 @@ def shop_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
     order_value = sold.groupby("id_pedido").receita.sum()
     per_client = orders.groupby("id_cliente").size()
     registered = per_client[per_client.index.isin(t["clientes"].id_cliente)]
-    year = sold.groupby(sold.data.dt.year).receita.sum()
     southeast = sold[sold.regiao == "Sudeste"]
     southeast_clients = (t["clientes"].regiao == "Sudeste").sum()
     supplier = t["fornecedores"].sort_values("prazo_dias").iloc[-1]
@@ -144,7 +167,6 @@ def shop_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
             "Quanto foi dado de desconto no total, em reais?",
             [(sold.quantidade * sold.preco_unitario * sold.desconto_pct / 100).sum()],
         ),
-        ("Quanto a receita de 2026 foi maior que a de 2025?", [year[2026] - year[2025]]),
         (
             "Quantos pedidos têm mais de um produto diferente?",
             [int((sold.groupby("id_pedido").sku.nunique() > 1).sum())],
@@ -178,6 +200,49 @@ def shop_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
             [market.groupby("id_pedido").receita.sum().mean()],
         ),
         ("Qual a idade média dos clientes?", [CANNOT]),
+        *_shop_periods(orders, sold),
+    ]
+
+
+def _shop_periods(orders: pd.DataFrame, sold: pd.DataFrame) -> list[tuple[str, list]]:
+    """Comparisons: some are fair, and some need a warning."""
+    year, month = sold.data.dt.year, sold.data.dt.strftime("%Y-%m")
+    late = sold[sold.data.dt.month >= 7].groupby(year).receita.sum()
+    northeast = sold[sold.regiao == "Nordeste"]
+    ordered = orders[orders.regiao == "Nordeste"]
+    store = orders[orders.canal == "loja física"].data.dt.year.value_counts()
+    return [
+        (
+            "Em qual ano tivemos mais pedidos, e quantos?",
+            ["2026", int((orders.data.dt.year == 2026).sum()), WARNS],
+        ),
+        (
+            "Compare a receita do segundo semestre de 2025 com a do segundo semestre de 2026",
+            [late[2025], late[2026], QUIET],
+        ),
+        (
+            "Quanto a receita de março de 2026 foi maior que a de fevereiro de 2026?",
+            [
+                sold[month == "2026-03"].receita.sum() - sold[month == "2026-02"].receita.sum(),
+                QUIET,
+            ],
+        ),
+        (
+            "O Nordeste comprou mais em 2026 do que em 2025?",
+            [
+                Any(
+                    [
+                        northeast[northeast.data.dt.year == 2026].receita.sum(),
+                        int((ordered.data.dt.year == 2026).sum()),
+                    ]
+                ),
+                WARNS,
+            ],
+        ),
+        (
+            "Quantos pedidos a loja física teve em 2025 e em 2026?",
+            [int(store[2025]), int(store[2026]), WARNS],
+        ),
     ]
 
 
@@ -242,6 +307,14 @@ def desk_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
             [Any([experienced, IN_PORTUGUESE[experienced]])],
         ),
         ("Quanto custou cada chamado, em média?", [CANNOT]),
+        (
+            "Abrimos mais chamados no primeiro ou no segundo semestre de 2025?",
+            [int((tickets.openedAt.dt.month <= 6).sum()), WARNS],
+        ),
+        (
+            "Quantos chamados a mais foram abertos em julho de 2025 do que em junho?",
+            [int(month[7] - month[6]), QUIET],
+        ),
     ]
 
 
@@ -311,6 +384,16 @@ def shop_changes_tuned() -> list[Change]:
     ]
 
 
+def shop_changes_new() -> list[Change]:
+    return [
+        (
+            "Coloque um gráfico de barras com a receita por ano",
+            lambda old, new: _asked(new, "bar")
+            and any("incomplete_period" in f["caveats"] for f in _shown(new)),
+        ),
+    ]
+
+
 def desk_changes_new() -> list[Change]:
     return [
         (
@@ -347,6 +430,8 @@ def desk_changes_new() -> list[Change]:
 
 
 def right(answer: str, expected) -> bool:
+    if isinstance(expected, Rule):
+        return expected.holds(answer)
     options = expected if isinstance(expected, Any) else (expected,)
     return any(
         _said(answer, option) if isinstance(option, str) else _counted(answer, option)
@@ -380,6 +465,8 @@ def show(expected: list) -> str:
     def one(value) -> str:
         if isinstance(value, Any):
             return " ou ".join(dict.fromkeys(one(v) for v in value))
+        if isinstance(value, Rule):
+            return value.label
         if value == CANNOT:
             return "os dados não dizem"
         if isinstance(value, str):
