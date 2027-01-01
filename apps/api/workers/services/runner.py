@@ -5,7 +5,6 @@ import logging
 import time
 
 from django.db import InterfaceError, OperationalError, transaction
-from drop_agents import PassthroughLLMRunner
 from drop_ai.protocol import Message as LLMMessage
 
 from core.models import Analysis, ChartSpec, Insight, Message
@@ -87,7 +86,6 @@ def _execute(job: Job) -> dict:
         "ai_insights": handle_insights,
         "ai_chat": handle_chat,
         "ai_charts": handle_charts,
-        "ai_dashboard": handle_dashboard,
         "cron_renew_credits": handle_cron_renew,
         "cron_cleanup_uploads": handle_cron_cleanup,
     }
@@ -182,6 +180,32 @@ def handle_insights(job: Job) -> dict:
     return {"insight_id": str(insight.id), "content": result["content"]}
 
 
+def _chat_system(analysis: Analysis) -> str:
+    summary = {k: v for k, v in (analysis.summary or {}).items() if k != "sample_rows"}
+    tools = AnalysisTools(analysis)
+    parts = [
+        "Você é o assistente Drop. Responda em português do Brasil, de forma clara e objetiva.",
+        "Use apenas o contexto do dataset fornecido. Não invente colunas.",
+    ]
+    if summary:
+        parts.append("Resumo do dataset:\n" + json.dumps(summary, ensure_ascii=False)[:8000])
+    parts += [
+        "Schema:\n" + json.dumps(tools.schema(), ensure_ascii=False)[:4000],
+        "Stats:\n" + json.dumps(tools.stats(), ensure_ascii=False)[:4000],
+        (
+            "Responda APENAS JSON válido: "
+            '{"answer": str, "charts": [intenção ou lista vazia]}. '
+            "charts tem 0 ou 1 item. Intenção: title, description, "
+            'chart_type "bar"|"line"|"pie", '
+            'kind "categorical_top"|"histogram"|"timeseries"|"groupby"|"correlation", '
+            "columns (nomes reais do schema), agg count|mean|sum. "
+            "Não inclua labels nem values. "
+            "Se a pergunta não pedir visualização, use charts: []."
+        ),
+    ]
+    return "\n\n".join(parts)
+
+
 def handle_chat(job: Job) -> dict:
     from core.services.conversations import resolve_conversation
 
@@ -201,41 +225,22 @@ def handle_chat(job: Job) -> dict:
     )
     latest = conversation.messages.order_by("-created_at").values("role", "content")[:20]
     history = list(reversed(latest))
-    llm_messages: list[LLMMessage] = [
+    previous: list[LLMMessage] = [
         {"role": m["role"], "content": m["content"]}  # type: ignore[misc]
         for m in history
         if m["role"] in {"user", "assistant", "system"}
-    ]
-    runner = PassthroughLLMRunner(
-        get_llm_client(),
-        use="chat",
-        system_extra=(
-            "Responda APENAS JSON válido: "
-            '{"answer": str, "charts": [intenção ou lista vazia]}. '
-            "charts tem 0 ou 1 item. Intenção: title, description, "
-            'chart_type "bar"|"line"|"pie", '
-            'kind "categorical_top"|"histogram"|"timeseries"|"groupby"|"correlation", '
-            "columns (nomes reais do schema), agg count|mean|sum. "
-            "Não inclua labels nem values. "
-            "Se a pergunta não pedir visualização, use charts: []."
-        ),
-        response_format={"type": "json_object"},
-    )
-    from drop_agents.protocol import AgentContext
-
-    agent_result = runner.run(
-        AgentContext(
-            analysis_id=analysis.id,
-            goal=question,
-            messages=llm_messages[:-1] if llm_messages else [],
-            tools=AnalysisTools(analysis),
-            summary={k: v for k, v in (analysis.summary or {}).items() if k != "sample_rows"},
-        )
+    ][:-1]
+    messages: list[LLMMessage] = [{"role": "system", "content": _chat_system(analysis)}, *previous]
+    # Asked again after a failure, the same question is already the last message.
+    if not previous or previous[-1]["content"] != question:
+        messages.append({"role": "user", "content": question})
+    result = get_llm_client().complete(
+        {"use": "chat", "messages": messages, "response_format": {"type": "json_object"}}
     )
     from core.services.chart_compiler import materialize_chart_intents
     from core.services.chart_planner import parse_chat_response
 
-    answer, intents = parse_chat_response(agent_result.content)
+    answer, intents = parse_chat_response(result["content"])
     charts = materialize_chart_intents(analysis, intents, source="chat") if intents else []
     chart_ids = [str(c.id) for c in charts]
     Message.objects.create(
@@ -248,7 +253,12 @@ def handle_chat(job: Job) -> dict:
         "conversation_id": str(conversation.id),
         "answer": answer,
         "charts": [_chart_payload(c) for c in charts],
-        "meta": agent_result.meta,
+        "meta": {
+            "provider": result["provider"],
+            "model": result["model"],
+            "input_tokens": result.get("input_tokens"),
+            "output_tokens": result.get("output_tokens"),
+        },
     }
 
 
@@ -268,21 +278,6 @@ def handle_charts(job: Job) -> dict:
         "chart_id": str(chart.id),
         "spec": chart.spec,
         "dashboard_layout": analysis.dashboard_layout,
-    }
-
-
-def handle_dashboard(job: Job) -> dict:
-    analysis = _analysis(job)
-    charts = _compile_planned(analysis, min_charts=6, max_charts=8, source="llm")
-    from core.services.dashboard_layout import build_dashboard_layout
-
-    layout = build_dashboard_layout([(str(c.id), c.chart_type) for c in charts])
-    analysis.dashboard_layout = layout
-    analysis.dashboard_job_id = None
-    analysis.save(update_fields=["dashboard_layout", "dashboard_job_id", "updated_at"])
-    return {
-        "charts": [_chart_payload(c) for c in charts],
-        "dashboard_layout": layout,
     }
 
 

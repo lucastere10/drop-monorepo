@@ -7,26 +7,6 @@ export function apiBaseUrl() {
   return process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 }
 
-export async function getAccessToken(): Promise<string | undefined> {
-  const jar = await cookies()
-  return jar.get(ACCESS_COOKIE)?.value
-}
-
-/**
- * Server-side fetch to Django API with Bearer token.
- * On 401, tries refresh once via internal cookie update is NOT possible here —
- * Route Handlers should prefer `apiFetchWithRefresh` from session helpers.
- */
-export async function apiFetch(path: string, init: RequestInit = {}) {
-  const token = await getAccessToken()
-  const headers = new Headers(init.headers)
-  if (token) headers.set("Authorization", `Bearer ${token}`)
-  if (!headers.has("Content-Type") && !(init.body instanceof FormData)) {
-    headers.set("Content-Type", "application/json")
-  }
-  return fetch(`${apiBaseUrl()}${path}`, { ...init, headers, cache: "no-store" })
-}
-
 /** Without either cookie the answer is always 401, so there is no need to wake the API. */
 export async function hasSession() {
   const jar = await cookies()

@@ -9,14 +9,12 @@ export type { ChartItem }
 export function ChartsWorkbench({
   charts,
   layout,
-  locked,
   isAuthenticated,
   error,
   onCommitLayout,
 }: {
   charts: ChartItem[]
   layout?: DashboardLayout
-  locked?: boolean
   isAuthenticated: boolean
   error?: string
   onCommitLayout: (layout: DashboardLayout) => void
@@ -40,7 +38,7 @@ export function ChartsWorkbench({
         <DashboardGrid
           charts={board.visible}
           layout={board.layout}
-          editable={isAuthenticated && !locked}
+          editable={isAuthenticated}
           onCommit={onCommitLayout}
         />
       ) : null}

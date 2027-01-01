@@ -23,9 +23,6 @@ substitutions:
   _LLM_CHARTS: openai:gpt-5.6-luna
   _CLOUD_TASKS_QUEUE: drop-jobs
   _UPLOADS_BUCKET: drop-uploads
-  _SCHEDULER_CRON_RENEW: "0 3 1 * *"
-  _SCHEDULER_CRON_CLEANUP: "0 4 * * *"
-  _SCHEDULER_TZ: America/Sao_Paulo
 
 options:
   logging: CLOUD_LOGGING_ONLY

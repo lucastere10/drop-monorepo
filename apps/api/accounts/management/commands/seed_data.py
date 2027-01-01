@@ -7,7 +7,6 @@ DEFAULT_COSTS = [
     ("ai.overview", 5, "Overview em linguagem natural"),
     ("ai.insights", 10, "Geração de insights"),
     ("ai.chart", 8, "Geração de gráfico"),
-    ("ai.dashboard", 15, "Dashboard de gráficos"),
     ("ai.chat_message", 3, "Mensagem de chat"),
 ]
 

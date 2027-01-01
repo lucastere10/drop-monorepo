@@ -17,7 +17,6 @@ dependencies = [
     "resend>=2.0",
     "google-cloud-tasks>=2.16",
     "drop-ai",
-    "drop-agents",
 ]
 
 [project.optional-dependencies]
@@ -29,7 +28,6 @@ dev = [
 
 [tool.uv.sources]
 drop-ai = { workspace = true }
-drop-agents = { workspace = true }
 
 [tool.uv]
 package = false

@@ -104,7 +104,6 @@ Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (l
 apps/api         Django + DRF (uv)
 apps/web         Next.js + shadcn
 packages/ai      LLM OpenAI / Gemini
-packages/agents  AgentRunner (ADK depois)
 infra/cloudbuild
 ```
 

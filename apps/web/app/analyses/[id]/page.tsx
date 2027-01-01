@@ -5,7 +5,6 @@ import { useParams, useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { AnalysisShell, type AnalysisMode } from "@/components/analysis/analysis-shell"
-import { useDashboardWatch } from "@/components/dashboard-watch"
 import { ChartsWorkbench } from "@/components/analysis/charts-workbench"
 import { ChatConsole } from "@/components/analysis/chat-console"
 import { InsightsTimeline } from "@/components/analysis/insights-timeline"
@@ -41,9 +40,6 @@ export default function AnalysisDetailPage() {
   const router = useRouter()
   const qc = useQueryClient()
   const { isAuthenticated } = useAuth()
-  const { runningAnalysisId, lastDone, start: startDashboard } = useDashboardWatch()
-  const dashboardRunning = runningAnalysisId === id
-  const appliedDashboardJob = useRef<string | null>(null)
   const [mode, setMode] = useState<AnalysisMode>("overview")
   const [chatInput, setChatInput] = useState("")
   const [chatLog, setChatLog] = useState<
@@ -133,29 +129,6 @@ export default function AnalysisDetailPage() {
     layoutAnalysisId.current = data.id
     setDashboardLayout((data.dashboard_layout as DashboardLayout) || {})
   }, [data?.id, data?.dashboard_layout])
-
-  useEffect(() => {
-    if (data?.dashboard_job_id) startDashboard(id, String(data.dashboard_job_id))
-  }, [data?.dashboard_job_id, id, startDashboard])
-
-  useEffect(() => {
-    if (!lastDone || lastDone.analysisId !== id || appliedDashboardJob.current === lastDone.jobId) {
-      return
-    }
-    appliedDashboardJob.current = lastDone.jobId
-    if (lastDone.status !== "succeeded") return
-    const created = (lastDone.result?.charts || []) as ChartItem[]
-    if (created.length) {
-      setCharts((prev) => {
-        const ids = new Set(created.map((c) => c.id))
-        return [...created, ...prev.filter((c) => !ids.has(c.id))]
-      })
-    }
-    if (lastDone.result?.dashboard_layout) {
-      setDashboardLayout(lastDone.result.dashboard_layout)
-    }
-    void refetch()
-  }, [lastDone, id, refetch])
 
   useEffect(() => {
     async function loadExtras() {
@@ -354,11 +327,9 @@ export default function AnalysisDetailPage() {
         <ChartsWorkbench
           charts={charts}
           layout={dashboardLayout}
-          locked={dashboardRunning}
           isAuthenticated={isAuthenticated}
           error={notice}
           onCommitLayout={(next) => {
-            if (dashboardRunning) return
             setDashboardLayout(next)
             if (!isAuthenticated) return
             void fetch(`/api/analyses/${id}`, {

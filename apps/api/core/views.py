@@ -241,21 +241,6 @@ class ChartsJobView(AnalysisActionJobView):
     credit_action = "ai.chart"
 
 
-class DashboardJobView(AnalysisActionJobView):
-    job_type = "ai_dashboard"
-    credit_action = "ai.dashboard"
-
-    def post(self, request, pk):
-        return Response(
-            {
-                "code": "gone",
-                "message": "O quadro de gráficos é montado na abertura da análise.",
-                "details": {},
-            },
-            status=status.HTTP_410_GONE,
-        )
-
-
 class ChatJobView(AnalysisActionJobView):
     job_type = "ai_chat"
     credit_action = "ai.chat_message"
