@@ -249,6 +249,12 @@ def test_second_company(desk_result):
     assert relation["direction"] == "diminui"
 
 
+def test_owners_are_shown_by_name(shop_result, desk_result):
+    for result, name in ((shop_result, "Luminária Externa 1"), (desk_result, "Company 157")):
+        chart = next(f for f in result.findings if f["kind"] == "concentration")["chart"]
+        assert chart["data"][0]["x"] == name
+
+
 def test_second_company_quality(desk_result):
     assert issue(desk_result, "missing_match", "tickets.companyId", "companies.id") == (14, 5000)
     assert issue(desk_result, "empty_values", "tickets.companyId") == (31, 5000)
@@ -324,6 +330,22 @@ def test_every_finding_follows_the_contract(shop_result, desk_result):
         for q in result.quality:
             assert 1 <= q["count"] <= q["total"]
             assert not re.search(r"\d", q["message"])
+
+
+def test_the_web_page_shows_the_examples_of_the_contract():
+    """The Docker image of the web only receives apps/web, so the page has its own copy."""
+    copy = ROOT / "apps/web/app/samples/graficos/findings.json"
+    original = ROOT / "contracts/examples/findings.json"
+    assert json.loads(copy.read_text(encoding="utf-8")) == json.loads(
+        original.read_text(encoding="utf-8")
+    )
+
+
+def test_types_from_the_protected_upload(shop, shop_result):
+    """That reader gives columns that accept null: `Int64`, `boolean` and `string`."""
+    tables = {name: df.convert_dtypes() for name, df in shop.items()}
+    assert str(tables["pedidos"].nota.dtype) == "Int64"
+    assert analyze(tables) == shop_result
 
 
 def test_same_data_same_answer(shop, shop_result):

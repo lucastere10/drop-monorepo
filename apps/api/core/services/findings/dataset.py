@@ -144,13 +144,16 @@ class Dataset:
     def label_of(self, table: str, key_column: str) -> np.ndarray:
         """A readable name for each row of a table, or its key when there is none."""
         df = self.tables[table]
-        for name in df.columns:
-            column = self.columns.get((table, name))
-            if name == key_column or column is None or column.protected:
-                continue
-            if set(words.tokens(name)) & words.LABEL_WORDS and df[name].is_unique:
-                return df[name].astype(str).to_numpy()
-        return df[key_column].astype(str).to_numpy()
+        names = [
+            c
+            for c in self.of(table, "identifier", "group", "place")
+            if not c.protected
+            and not set(c.tokens) & words.ID_WORDS
+            and not pd.api.types.is_numeric_dtype(df[c.name])
+            and df[c.name].is_unique
+        ]
+        names.sort(key=lambda c: not set(c.tokens) & words.LABEL_WORDS)
+        return df[names[0].name if names else key_column].astype(str).to_numpy()
 
 
 def build(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> Dataset:
