@@ -286,7 +286,14 @@ function Page({
   return (
     <div className={cn(aside && "max-lg:pb-[80svh] lg:pr-100 print:p-0")}>
       <div className="print:hidden">
-        <SiteHeader rightExtra={actions} />
+        <SiteHeader />
+        {actions ? (
+          <div role="toolbar" aria-label="Relatório" className="border-b border-border">
+            <div className="mx-auto flex h-11 max-w-[44.5rem] items-center justify-between gap-5 overflow-x-auto whitespace-nowrap px-5 text-sm sm:justify-end">
+              {actions}
+            </div>
+          </div>
+        ) : null}
       </div>
       {strip}
       <main className="py-12 pb-24 sm:py-16 print:py-0">{children}</main>

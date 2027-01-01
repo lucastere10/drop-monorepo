@@ -61,6 +61,7 @@ Web (em `apps/web`): `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 1. Abra http://localhost:3000 e escolha **Testar com um exemplo → Loja de luminárias Vaga-lume**.
 2. Veja a proteção, e em menos de um minuto o relatório. Mova um bloco, desfaça, compartilhe e salve em PDF. Com as keys de LLM no `.env`, a IA escreve; sem elas, o texto é automático.
 3. Em `/login`, peça o magic link. O email **não** sai: o atalho `dev_verify_url` aparece na tela e o link também no log da API. O relatório feito sem conta passa a ser seu quando você o abre de novo.
+4. Com a conta, abra **Perguntar aos dados** e tente "Qual o total do Sul em março?" e "Foque o relatório na região Sul".
 
 Para parar o Postgres: `make down`.
 
@@ -101,6 +102,27 @@ As tabelas são apagadas pela limpeza do Cloud Scheduler: depois de 24 horas par
 5. A página `/relatorios/<id>` mostra, edita, compartilha e imprime.
 
 As tabelas mascaradas são apagadas no prazo; o relatório de quem tem conta fica.
+
+### A conversa
+
+O painel ao lado do relatório responde perguntas e muda o relatório (`core/services/report/chat.py`). É um agente com quatro ferramentas:
+
+| Ferramenta | O que faz |
+|---|---|
+| `query_data` | Consulta SQL nas tabelas mascaradas, em um DuckDB só de leitura, sem acesso a arquivos ou rede (`query.py`) |
+| `find_in_part` | Refaz a busca de achados só em uma parte dos dados, como uma região |
+| `make_chart` | Faz um gráfico com o resultado de uma consulta |
+| `edit_report` | Muda textos e blocos, com a mesma conferência do primeiro texto |
+
+Cada número da resposta é comparado com o que as ferramentas devolveram (`numbers.py`). Se nada o explica, a resposta volta para a IA; se ela insistir, a tela avisa. "Ver a conta" mostra a consulta. Um nome digitado na pergunta vira código no navegador antes de sair (`apps/web/lib/real-names.ts`).
+
+Para medir com a IA de verdade (custa cerca de US$ 0,09):
+
+```powershell
+uv run --directory apps/api python ../../examples/vaga-lume/ask.py
+```
+
+São 25 perguntas com resposta conhecida, calculada com pandas, e 8 pedidos de mudança.
 
 ## Makefile
 
