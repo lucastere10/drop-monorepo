@@ -299,6 +299,10 @@ def test_does_the_same_sum_with_the_days_that_all_years_have():
     assert told["mesmos_dias"] == {
         "quais": "de 1º de julho a 31 de dezembro de cada ano",
         "linhas": [[2025, 30.0], [2026, 12.0]],
+        "quem_tem_o_maior_valor": {
+            "no_total": {"sum(valor)": "2026"},
+            "nos_mesmos_dias": {"sum(valor)": "2025"},
+        },
     }
     # Who opens the workings sees both.
     assert [q["reason"] for q in answer.queries] == [
@@ -311,6 +315,27 @@ def test_does_the_same_sum_with_the_days_that_all_years_have():
     agent(llm, tables={"vendas": sales}).answer("?", [])
     assert json.loads(llm.told(1))["mesmos_dias"]["linhas"] == [[-18.0]]
     assert "mesmos_dias" not in json.loads(llm.told(2))
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT count(*) FROM pedidos WHERE data >= '2026-01-01'",
+        "SELECT data, id FROM pedidos LIMIT 1",
+        "SELECT data::text, valor FROM pedidos",
+        "SELECT month(data) AS mes, count(*) FROM pedidos GROUP BY 1",
+        "SELECT year(data) AS ano, month(data) AS mes, count(*) FROM pedidos GROUP BY 1, 2",
+        "SELECT date_trunc('week', data), count(*) FROM pedidos GROUP BY 1",
+        "SELECT date_trunc('quarter', data), count(*) FROM pedidos GROUP BY 1",
+        "SELECT min(data), max(data) FROM pedidos",
+        "SELECT data FROM pedidos WHERE false",
+        "SELECT count(*) FROM pedidos p JOIN clientes c USING (cliente) WHERE year(p.data) = 2026",
+    ],
+)
+def test_any_query_with_a_date_gets_an_answer(sql):
+    llm = Script(query(sql), "Certo.")
+    agent(llm).answer("?", [])
+    assert "linhas" in json.loads(llm.told())
 
 
 @pytest.mark.parametrize(

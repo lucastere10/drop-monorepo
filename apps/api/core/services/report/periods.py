@@ -121,9 +121,11 @@ class SameDays:
 
 def same_days(cover: Coverage, kind: str) -> SameDays | None:
     """None when there is nothing to compare, or too little in common."""
+    if kind not in ("year", "month"):
+        return None
     first, last = (Period.around(kind, day) for day in (cover.first, cover.last))
     partial = {p for p in cover.incomplete() if p.kind == kind}
-    if kind not in ("year", "month") or first == last or not partial:
+    if first == last or not partial:
         return None
 
     def place(day: date) -> tuple[int, int]:
@@ -167,20 +169,37 @@ def coverage(sql: str, tables: dict[str, pd.DataFrame]) -> dict[str, Coverage]:
 
 def in_rows(rows: Iterable[Iterable[Any]]) -> set[Period]:
     """The periods that a query put side by side: years, or the first day of each month."""
-    columns = list(zip(*rows, strict=True))
-    for column in columns:
-        found = {_period(cell) for cell in column}
-        if None in found or len(found) < 2:
+    return set(_side_by_side(rows))
+
+
+def _side_by_side(rows: Iterable[Iterable[Any]]) -> list[Period]:
+    """The period of each row, or nothing when the rows are about something else."""
+    for column in zip(*rows, strict=True):
+        found = [_period(cell) for cell in column]
+        if None in found or len(set(found)) < 2:
             continue
         if all(p.kind == "day" for p in found):
             starts = [p.start for p in found]
             kind = next((k for k in _KINDS if all(Period.around(k, d).start == d for d in starts)), "")
             if not kind:
                 continue
-            found = {Period(kind, d) for d in starts}
+            found = [Period(kind, d) for d in starts]
         if len({p.kind for p in found}) == 1:
             return found
-    return set()
+    return []
+
+
+def largest(columns: list[str], rows: list[list[Any]]) -> dict[str, str]:
+    """Which period has the largest value of each column, so nobody has to compare the numbers."""
+    shown = _side_by_side(rows)
+    if len(shown) != len(set(shown)):  # Several rows for each period: there is no single winner.
+        return {}
+    out = {}
+    for name, values in zip(columns, zip(*rows, strict=True), strict=True):
+        numbers = [v for v in values if isinstance(v, (int, float)) and not isinstance(v, bool)]
+        if shown and len(numbers) == len(shown) and not all(_period(v) for v in values):
+            out[name] = shown[max(range(len(numbers)), key=numbers.__getitem__)].label
+    return out
 
 
 def _period(cell: Any) -> Period | None:

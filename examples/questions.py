@@ -117,6 +117,11 @@ def shop_tuned(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
         # The first one was new, and its answer led to the warning about incomplete periods.
         ("Quanto a receita de 2026 foi maior que a de 2025?", [year[2026] - year[2025], WARNS]),
         ("Qual ano vendeu mais?", ["2026", WARNS]),
+        # Also new before: the chat gave the warning and forgot the answer.
+        (
+            "Em qual ano tivemos mais pedidos, e quantos?",
+            ["2026", int((orders.data.dt.year == 2026).sum()), WARNS],
+        ),
     ]
 
 
@@ -211,10 +216,16 @@ def _shop_periods(orders: pd.DataFrame, sold: pd.DataFrame) -> list[tuple[str, l
     northeast = sold[sold.regiao == "Nordeste"]
     ordered = orders[orders.regiao == "Nordeste"]
     store = orders[orders.canal == "loja física"].data.dt.year.value_counts()
+    market = orders[orders.canal == "marketplace"].data.dt.year.value_counts()
+    southeast = sold[sold.regiao == "Sudeste"]
     return [
         (
-            "Em qual ano tivemos mais pedidos, e quantos?",
-            ["2026", int((orders.data.dt.year == 2026).sum()), WARNS],
+            "Em que ano o marketplace teve mais pedidos, e quantos foram?",
+            ["2026", int(market[2026]), WARNS],
+        ),
+        (
+            "Qual ano teve a maior receita no Sudeste, e de quanto?",
+            ["2026", southeast[southeast.data.dt.year == 2026].receita.sum(), WARNS],
         ),
         (
             "Compare a receita do segundo semestre de 2025 com a do segundo semestre de 2026",

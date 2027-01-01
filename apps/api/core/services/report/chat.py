@@ -50,9 +50,11 @@ tabelas nem títulos.
 quando isso mudar o sentido.
 - Se a pergunta tiver mais de um sentido, escolha o mais provável e diga qual foi.
 - Ao comparar anos, semestres, trimestres ou meses, veja "datas" no resultado da consulta. Se um \
-período comparado estiver em "incompletos", diga isso em uma frase, com o dia em que os dados \
-começam ou terminam. Se vier "mesmos_dias", é a mesma consulta só com os dias que todos os períodos \
-têm: conte também esse resultado, que é a comparação justa. Nunca diga o que acontece nos mesmos \
+período comparado estiver em "incompletos", responda primeiro o que foi perguntado, com os números \
+de "linhas", e depois diga em uma frase o dia em que os dados começam ou terminam. Se vier \
+"mesmos_dias", é a mesma consulta só com os dias que todos os períodos têm: conte também esse \
+resultado, que é a comparação justa, e veja em "quem_tem_o_maior_valor" se ela muda quem está na \
+frente. Nunca diga o que acontece nos mesmos \
 meses sem esses números. Se não houver "incompletos", ou se a pergunta não comparar períodos, não \
 toque no assunto.
 - Se a pergunta fala de algo que não está nas tabelas, como vendedor ou lucro, diga que os dados \
@@ -361,7 +363,8 @@ class Agent:
         except (ToolRefused, QueryRefused, ChartRefused) as exc:
             out = {"erro": str(exc)}
         except (KeyError, TypeError, ValueError) as exc:
-            logger.info("chat tool misused tool=%s", call["name"], exc_info=True)
+            # A mistake of ours looks the same to the AI, so it has to be easy to find in the log.
+            logger.warning("chat tool failed tool=%s", call["name"], exc_info=True)
             out = {"erro": f"Argumentos errados: {type(exc).__name__}. Confira a descrição."}
         return {
             "role": "tool",
@@ -480,7 +483,11 @@ class Agent:
                 "total": len(fair.rows),
             }
         )
-        return {"mesmos_dias": {"quais": label, "linhas": fair.rows[:ROWS_TO_AI]}}
+        out = {"quais": label, "linhas": fair.rows[:ROWS_TO_AI]}
+        total, same = (periods.largest(fair.columns, r) for r in (rows, fair.rows))
+        if total and same:
+            out["quem_tem_o_maior_valor"] = {"no_total": total, "nos_mesmos_dias": same}
+        return {"mesmos_dias": out}
 
     def _part(self, args: dict) -> dict:
         from core.services.findings import analyze, words
@@ -647,7 +654,9 @@ def _correction(text: str, missing: list[str], uneven: list) -> str:
     if uneven:
         out.append(
             f"A resposta compara períodos sem avisar que um deles está incompleto. "
-            f"{periods.notice(uneven)} Diga isso à pessoa em uma frase curta e, se fizer sentido, "
-            "compare também só os mesmos meses."
+            f"{periods.notice(uneven)} Acrescente isso em uma frase curta, e o resultado de "
+            '"mesmos_dias", se veio na consulta.'
         )
+    # Without this, the next answer may bring only the correction.
+    out.append("A pessoa não viu a resposta anterior: escreva-a inteira de novo, já corrigida.")
     return " ".join([*out, "Não comente esta mensagem com a pessoa."])
