@@ -8,7 +8,6 @@ from rest_framework.test import APIClient
 
 from accounts.models import ActionCost, Tier
 from core.models import ChartSpec
-from workers.models import Job
 
 
 class _DashLLM:
@@ -60,7 +59,6 @@ def dash_client(db, monkeypatch):
     for action, cost in [
         ("analysis.upload", 1),
         ("ai.overview", 5),
-        ("ai.dashboard", 15),
     ]:
         ActionCost.objects.get_or_create(action=action, defaults={"cost": cost})
     monkeypatch.setattr("workers.services.runner.get_llm_client", lambda: _DashLLM())
@@ -81,17 +79,6 @@ CSV = (
     b"regiao,valor\n"
     b"sul,1\nsul,2\nnorte,3\nnorte,4\nnorte,8\nleste,5\n"
 )
-
-
-@pytest.mark.django_db(transaction=True)
-def test_dashboard_endpoint_is_gone(dash_client):
-    analysis_id = _upload(dash_client, CSV)
-    before = set(ChartSpec.objects.filter(analysis_id=analysis_id).values_list("id", flat=True))
-    resp = dash_client.post(f"/api/analyses/{analysis_id}/dashboard/", {}, format="json")
-    assert resp.status_code == 410
-    assert Job.objects.filter(job_type="ai_dashboard").count() == 0
-    created = ChartSpec.objects.filter(analysis_id=analysis_id).exclude(id__in=before)
-    assert created.count() == 0
 
 
 @pytest.mark.django_db

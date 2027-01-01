@@ -15,7 +15,6 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "drop-agents",
     "drop-ai",
     "drop-api",
     "drop-monorepo",
@@ -355,21 +354,6 @@ wheels = [
 ]
 
 [[package]]
-name = "drop-agents"
-version = "0.1.0"
-source = { editable = "packages/agents" }
-dependencies = [
-    { name = "drop-ai" },
-    { name = "pydantic" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "drop-ai", editable = "packages/ai" },
-    { name = "pydantic", specifier = ">=2.0" },
-]
-
-[[package]]
 name = "drop-ai"
 version = "0.1.0"
 source = { editable = "packages/ai" }
@@ -398,7 +382,6 @@ dependencies = [
     { name = "djangorestframework" },
     { name = "djangorestframework-simplejwt" },
     { name = "drf-spectacular" },
-    { name = "drop-agents" },
     { name = "drop-ai" },
     { name = "google-cloud-tasks" },
     { name = "gunicorn" },
@@ -423,7 +406,6 @@ requires-dist = [
     { name = "djangorestframework", specifier = ">=3.15" },
     { name = "djangorestframework-simplejwt", specifier = ">=5.3" },
     { name = "drf-spectacular", specifier = ">=0.28" },
-    { name = "drop-agents", editable = "packages/agents" },
     { name = "drop-ai", editable = "packages/ai" },
     { name = "google-cloud-tasks", specifier = ">=2.16" },
     { name = "gunicorn", specifier = ">=23.0" },

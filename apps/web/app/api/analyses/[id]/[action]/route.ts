@@ -9,7 +9,6 @@ const ACTION_MAP: Record<string, string> = {
   overview: "overview",
   insights: "insights",
   charts: "charts",
-  dashboard: "dashboard",
   chat: "chat",
   claim: "claim",
 }

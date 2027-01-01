@@ -8,7 +8,6 @@ from django.db import transaction
 from django.utils import timezone
 
 from accounts.services.credits import refund
-from core.models import Analysis
 from workers.models import Job
 
 logger = logging.getLogger(__name__)
@@ -30,8 +29,6 @@ def fail_job(job_id, error: str) -> None:
         refund(job.user, action=job.credit_action, reference_id=str(job.id))
         job.credits_refunded = True
     job.save(update_fields=["status", "error", "credits_refunded", "updated_at"])
-    if job.job_type == "ai_dashboard" and job.analysis_id:
-        Analysis.objects.filter(pk=job.analysis_id).update(dashboard_job_id=None)
 
 
 def is_stale(job: Job) -> bool:
