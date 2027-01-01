@@ -2,9 +2,6 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> Escrito a partir do plano do novo produto, do código e do README. O que está marcado com
-> **(inferido)** ainda precisa do seu ok.
-
 ## Platform
 
 web
@@ -12,7 +9,7 @@ web
 ## Users
 
 - **Recrutadores e pessoas da área**, que abrem o Drop por um minuto para avaliar a engenharia. Precisam sair dizendo: "é aquele que protege os dados e escreve o relatório".
-- **Quem tem planilhas e precisa apresentar algo** para a diretoria, sem tempo ou sem prática de análise. (inferido)
+- **Quem tem planilhas e precisa apresentar algo** para a diretoria, sem tempo ou sem prática de análise.
 
 ## Product Purpose
 
@@ -41,7 +38,7 @@ O relatório é lido na tela e em papel A4.
 - O código calcula todos os números. A IA escolhe os achados e escreve o texto, mas não digita números.
 - Dizer **"os nomes que o Drop reconhece"**, nunca "os nomes" ou "todos os nomes": a máscara ainda deixa passar alguns, como um primeiro nome raro em uma coluna de título desconhecido.
 - Dizer **"mascarado"**, nunca "anonimizado": dá para recuperar os nomes, então a LGPD ainda trata os dados como pessoais.
-- Termos: achado, ressalva, próximo passo, exemplo. Não usar "sample", "insight" ou "dataset" em telas novas. (inferido)
+- Termos: achado, ressalva, próximo passo, exemplo. Não usar "sample", "insight" ou "dataset" em telas novas.
 - Os formatos trocados entre as partes estão em `contracts/`.
 
 ## Brand Commitments
@@ -68,4 +65,4 @@ O relatório é lido na tela e em papel A4.
 
 - Cor nunca é o único sinal: sempre junto de ícone e texto.
 - Toda animação respeita `prefers-reduced-motion`.
-- Contraste mínimo de 4,5:1 no texto. (inferido)
+- Contraste mínimo de 4,5:1 no texto.
