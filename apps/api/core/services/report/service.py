@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import logging
 import secrets
+from collections.abc import Iterable
 
+from django.conf import settings
 from django.db import transaction
 
 from accounts.services.credits import refund
 from core.models import ProtectedUpload, Report, ReportMessage, ReportVersion
+from core.services.limits import anonymous_jobs_today
 from core.services.report.facts import fill, needed
 from workers.models import Job
 
@@ -85,7 +88,10 @@ def generate(job: Job) -> dict:
     analysis = analyze(data, upload.manifest)
     _tell(job, "writing")
     tables = [{"nome": t["id"], "linhas": t["n_rows"]} for t in upload.manifest["tables"]]
-    composed = compose(get_llm_client(), analysis.findings, analysis.quality, tables)
+    # This job already counts. Over the limit the report still comes out, in plain sentences.
+    over = report.user_id is None and anonymous_jobs_today() > settings.ANONYMOUS_AI_JOBS_PER_DAY
+    llm = None if over else get_llm_client()
+    composed = compose(llm, analysis.findings, analysis.quality, tables)
 
     report.candidates = {
         "findings": analysis.findings,
@@ -234,6 +240,11 @@ def rewrite(report: Report) -> None:
         raise ReportError("already_written", "Este relatório já está pronto.")
     if is_busy(report):
         raise ReportError("busy", "O relatório ainda está sendo escrito.")
+    if report.user_id is None and anonymous_jobs_today() >= settings.ANONYMOUS_AI_JOBS_PER_DAY:
+        raise ReportError(
+            "rate_limited",
+            "A IA chegou ao limite de hoje para quem não tem conta. Entre para continuar.",
+        )
     _enqueue(report)
 
 
@@ -295,9 +306,16 @@ def delete(report: Report) -> None:
 
     with transaction.atomic():
         upload = report.upload
+        forget_questions([report.pk])
         report.delete()
         if upload is not None:
             delete_protected_upload(upload)
+
+
+def forget_questions(report_ids: Iterable) -> None:
+    """The jobs stay, because the limits count them, but not what the person wrote in them."""
+    ids = [str(pk) for pk in report_ids]
+    Job.objects.filter(payload__report_id__in=ids).update(payload={}, result={})
 
 
 @transaction.atomic

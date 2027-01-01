@@ -213,6 +213,11 @@ RATE_LIMIT_ANON_UPLOAD_PER_HOUR = int(os.getenv("RATE_LIMIT_ANON_UPLOAD_PER_HOUR
 RATE_LIMIT_AUTH_UPLOAD_PER_HOUR = int(os.getenv("RATE_LIMIT_AUTH_UPLOAD_PER_HOUR", "30"))
 RATE_LIMIT_AI_JOBS_PER_HOUR = int(os.getenv("RATE_LIMIT_AI_JOBS_PER_HOUR", "40"))
 RATE_LIMIT_INTEREST_PER_HOUR = int(os.getenv("RATE_LIMIT_INTEREST_PER_HOUR", "5"))
+# Without an account nobody pays for the AI. The last one is for all visitors together, reports and
+# questions: at about US$ 0.003 each, it holds the cost of a day under one dollar.
+ANONYMOUS_QUESTIONS_PER_REPORT = int(os.getenv("ANONYMOUS_QUESTIONS_PER_REPORT", "10"))
+RATE_LIMIT_ANON_CHAT_PER_HOUR = int(os.getenv("RATE_LIMIT_ANON_CHAT_PER_HOUR", "30"))
+ANONYMOUS_AI_JOBS_PER_DAY = int(os.getenv("ANONYMOUS_AI_JOBS_PER_DAY", "300"))
 ANONYMOUS_ANALYSIS_TTL_HOURS = int(os.getenv("ANONYMOUS_ANALYSIS_TTL_HOURS", "24"))
 # Masked tables are deleted after this, for people with an account too. Without an account,
 # the hours above apply.

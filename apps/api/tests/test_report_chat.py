@@ -1,11 +1,14 @@
 import json
+from datetime import timedelta
 
 import pandas as pd
 import pytest
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from accounts.models import ActionCost
-from core.models import ProtectedUpload, Report, ReportMessage
+from core.models import ProtectedUpload, RateLimitEvent, Report, ReportMessage
+from core.services.cleanup import cleanup_expired_uploads
 from core.services.report.chat import Agent
 from core.services.report.compose import compose
 from core.services.report.facts import fill
@@ -467,11 +470,115 @@ def test_one_question_at_a_time_and_only_while_there_is_data(talk):
     assert resp.status_code == 410 and resp.json()["code"] == "data_expired"
 
 
-def test_who_has_no_account_reads_but_does_not_ask(db, ai):  # noqa: F811
+# --- without an account ------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def visit(db, ai, monkeypatch):  # noqa: F811
+    """A report made without an account, and a way to ask about it."""
     report = make(APIClient())
-    url = f"/api/reports/{report.id}/"
-    assert APIClient().get(f"{url}messages/").json() == []
-    assert APIClient().post(f"{url}chat/", {"message": "Oi"}, format="json").status_code == 401
-    _, user = sign_in("outra@example.com")
-    Report.objects.update(user=user)
-    assert APIClient().get(f"{url}messages/").status_code == 404
+
+    def ask(question="Quantos clientes?", ip="203.0.113.7", answer="Não sei.", of=report):
+        turns = [answer] if answer else []
+        monkeypatch.setattr("workers.services.llm_factory.get_llm_client", lambda: Script(*turns))
+        resp = APIClient().post(
+            f"/api/reports/{of.id}/chat/",
+            {"message": question},
+            format="json",
+            HTTP_X_FORWARDED_FOR=f"{ip}, 10.0.0.1",
+        )
+        if resp.status_code == 202:
+            run_job(resp.json()["job_id"])
+        return resp
+
+    return report, ask
+
+
+def left(report):
+    return APIClient().get(f"/api/reports/{report.id}/").json()["questions_left"]
+
+
+def test_a_visitor_asks_a_few_questions_and_then_signs_in(visit, settings):
+    settings.ANONYMOUS_QUESTIONS_PER_REPORT = 2
+    report, ask = visit
+    assert left(report) == 2
+    assert ask().json()["questions_left"] == 1
+    assert ask(answer=None).status_code == 202  # It failed, so it does not count.
+    assert left(report) == 1
+    ask()
+    resp = ask()
+    assert resp.status_code == 429 and resp.json()["code"] == "no_questions_left"
+    messages = APIClient().get(f"/api/reports/{report.id}/messages/").json()
+    assert [m["role"] for m in messages].count("assistant") == 2
+
+    client, _ = sign_in("nova@example.com")
+    ActionCost.objects.get_or_create(action="ai.chat_message", defaults={"cost": 3})
+    body = client.post(f"/api/reports/{report.id}/claim/").json()
+    assert body["questions_left"] is None
+    resp = client.post(f"/api/reports/{report.id}/chat/", {"message": "Oi"}, format="json")
+    assert resp.status_code == 202
+    # And now it is private.
+    assert ask().status_code == 404
+    assert APIClient().get(f"/api/reports/{report.id}/messages/").status_code == 404
+
+
+def test_each_visitor_has_a_limit_per_hour(visit, settings):
+    settings.RATE_LIMIT_ANON_CHAT_PER_HOUR = 1
+    _, ask = visit
+    assert ask(ip="2001:db8:1:2::a").status_code == 202
+    same_home = ask(ip="2001:db8:1:2::b")
+    assert same_home.status_code == 429 and same_home.json()["code"] == "rate_limited"
+    assert ask(ip="203.0.113.8").status_code == 202
+    assert ask(ip="not an address").status_code == 202
+
+
+def test_a_refused_question_does_not_count(visit, settings):
+    settings.RATE_LIMIT_ANON_CHAT_PER_HOUR = 1
+    report, ask = visit
+    before = left(report)
+    assert ask("CPF 529.982.247-25").status_code == 400
+    assert left(report) == before
+    assert ask().status_code == 202
+
+
+def test_all_visitors_together_have_a_limit_per_day(visit, settings, monkeypatch):
+    report, ask = visit
+    used = Job.objects.filter(user=None).count()
+    settings.ANONYMOUS_AI_JOBS_PER_DAY = used + 1
+    assert left(report) == 1
+    assert ask().status_code == 202
+    assert left(report) == 0
+    assert ask(ip="203.0.113.9").json()["code"] == "no_questions_left"
+
+    # The next report still comes out, without the AI.
+    def no_ai():
+        raise AssertionError("the AI was called")
+
+    monkeypatch.setattr("workers.services.llm_factory.get_llm_client", no_ai)
+    other = make(APIClient(), masked_vaga_lume())
+    assert other.content["blocks"] and not other.written_by_ai
+    resp = APIClient().post(f"/api/reports/{other.id}/rewrite/")
+    assert resp.status_code == 429
+
+    # Who has an account is not affected.
+    client, _ = sign_in("dona2@example.com")
+    monkeypatch.setattr("workers.services.llm_factory.get_llm_client", lambda: Script())
+    assert make(client).content
+
+
+def test_nothing_of_a_question_stays_after_the_report(visit, settings):
+    settings.ANONYMOUS_QUESTIONS_PER_REPORT = 5
+    report, ask = visit
+    ask("Um segredo")
+    jobs = Job.objects.filter(job_type="ai_report_chat")
+    assert jobs.get().payload["question"] == "Um segredo"
+    APIClient().delete(f"/api/reports/{report.id}/")
+    assert jobs.get().payload == {} and not ReportMessage.objects.exists()
+
+    other = make(APIClient())
+    ask("Outro segredo", of=other)
+    RateLimitEvent.objects.update(created_at=timezone.now() - timedelta(days=2))
+    Report.objects.update(expires_at=timezone.now() - timedelta(minutes=1))
+    cleanup_expired_uploads()
+    assert [job.payload for job in jobs.all()] == [{}, {}]
+    assert not RateLimitEvent.objects.exists()

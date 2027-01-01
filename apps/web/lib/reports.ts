@@ -15,6 +15,8 @@ export type ReportDetail = {
   /** The masked tables are still on the server, so questions can be answered. */
   has_data: boolean
   data_expires_at: string | null
+  /** How many questions a visitor can still ask. Null with an account. */
+  questions_left: number | null
   is_anonymous: boolean
   is_public: boolean
   share_token: string

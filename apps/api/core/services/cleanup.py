@@ -7,7 +7,14 @@ from pathlib import Path
 from django.conf import settings
 from django.utils import timezone
 
-from core.models import Analysis, ProtectedTable, ProtectedUpload, Report, UploadedFile
+from core.models import (
+    Analysis,
+    ProtectedTable,
+    ProtectedUpload,
+    RateLimitEvent,
+    Report,
+    UploadedFile,
+)
 from core.services.storage import get_storage
 
 logger = logging.getLogger(__name__)
@@ -24,7 +31,14 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
         deleted += 1
 
     # Only the reports made without an account have a date.
-    Report.objects.filter(expires_at__lt=timezone.now()).delete()
+    from core.services.report.service import forget_questions
+
+    gone = Report.objects.filter(expires_at__lt=timezone.now())
+    forget_questions(gone.values_list("pk", flat=True))
+    gone.delete()
+
+    # They hold the address of visitors, and only the last hour counts.
+    RateLimitEvent.objects.filter(created_at__lt=timezone.now() - timedelta(days=1)).delete()
 
     expired = Analysis.objects.filter(user__isnull=True, expires_at__lt=timezone.now())
     for analysis in expired.select_related("uploaded_file"):

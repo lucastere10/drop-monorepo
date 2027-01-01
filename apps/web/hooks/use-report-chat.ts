@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 import { conceal } from "@/lib/real-names"
-import { request } from "@/lib/reports"
+import { request, type ReportDetail } from "@/lib/reports"
 
 export type ChatMessage = {
   id: number
@@ -37,6 +37,7 @@ export function useReportChat(
   const client = useQueryClient()
   const url = `/api/reports/${reportId}`
   const key = ["report-messages", reportId]
+  const reportKey = ["report", reportId]
   const [pending, setPending] = useState<{ question: string; steps: string[] } | null>(null)
 
   const messages = useQuery({
@@ -48,12 +49,17 @@ export function useReportChat(
     mutationFn: async (typed: string) => {
       const question = conceal(typed.trim(), originals)
       setPending({ question, steps: [] })
-      const { job_id } = await request<{ job_id: string }>(`${url}/chat`, "POST", {
-        message: question,
-      })
+      const { job_id, questions_left } = await request<{
+        job_id: string
+        questions_left: number | null
+      }>(`${url}/chat`, "POST", { message: question })
+      client.setQueryData<ReportDetail>(reportKey, (old) => old && { ...old, questions_left })
       for (let tries = 0; tries < 300; tries++) {
         const job = await request<Job>(`/api/jobs/${job_id}`)
-        if (job.status === "failed") throw new Error(FAILED)
+        if (job.status === "failed") {
+          const back = questions_left === null ? "Seus créditos voltaram" : "Esta pergunta não contou"
+          throw new Error(`Não consegui responder agora. ${back}. Tente de novo.`)
+        }
         if (job.status === "succeeded") return job.result
         setPending({ question, steps: job.result.steps ?? [] })
         await wait(tries < 20 ? 700 : 2000)
@@ -65,10 +71,10 @@ export function useReportChat(
       if (result.changed) await onChanged()
       void client.invalidateQueries({ queryKey: ["credits"] })
     },
+    // A refusal may mean that there are no questions left, and a failure gives one back.
+    onError: () => void client.invalidateQueries({ queryKey: reportKey }),
     onSettled: () => setPending(null),
   })
 
   return { messages, ask, pending }
 }
-
-const FAILED = "Não consegui responder agora. Seus créditos voltaram. Tente de novo."

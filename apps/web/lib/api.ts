@@ -67,12 +67,17 @@ export async function apiFetchWithAuth(path: string, init: RequestInit = {}) {
   const jar = await cookies()
   const token = jar.get(ACCESS_COOKIE)?.value
   const refresh = jar.get(REFRESH_COOKIE)?.value
+  const visitor = await requestHeaders()
   // Shows the site and API logs of one request together in Cloud Logging.
-  const trace = (await requestHeaders()).get("x-cloud-trace-context")
+  const trace = visitor.get("x-cloud-trace-context")
+  // The API limits the use of each visitor. Without this, all of them would look like one: the
+  // site. Cloud Run writes the last address; the others come from the visitor, who can invent them.
+  const ip = visitor.get("x-forwarded-for")?.split(",").at(-1)?.trim()
 
   const doFetch = async (access?: string) => {
     const headers = new Headers(init.headers)
     if (trace) headers.set("X-Cloud-Trace-Context", trace)
+    if (ip) headers.set("X-Forwarded-For", ip)
     if (access) headers.set("Authorization", `Bearer ${access}`)
     if (!headers.has("Content-Type") && !(init.body instanceof FormData)) {
       headers.set("Content-Type", "application/json")

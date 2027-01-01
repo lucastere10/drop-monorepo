@@ -26,7 +26,7 @@ export default function ReportPage() {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const client = useQueryClient()
-  const { isAuthenticated, loading: authLoading } = useAuth()
+  const { isAuthenticated } = useAuth()
   const [namesOn, setNamesOn] = useState(false)
   const [notice, setNotice] = useState("")
   const [chatOpen, setChatOpen] = useState(false)
@@ -251,10 +251,11 @@ export default function ReportPage() {
             <p>
               Os dados mascarados já saíram do servidor. <HomeLink /> de novo para conversar.
             </p>
-          ) : !isAuthenticated && !authLoading ? (
+          ) : report.questions_left === 0 ? (
             <SignInToAsk reportId={id} />
           ) : null
         }
+        questionsLeft={report.questions_left}
         canUndo={report.can_undo && !change.isPending}
         onUndo={undo}
         onChanged={showChange}

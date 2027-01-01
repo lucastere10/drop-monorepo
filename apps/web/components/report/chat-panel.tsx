@@ -20,6 +20,7 @@ export function ChatPanel({
   open,
   onOpen,
   locked,
+  questionsLeft,
   canUndo,
   onUndo,
   onChanged,
@@ -31,6 +32,8 @@ export function ChatPanel({
   onOpen: (open: boolean) => void
   /** Why nobody can ask now, in the place of the field. */
   locked: ReactNode
+  /** Null for who has an account. */
+  questionsLeft: number | null
   canUndo: boolean
   onUndo: () => void
   onChanged: () => Promise<void>
@@ -177,6 +180,12 @@ export function ChatPanel({
             {originals.size > 0
               ? "Um nome completo vira código antes de sair daqui."
               : "A IA consulta os dados mascarados e nunca vê os arquivos."}
+            {questionsLeft === null ? null : (
+              <span className="mt-0.5 block">
+                {questionsLeft === 1 ? "Resta 1 pergunta" : `Restam ${questionsLeft} perguntas`} sem
+                conta.
+              </span>
+            )}
           </p>
         </form>
       )}
@@ -341,17 +350,18 @@ function Suggestions({
   )
 }
 
-/** In the place of the field, for who made the report without an account. */
+/** In the place of the field, for a visitor who asked all that is free. */
 export function SignInToAsk({ reportId }: { reportId: string }) {
   return (
     <p>
+      Acabaram as perguntas sem conta.{" "}
       <Link
         href={`/login?next=${encodeURIComponent(`/relatorios/${reportId}`)}`}
         className="underline underline-offset-4"
       >
         Entre
       </Link>{" "}
-      para conversar com os dados. Este relatório fica salvo na sua conta.
+      para continuar: este relatório fica salvo na sua conta.
     </p>
   )
 }

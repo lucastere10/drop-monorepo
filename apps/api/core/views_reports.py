@@ -1,3 +1,4 @@
+from django.db import transaction
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -5,7 +6,12 @@ from rest_framework.views import APIView
 
 from accounts.services.credits import InsufficientCredits
 from core.models import Report
-from core.services.limits import RateLimited, check_ai_jobs
+from core.services.limits import (
+    RateLimited,
+    check_ai_jobs,
+    check_anonymous_question,
+    questions_left,
+)
 from core.services.report import service
 from workers.models import Job
 from workers.services.lifecycle import fail_stale_job, is_stale
@@ -16,6 +22,7 @@ _STATUS = {
     "data_expired": status.HTTP_410_GONE,
     "insufficient_credits": status.HTTP_402_PAYMENT_REQUIRED,
     "rate_limited": status.HTTP_429_TOO_MANY_REQUESTS,
+    "no_questions_left": status.HTTP_429_TOO_MANY_REQUESTS,
 }
 
 
@@ -65,6 +72,7 @@ def write_report(report: Report) -> dict:
         "written_by_ai": report.written_by_ai,
         "can_undo": report.versions.exists(),
         "has_data": report.has_data,
+        "questions_left": questions_left(report),
         "data_expires_at": report.upload.expires_at if report.has_data else None,
         "is_anonymous": report.user_id is None,
         "is_public": report.is_public,
@@ -117,7 +125,7 @@ class _ReportView(APIView):
         self.report = find_report(request, kwargs["pk"])
 
     def handle_exception(self, exc):
-        if isinstance(exc, service.ReportError):
+        if isinstance(exc, (service.ReportError, RateLimited)):
             response = refuse(exc.code, exc.message)
             response.exception = True
             return response
@@ -186,21 +194,23 @@ class ReportMessagesView(_ReportView):
 
 
 class ReportChatView(_ReportView):
-    permission_classes = [IsAuthenticated]
-
     def post(self, request, pk):
         report = self.found()
-        if report.user_id is None:
-            # Claimed by the page as soon as the person signs in.
-            return refuse("not_found", "Relatório não encontrado.")
         try:
-            check_ai_jobs(request.user)
-            job = service.ask(report, str(request.data.get("message") or ""))
-        except RateLimited as exc:
-            return refuse(exc.code, exc.message)
+            with transaction.atomic():
+                # One question at a time, or many sent together would pass the limits.
+                Report.objects.select_for_update(of=("self",)).get(pk=report.pk)
+                if report.user_id is None:
+                    check_anonymous_question(request, report)
+                else:
+                    check_ai_jobs(request.user)
+                job = service.ask(report, str(request.data.get("message") or ""))
         except InsufficientCredits as exc:
             return _no_credits(exc)
-        return Response({"job_id": str(job.id)}, status=status.HTTP_202_ACCEPTED)
+        return Response(
+            {"job_id": str(job.id), "questions_left": questions_left(report)},
+            status=status.HTTP_202_ACCEPTED,
+        )
 
 
 class ReportClaimView(APIView):
