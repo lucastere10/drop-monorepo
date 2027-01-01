@@ -5,9 +5,9 @@ import Link from "next/link"
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
 
-import { formatValue } from "@/components/report/facts"
 import { useReportChat, type ChatMessage } from "@/hooks/use-report-chat"
 import type { Report } from "@/lib/contracts"
+import { queryCell } from "@/lib/query-cell"
 import { reveal } from "@/lib/real-names"
 
 const MAX_LENGTH = 1000
@@ -253,8 +253,6 @@ function Workings({
   queries: ChatMessage["queries"]
   show: (text: string) => string
 }) {
-  const cell = (value: unknown) =>
-    typeof value === "number" ? formatValue(value, "decimal") : value == null ? "" : show(`${value}`)
   return (
     <details className="text-xs text-muted-foreground">
       <summary className="w-fit cursor-pointer rounded-sm py-1 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
@@ -283,7 +281,7 @@ function Workings({
                     <tr key={r} className="border-t border-border">
                       {row.map((value, c) => (
                         <td key={c} className="px-3 py-1.5">
-                          {cell(value)}
+                          {show(queryCell(value, query.columns[c]))}
                         </td>
                       ))}
                     </tr>

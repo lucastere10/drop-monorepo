@@ -462,17 +462,11 @@ class Agent:
     ) -> dict | None:
         """The same query, only with the days that all the periods have. None when that changes
         nothing: the query already compares the same days, and there is nothing to warn about."""
-        tables = dict(self.tables)
-        for name, same in days.items():
-            table, column = name.rsplit(".", 1)
-            tables[table] = tables[table][same.rows(tables[table][column])]
-        house = Warehouse(tables)
+        sql = periods.only_same_days(sql, days)
         try:
-            fair = house.run(sql)
-        except QueryRefused:
+            fair = self.warehouse.run(sql)
+        except QueryRefused:  # Such as a query with a part that has the name of the table.
             return {}
-        finally:
-            house.close()
         if fair.rows == rows:
             return None
         label = "; ".join(dict.fromkeys(same.label for same in days.values()))

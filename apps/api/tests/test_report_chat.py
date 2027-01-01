@@ -302,12 +302,56 @@ def test_does_the_same_sum_with_the_days_that_all_years_have():
         "Somando",
         "A mesma conta, só de 1º de julho a 31 de dezembro de cada ano",
     ]
+    # And the second one, run as it is shown, gives what is shown.
+    shown = answer.queries[1]
+    assert shown["sql"].startswith('WITH "vendas" AS (\n  SELECT * FROM "vendas"\n  WHERE strftime(')
+    house = Warehouse({"vendas": sales})
+    assert house.run(shown["sql"]).rows == shown["rows"] == [[2025, 30.0], [2026, 12.0]]
+    house.close()
     # In one row, and when the query already has the same months.
     both = "SELECT sum(valor) FILTER (year(data) = 2026) - sum(valor) FILTER (year(data) = 2025) FROM vendas"
     llm = Script(query(both), query(sql.replace("GROUP", "WHERE month(data) >= 7 GROUP")), "Certo.")
     agent(llm, tables={"vendas": sales}).answer("?", [])
     assert json.loads(llm.told(1))["mesmos_dias"]["linhas"] == [[-18.0]]
     assert set(json.loads(llm.told(2))) == {"colunas", "linhas"}
+
+
+@pytest.mark.parametrize(
+    ("sql", "rows"),
+    [
+        ("WITH v AS (SELECT * FROM vendas) SELECT sum(valor) FROM v", [[42.0]]),
+        ("with v as (select * from Vendas) select sum(valor) from v", [[42.0]]),
+        ("SELECT (SELECT sum(valor) FROM vendas) AS total", [[42.0]]),
+        ("SELECT sum(a.valor) FROM vendas a JOIN vendas b USING (data)", [[42.0]]),
+    ],
+)
+def test_the_filter_reaches_every_part_of_the_query(sql, rows):
+    days = pd.to_datetime(["2025-07-01", "2025-12-31", "2026-02-01", "2026-08-10", "2026-12-31"])
+    house = Warehouse({"vendas": pd.DataFrame({"data": days, "valor": [10.0, 20.0, 500.0, 5.0, 7.0]})})
+    same = {"vendas.data": periods.SameDays("year", (7, 1), (12, 31))}
+    assert house.run(periods.only_same_days(sql, same)).rows == rows
+    first = {"vendas.data": periods.SameDays("month", (1, 1), (1, 10))}
+    assert house.run(periods.only_same_days("SELECT count(*) FROM vendas", first)).rows == [[3]]
+    house.close()
+
+
+@pytest.mark.parametrize(
+    ("period", "kind", "names"),
+    [
+        ("year(data) AS ano", "bar", ["2025", "2026"]),
+        ("date_trunc('year', data)", "bar", ["2025", "2026"]),
+        ("date_trunc('year', data)", "line", ["2025", "2026"]),
+        ("date_trunc('month', data)", "bar", ["dezembro de 2025", "janeiro de 2026", "fevereiro de 2026"]),
+        ("date_trunc('month', data)", "line", ["dezembro de 2025", "janeiro de 2026", "fevereiro de 2026"]),
+    ],
+)
+def test_a_year_or_a_month_in_a_chart_reads_as_people_say_it(warehouse, period, kind, names):
+    sql = f"SELECT {period}, count(*) FROM pedidos GROUP BY 1 ORDER BY 1"
+    made = chart(warehouse, sql, kind, ("Ano", "integer"), ("Pedidos", "integer"))
+    follows_contract("finding", made)
+    assert [f["value"] for f in made["facts"] if f["id"].startswith("x_")] == names
+    if kind == "bar":
+        assert [d["x"] for d in made["chart"]["data"]] == names
 
 
 def test_nothing_to_warn_about_when_the_query_compares_the_same_days():
