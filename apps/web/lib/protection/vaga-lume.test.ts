@@ -1,5 +1,5 @@
 /** The five Vaga-lume files together, up to the bytes that reach the server. */
-import { readdirSync, readFileSync } from "node:fs"
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { createServer } from "node:http"
 import type { AddressInfo } from "node:net"
 
@@ -57,6 +57,8 @@ beforeAll(async () => {
   const { port } = server.address() as AddressInfo
   await sendProtected(result, `http://localhost:${port}/api/uploads`)
   server.close()
+  // examples/measure.py looks for people in it too, with another program.
+  if (process.env.SAVE_SENT) writeFileSync(process.env.SAVE_SENT, body)
 })
 
 test("makes the six tables of the answer key", () => {
