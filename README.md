@@ -91,7 +91,7 @@ Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (l
 
 `apps/web/lib/protection` lê e mascara os arquivos no navegador, e só o resultado vai para `POST /api/uploads/`. A API confere de novo e recusa o envio se ainda achar CPF, CNPJ ou e-mail. As regras dos dois lados precisam mudar juntas (`patterns.ts` e `core/services/personal_data.py`).
 
-As tabelas são apagadas pela limpeza do Cloud Scheduler: depois de 24 horas para quem não tem conta e de `PROTECTED_UPLOAD_TTL_DAYS` dias (padrão 30) para quem tem.
+As tabelas são apagadas pela limpeza do Cloud Scheduler: depois de 24 horas para quem não tem conta e de `PROTECTED_UPLOAD_TTL_DAYS` dias (padrão 7) para quem tem.
 
 ## Makefile
 

@@ -319,11 +319,15 @@ def test_a_failure_while_storing_leaves_no_file_behind(visitor, storage, monkeyp
 
 
 def test_everyone_has_a_deadline(visitor, owner, settings):
-    settings.PROTECTED_UPLOAD_TTL_DAYS = 7
-    for client, expected in ((visitor, timedelta(hours=24)), (owner, timedelta(days=7))):
+    def time_left(client):
         upload = ProtectedUpload.objects.get(pk=send(client, people()).json()["id"])
-        left = upload.expires_at - timezone.now()
-        assert abs(left - expected) < timedelta(minutes=1)
+        return upload.expires_at - timezone.now()
+
+    minute = timedelta(minutes=1)
+    assert abs(time_left(visitor) - timedelta(hours=24)) < minute
+    assert abs(time_left(owner) - timedelta(days=7)) < minute
+    settings.PROTECTED_UPLOAD_TTL_DAYS = 2
+    assert abs(time_left(owner) - timedelta(days=2)) < minute
 
 
 def test_expired_tables_are_deleted_for_everyone_and_the_others_stay(
