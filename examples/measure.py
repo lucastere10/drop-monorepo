@@ -279,10 +279,14 @@ def reports(all_companies: dict[str, Company]) -> list[dict]:
             follows_contract("report", made.content)
             # The check again, from the outside: the text that a person reads against the facts.
             content, facts = made.content, numbers.Known()
+            kinds = {}
             for finding in content["findings"]:
-                facts.add(*(fact["value"] for fact in finding["facts"]))
+                for fact in finding["facts"]:
+                    facts.add(fact["value"])
+                    kinds["{{" + f"{finding['id']}#{fact['id']}" + "}}"] = fact["format"]
             parts = [content["headline"], content["summary"]]
             parts += [b[k] for b in content["blocks"] for k in ("title", "text")]
+            marks = re.findall(r"\{\{.+?\}\}", "\n".join(parts))
             text = fill("\n".join(parts), content["findings"])
             out.append(
                 {
@@ -291,7 +295,8 @@ def reports(all_companies: dict[str, Company]) -> list[dict]:
                     "by_ai": made.by_ai,
                     "drafts": meter.calls,
                     "refused": refusals.count,
-                    "numbers": "".join(parts).count("{{"),
+                    # The others put in the name of a region or of a product.
+                    "numbers": sum(kinds[mark] != "text" for mark in marks),
                     "unexplained": len(numbers.unknown(text, facts)),
                     "seconds": round(seconds, 1),
                     "cost": round(meter.cost, 5),

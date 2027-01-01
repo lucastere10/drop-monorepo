@@ -529,6 +529,8 @@ def test_each_visitor_has_a_limit_per_hour(visit, settings):
     same_home = ask(ip="2001:db8:1:2::b")
     assert same_home.status_code == 429 and same_home.json()["code"] == "rate_limited"
     assert ask(ip="203.0.113.8").status_code == 202
+    assert ask(ip="::ffff:203.0.113.8").status_code == 429
+    assert ask(ip="::ffff:203.0.113.9").status_code == 202
     assert ask(ip="not an address").status_code == 202
 
 

@@ -12,9 +12,11 @@ def client_ip(request) -> str | None:
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR") or ""
     for value in (forwarded.split(",")[0], request.META.get("REMOTE_ADDR") or ""):
         try:
-            return str(ip_address(value.strip()))
+            ip = ip_address(value.strip())
         except ValueError:
             continue
+        # Node writes 203.0.113.7 as ::ffff:203.0.113.7.
+        return str(getattr(ip, "ipv4_mapped", None) or ip)
     return None
 
 

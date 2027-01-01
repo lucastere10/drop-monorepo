@@ -35,6 +35,7 @@ O relatório é lido na tela e em papel A4.
 ## Capabilities and Constraints
 
 - **O envio só manda dados mascarados.** Os nomes reais ficam no IndexedDB do navegador de quem enviou, e voltam só para a tela e o PDF dessa pessoa.
+- **Sem conta dá para fazer tudo**, inclusive conversar: 10 perguntas por relatório, que dura 24 horas. A conta serve para guardar e continuar.
 - O código calcula todos os números. A IA escolhe os achados e escreve o texto, mas não digita números.
 - Dizer **"os nomes que o Drop reconhece"**, nunca "os nomes" ou "todos os nomes": a máscara ainda deixa passar alguns, como um primeiro nome raro em uma coluna de título desconhecido.
 - Dizer **"mascarado"**, nunca "anonimizado": dá para recuperar os nomes, então a LGPD ainda trata os dados como pessoais.
@@ -52,6 +53,7 @@ O relatório é lido na tela e em papel A4.
 
 - Loja fictícia Vaga-lume: `apps/web/public/samples/vaga-lume`, com gabarito em `examples/vaga-lume/truth.json`.
 - Relatório de exemplo: `contracts/examples/report.json`.
+- Resultados medidos: página `/resultados`, gravada por `examples/measure.py`. Nunca editar os números à mão, e manter a seção do que eles não mostram.
 - Não existem clientes, depoimentos nem números de uso. Não inventar.
 
 ## Product Principles

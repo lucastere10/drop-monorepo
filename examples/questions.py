@@ -3,7 +3,8 @@
 The expected values are worked out here with pandas, straight from the files, and never with the
 queries of the chat. The sets called `tuned` were used to improve the instructions of the chat, so
 they say less about new data. The ones called `new` were written, and committed, before the chat
-ever saw them.
+ever saw them. If one of them leads to a change in the instructions, it is not new any more: move
+it to a tuned set, and write others.
 """
 
 from __future__ import annotations

@@ -43,7 +43,7 @@ function LoginBrand() {
       </h1>
       <p className="mt-3 text-sm text-muted-foreground">Revele o que importa.</p>
       <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-widest text-muted-foreground">
-        Sem senha. O link abre o chat e os insights.
+        Sem senha. Seus relatórios ficam salvos.
       </p>
     </header>
   )

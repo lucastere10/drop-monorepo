@@ -146,6 +146,14 @@ export default function HomePage() {
             entrar para salvar
           </Link>
         </p>
+        <p className="mt-3 text-center text-sm text-muted-foreground">
+          <Link
+            href="/resultados"
+            className="inline-block py-1 underline decoration-border underline-offset-4 outline-none transition-colors hover:text-foreground hover:decoration-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            O que o Drop acha, inventa e erra
+          </Link>
+        </p>
       </main>
 
       <SampleDialog
