@@ -56,7 +56,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": ["name", "reason"],
-            "properties": { "name": { "type": "string" }, "reason": { "enum": ["free_text", "empty"] } }
+            "properties": { "name": { "type": "string" }, "reason": { "enum": ["free_text", "personal_data", "empty"] } }
           }
         }
       }

@@ -22,7 +22,9 @@ example and the types together. `apps/api/tests/test_contracts.py` checks the ex
   same token in every table of one upload, so the tables still link. Compare CPF, CNPJ and phone
   by digits, email in lower case, names without accents and case.
 - The map from token to original value stays in the browser. It is never in the manifest.
-- Free-text columns are left out of the CSV and listed in `dropped_columns`.
+- Some columns are left out of the CSV and listed in `dropped_columns`, with the reason: `free_text`
+  for sentences, `personal_data` for what is personal but has no token (an address, RG or CNH), and
+  `empty`.
 
 **finding**
 

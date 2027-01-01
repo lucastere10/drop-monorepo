@@ -250,7 +250,7 @@ function maskTable(
   if (sent.length === 0) {
     throw new ProtectionError(
       "empty_file",
-      `Em ${where(raw)} só há texto livre ou colunas vazias, e isso não é enviado.`,
+      `Em ${where(raw)} só há texto livre, dados pessoais sem código ou colunas vazias, e isso não é enviado.`,
       raw.file_name
     )
   }

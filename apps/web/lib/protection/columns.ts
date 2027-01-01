@@ -1,5 +1,5 @@
 /** Decides what happens to each column: sent as it is, masked, or left out. */
-import type { PersonalDataKind } from "@/lib/contracts"
+import type { PersonalDataKind, ProtectedTable } from "@/lib/contracts"
 
 import {
   digitsOf,
@@ -13,7 +13,10 @@ import { isFirstName, looksLikeFullName, words } from "./words"
 
 export type Decision =
   | { action: "keep" }
-  | { action: "drop"; reason: "free_text" | "empty" }
+  | {
+      action: "drop"
+      reason: ProtectedTable["dropped_columns"][number]["reason"]
+    }
   | { action: "protect"; kind: PersonalDataKind }
 
 const set = (text: string) => new Set(text.trim().split(/\s+/))
@@ -34,8 +37,8 @@ const FREE_TEXT_TITLE = set(`
   message remarks
 `)
 /**
- * Personal, but without a kind in the contract. Left out, because sending them would break
- * the promise. Words such as `conta` stay out of the list: they have other meanings.
+ * Personal, but of a kind that has no token in the contract. Left out, because sending them
+ * would break the promise. Words such as `conta` stay out of the list: they have other meanings.
  */
 const OTHER_PERSONAL_TITLE = set(`
   rg cnh passaporte pis pasep nis nit ctps endereco enderecos logradouro rua address street
@@ -150,6 +153,7 @@ export function decide(
     return sum / texts.length
   }
   const freeText: Decision = { action: "drop", reason: "free_text" }
+  const personal: Decision = { action: "drop", reason: "personal_data" }
   const hasLetters = share((text) => /\p{L}/u.test(text)) >= 0.5
 
   const isOther = has(title, OTHER_TITLE)
@@ -159,10 +163,10 @@ export function decide(
   if (byFormat) return { action: "protect", kind: byFormat }
 
   const yesNo = share((text) => YES_OR_NO.has(words(text).join(" ")))
-  if (has(title, OTHER_PERSONAL_TITLE) && yesNo < 0.5) return freeText
+  if (has(title, OTHER_PERSONAL_TITLE) && yesNo < 0.5) return personal
 
-  if (share((text) => STREET.test(text)) >= 0.5) return freeText
-  if (share((text) => TRANSFER.test(text)) >= 0.1) return freeText
+  if (share((text) => STREET.test(text)) >= 0.5) return personal
+  if (share((text) => TRANSFER.test(text)) >= 0.1) return personal
 
   const isPersonName = (text: string) =>
     LETTERS_ONLY.test(text) && isFirstName(words(text)[0])

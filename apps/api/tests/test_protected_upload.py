@@ -251,6 +251,14 @@ def test_the_answer_for_a_bad_manifest_does_not_quote_it(visitor):
     assert "Ana" not in resp.content.decode()
 
 
+def test_accepts_each_reason_to_leave_a_column_out(visitor):
+    reasons = ("free_text", "personal_data", "empty")
+    dropped = [{"name": reason, "reason": reason} for reason in reasons]
+    assert send(visitor, people(dropped_columns=dropped)).status_code == 201
+    dropped[0]["reason"] = "outro"
+    assert send(visitor, people(dropped_columns=dropped)).json()["code"] == "invalid_manifest"
+
+
 def test_refuses_parts_that_are_not_in_the_manifest(visitor):
     extra = SimpleUploadedFile("original.csv", b"nome\nAna\n")
     assert send(visitor, people(), original=extra).json()["code"] == "tables_mismatch"

@@ -16,7 +16,11 @@ export type ProtectedTable = {
     type: ColumnType
     protection: { kind: PersonalDataKind; masked_values: number } | null
   }[]
-  dropped_columns: { name: string; reason: "free_text" | "empty" }[]
+  dropped_columns: {
+    name: string
+    /** `personal_data`: personal, but of a kind that has no token, such as an address. */
+    reason: "free_text" | "personal_data" | "empty"
+  }[]
 }
 
 export type ProtectedUpload = { version: 1; tables: ProtectedTable[] }

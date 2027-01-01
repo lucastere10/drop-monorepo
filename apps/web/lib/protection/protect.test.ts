@@ -188,18 +188,25 @@ test("people in the names of files, sheets and columns are masked", async () => 
   expect(manifest.tables[0].source.file_name).toBe("vendas Pessoa 0001.xlsx")
 })
 
-test("free text and personal columns without a kind are left out", async () => {
-  const { dropped, kinds } = await run(
+test("columns that are not sent say why", async () => {
+  const { manifest, kinds, sent } = await run(
     csv(
-      "obs;rg;endereco;parecer final;vazia;resposta;motivo\n" +
-        "ok;12.345.678-9;Rua A, 10;;;Concordo;O cliente Rui ligou e pediu troca.\n" +
-        "vip;98.765.432-1;Rua B, 20;;;Discordo;Atraso.\n"
+      "obs;rg;endereco;parecer final;vazia;resposta;motivo;entregar em;extrato\n" +
+        "ok;12.345.678-9;Rua A, 10;;;Concordo;O cliente Rui ligou e pediu troca.;Av. Brasil, 5;PIX RECEBIDO RUI SA\n" +
+        "vip;98.765.432-1;Rua B, 20;;;Discordo;Atraso.;Rua Chile, 8;TARIFA MENSAL\n"
     )
   )
-  expect(dropped).toEqual([
-    ...["obs", "rg", "endereco", "parecer final", "vazia", "motivo"],
-  ])
+  const [{ dropped_columns }] = manifest.tables
+  expect(
+    Object.fromEntries(dropped_columns.map((c) => [c.name, c.reason]))
+  ).toEqual({
+    ...{ obs: "free_text", motivo: "free_text" },
+    ...{ rg: "personal_data", endereco: "personal_data" },
+    ...{ "entregar em": "personal_data", extrato: "personal_data" },
+    ...{ "parecer final": "empty", vazia: "empty" },
+  })
   expect(kinds).toEqual({ resposta: undefined })
+  expect(sent).not.toMatch(/12\.345|Rua|Brasil|RUI|Rui/)
 })
 
 test("a list of long answers is a category, not free text", async () => {
