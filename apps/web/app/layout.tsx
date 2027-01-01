@@ -4,6 +4,7 @@ import { Bebas_Neue, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import { Providers } from "@/components/providers"
+import { INTRO_SCRIPT } from "@/lib/motion"
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -65,6 +66,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", bebas.variable, plex.variable, plexMono.variable, "font-sans")}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      </head>
       <body className="min-h-svh bg-background text-foreground">
         <Providers>{children}</Providers>
       </body>
