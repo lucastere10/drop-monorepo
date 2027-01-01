@@ -16,7 +16,8 @@ UseCase = Literal[
     "insights",
     "chat",
     "charts",
-    "agent_plan",
+    "report",
+    "report_chat",
 ]
 
 

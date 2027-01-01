@@ -62,6 +62,8 @@ export type FindingKind =
   | "concentration"
   | "before_after"
   | "group_difference"
+  /** A chart that a person asked for in the chat. */
+  | "requested"
 
 export type ChartType =
   | "strip"
@@ -71,6 +73,7 @@ export type ChartType =
   | "pareto"
   | "dumbbell"
   | "interval"
+  | "bar"
 export type ValueFormat = "integer" | "decimal" | "percent" | "currency" | "date" | "text"
 
 export type Fact = { id: string; label: string; value: number | string; format: ValueFormat }
@@ -105,8 +108,11 @@ export type Finding = {
     role: "measure" | "group" | "time" | "place" | "identifier"
   }[]
   strength: number
-  p_value: number
+  /** Null when a person asked for the chart: nothing was tested. */
+  p_value: number | null
   n: number
+  /** Only part of the rows was used, such as one region. */
+  scope?: { label: string; value: string }
   facts: Fact[]
   chart: FindingChart
   caveats: (

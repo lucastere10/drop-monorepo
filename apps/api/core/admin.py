@@ -8,6 +8,7 @@ from core.models import (
     Message,
     ProductInterest,
     ProtectedUpload,
+    Report,
     UploadedFile,
 )
 
@@ -21,6 +22,12 @@ class UploadedFileAdmin(admin.ModelAdmin):
 @admin.register(Analysis)
 class AnalysisAdmin(admin.ModelAdmin):
     list_display = ("title", "user", "n_rows", "n_cols", "quality_score", "created_at")
+    search_fields = ("title", "user__email")
+
+
+@admin.register(Report)
+class ReportAdmin(admin.ModelAdmin):
+    list_display = ("id", "title", "user", "written_by_ai", "is_public", "created_at")
     search_fields = ("title", "user__email")
 
 

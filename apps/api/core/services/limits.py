@@ -9,7 +9,7 @@ from core.models import RateLimitEvent
 from setup.http import client_ip
 from workers.models import Job
 
-AI_JOB_TYPES = ("ai_overview", "ai_insights", "ai_chat", "ai_charts")
+AI_JOB_TYPES = ("ai_overview", "ai_insights", "ai_chat", "ai_charts", "ai_report")
 
 RATE_LIMIT_MESSAGE = "Muitas solicitações. Tente mais tarde."
 

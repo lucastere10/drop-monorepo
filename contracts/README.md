@@ -34,12 +34,16 @@ example and the types together. `apps/api/tests/test_contracts.py` checks the ex
 - `chart.type` follows from `kind`. `chart.data` is ready to draw: components do no math.
 - A `group_difference` shows more than the means: `low` and `high` hold the middle half of each
   group, so the reader sees how much the groups overlap.
+- `requested` is a chart that a person asked for in the chat. It comes from a query, not from a
+  test, so `p_value` is null.
+- `scope` says that only part of the rows was used, such as one region. Show it next to the chart.
 
 **report**
 
 - The AI picks findings and writes text, but never types a number. It writes `{{finding_id#fact_id}}`, and
   code replaces it with the value from `facts`. A digit typed by the AI fails the check.
   Numbers in words (`dez dias`) need the same care: the schema cannot catch them.
+- `blocks` is empty when nothing in the data was strong enough. The report then says so.
 - `quality` lists problems found in the data, with counts computed by code.
 
 ## Examples

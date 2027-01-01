@@ -88,8 +88,6 @@ def create_protected_upload(*, user, manifest: str, files: dict) -> ProtectedUpl
                 size_bytes=size,
                 expires_at=ProtectedUpload.expiry_for(user),
             )
-            if user is not None:
-                _charge(user, upload)
             for table in tables:
                 stream = files[table["id"]].file
                 stream.seek(0)
@@ -100,6 +98,7 @@ def create_protected_upload(*, user, manifest: str, files: dict) -> ProtectedUpl
                     storage_key=keys[-1],
                     n_rows=table["n_rows"],
                 )
+            _charge_and_start(upload)
     except Exception:
         for key in keys:
             storage.delete(key)
@@ -107,13 +106,20 @@ def create_protected_upload(*, user, manifest: str, files: dict) -> ProtectedUpl
     return upload
 
 
-def _charge(user, upload: ProtectedUpload) -> None:
+def _charge_and_start(upload: ProtectedUpload) -> None:
+    """An upload always becomes a report. Without credits for both, nothing is kept."""
+    from core.services.report.service import start_report
+
+    user = upload.user
+    balance = user.credit_account.balance if user is not None else None
     try:
-        debit(user, action="analysis.upload", reference_id=str(upload.id))
+        if user is not None:
+            debit(user, action="analysis.upload", reference_id=str(upload.id))
+        start_report(upload)
     except InsufficientCredits as exc:
-        details = {}
-        if exc.required is not None and exc.balance is not None:
-            details = {"required": exc.required, "balance": exc.balance}
+        # The first charge is undone with the rest, so say the balance from before it.
+        exc = InsufficientCredits(required=exc.required, balance=balance)
+        details = {"required": exc.required, "balance": exc.balance}
         raise UploadRefused("insufficient_credits", str(exc), details) from exc
 
 

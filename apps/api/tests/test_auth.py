@@ -12,7 +12,7 @@ def test_resolve_drop_env_defaults_local(monkeypatch):
 
 def test_local_profile_ports():
     p = profile("local")
-    assert p["queue"] == "inline"
+    assert p["queue"] == "thread"
     assert p["email"] == "console"
     assert p["storage"] == "local"
     assert django_settings_module("local") == "setup.settings.development"

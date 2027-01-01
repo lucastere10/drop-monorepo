@@ -1448,5 +1448,85 @@
       ]
     },
     "caveats": []
+  },
+  {
+    "version": 1,
+    "id": "requested:receita_por_canal",
+    "kind": "requested",
+    "columns": [
+      {
+        "table": "pedidos",
+        "name": "canal",
+        "role": "group"
+      }
+    ],
+    "strength": 0,
+    "p_value": null,
+    "n": 6955,
+    "facts": [
+      {
+        "id": "x_1",
+        "label": "Canal",
+        "value": "site",
+        "format": "text"
+      },
+      {
+        "id": "y_1",
+        "label": "Receita: site",
+        "value": 1469083.95,
+        "format": "currency"
+      },
+      {
+        "id": "x_2",
+        "label": "Canal",
+        "value": "marketplace",
+        "format": "text"
+      },
+      {
+        "id": "y_2",
+        "label": "Receita: marketplace",
+        "value": 950768.7,
+        "format": "currency"
+      },
+      {
+        "id": "x_3",
+        "label": "Canal",
+        "value": "loja física",
+        "format": "text"
+      },
+      {
+        "id": "y_3",
+        "label": "Receita: loja física",
+        "value": 467610.83,
+        "format": "currency"
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "x": {
+        "label": "Canal",
+        "format": "text"
+      },
+      "y": {
+        "label": "Receita",
+        "format": "currency"
+      },
+      "data": [
+        {
+          "x": "site",
+          "y": 1469083.95
+        },
+        {
+          "x": "marketplace",
+          "y": 950768.7
+        },
+        {
+          "x": "loja física",
+          "y": 467610.83
+        }
+      ],
+      "marks": []
+    },
+    "caveats": []
   }
 ]

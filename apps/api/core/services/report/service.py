@@ -1,0 +1,204 @@
+"""Reports from the upload to the public link."""
+
+from __future__ import annotations
+
+import logging
+import secrets
+
+from django.db import transaction
+
+from accounts.services.credits import refund
+from core.models import ProtectedUpload, Report, ReportVersion
+from core.services.report.facts import fill
+from workers.models import Job
+
+logger = logging.getLogger(__name__)
+
+JOB_TYPE = "ai_report"
+# The price of the text, the same as the summary of a single file.
+CREDIT_ACTION = "ai.overview"
+MAX_VERSIONS = 20
+
+
+class ReportError(Exception):
+    def __init__(self, code: str, message: str):
+        self.code = code
+        self.message = message
+        super().__init__(message)
+
+
+def start_report(upload: ProtectedUpload) -> Report:
+    """Call it inside the transaction of the upload: both exist, or neither does."""
+    report = Report.objects.create(
+        user=upload.user,
+        upload=upload,
+        source=_source(upload),
+        expires_at=None if upload.user_id else upload.expires_at,
+    )
+    _enqueue(report)
+    return report
+
+
+def _source(upload: ProtectedUpload) -> str:
+    """The masked names of the files, in the order they came."""
+    names = dict.fromkeys(t["source"]["file_name"] for t in upload.manifest["tables"])
+    text = ", ".join(names)
+    return text if len(text) <= 300 else f"{text[:297]}..."
+
+
+def _enqueue(report: Report) -> None:
+    from workers.services.dispatch import enqueue_job
+
+    user = report.user
+    job = enqueue_job(
+        user=user,
+        job_type=JOB_TYPE,
+        payload={"report_id": str(report.id)},
+        credit_action=CREDIT_ACTION if user else "",
+        charge=user is not None,
+    )
+    report.job_id = job.id
+    report.save(update_fields=["job_id", "updated_at"])
+
+
+def generate(job: Job) -> dict:
+    """The job: find, choose, write, check, save."""
+    from core.services.findings import analyze
+    from core.services.protected_upload import load_protected_tables
+    from core.services.report.compose import compose
+    from workers.services.llm_factory import get_llm_client
+
+    report = Report.objects.select_related("upload").get(pk=job.payload["report_id"])
+    upload = report.upload
+    if upload is None:
+        raise ValueError("Os dados deste relatório já foram apagados. Envie os arquivos de novo.")
+    analysis = analyze(load_protected_tables(upload), upload.manifest)
+    tables = [{"nome": t["id"], "linhas": t["n_rows"]} for t in upload.manifest["tables"]]
+    composed = compose(get_llm_client(), analysis.findings, analysis.quality, tables)
+
+    report.candidates = {"findings": analysis.findings, "quality": analysis.quality}
+    report.content = composed.content
+    report.written_by_ai = composed.by_ai
+    report.title = title_of(composed.content)
+    report.save()
+    if not composed.by_ai:
+        _give_back(job)
+    logger.info(
+        "report ready id=%s",
+        report.id,
+        extra={
+            "fields": {
+                "event": "report.ready",
+                "report_id": str(report.id),
+                "by_ai": composed.by_ai,
+                "tests": analysis.tests,
+                "findings": len(analysis.findings),
+                "blocks": len(composed.content["blocks"]),
+            }
+        },
+    )
+    return {"report_id": str(report.id), "by_ai": composed.by_ai}
+
+
+def _give_back(job: Job) -> None:
+    """The credits pay for the text of the AI, and there was none."""
+    if job.user_id and job.credits_debited and not job.credits_refunded:
+        refund(job.user, action=job.credit_action, reference_id=str(job.id))
+        job.credits_refunded = True
+        job.save(update_fields=["credits_refunded"])
+
+
+def title_of(content: dict) -> str:
+    return fill(content["headline"], content["findings"])[:200]
+
+
+def rewrite(report: Report) -> None:
+    """Try again after a failure, or after a report that had to be written without the AI."""
+    if not report.has_data:
+        raise ReportError(
+            "data_expired", "Os dados deste envio já foram apagados. Envie os arquivos de novo."
+        )
+    if report.content and report.written_by_ai:
+        raise ReportError("already_written", "Este relatório já está pronto.")
+    if is_busy(report):
+        raise ReportError("busy", "O relatório ainda está sendo escrito.")
+    _enqueue(report)
+
+
+def is_busy(report: Report) -> bool:
+    return Job.objects.filter(
+        payload__report_id=str(report.id),
+        status__in=(Job.Status.QUEUED, Job.Status.RUNNING),
+    ).exists()
+
+
+@transaction.atomic
+def save_content(report: Report, content: dict) -> None:
+    """Keep what was there, for the undo."""
+    ReportVersion.objects.create(report=report, content=report.content)
+    old = report.versions.order_by("-id").values_list("id", flat=True)[MAX_VERSIONS:]
+    ReportVersion.objects.filter(id__in=list(old)).delete()
+    used = {b["finding_id"] for b in content["blocks"]}
+    content["findings"] = [f for f in content["findings"] if f["id"] in used]
+    report.content = content
+    report.title = title_of(content)
+    report.save(update_fields=["content", "title", "updated_at"])
+
+
+@transaction.atomic
+def undo(report: Report) -> None:
+    last = report.versions.order_by("-id").first()
+    if last is None:
+        raise ReportError("nothing_to_undo", "Não há mudança para desfazer.")
+    report.content = last.content
+    report.title = title_of(last.content)
+    report.save(update_fields=["content", "title", "updated_at"])
+    last.delete()
+
+
+def arrange(report: Report, block_ids: list[str]) -> None:
+    """The new order of the blocks. One that is not in the list leaves the report."""
+    blocks = {b["id"]: b for b in report.content.get("blocks", [])}
+    if len(set(block_ids)) < len(block_ids) or not set(block_ids) <= set(blocks):
+        raise ReportError("invalid_blocks", "A lista de blocos não é a deste relatório.")
+    if block_ids != list(blocks):
+        save_content(report, {**report.content, "blocks": [blocks[i] for i in block_ids]})
+
+
+def set_public(report: Report, public: bool) -> None:
+    if public and not report.content:
+        raise ReportError("not_ready", "O relatório ainda não está pronto.")
+    report.is_public = public
+    if public and not report.share_token:
+        report.share_token = secrets.token_urlsafe(24)
+    report.save(update_fields=["is_public", "share_token", "updated_at"])
+
+
+def delete(report: Report) -> None:
+    """With the masked tables it came from: who deletes a report wants nothing left."""
+    from core.services.cleanup import delete_protected_upload
+
+    with transaction.atomic():
+        upload = report.upload
+        report.delete()
+        if upload is not None:
+            delete_protected_upload(upload)
+
+
+@transaction.atomic
+def claim(report: Report, user) -> Report:
+    """Who made it without an account and then signed in keeps it."""
+    locked = Report.objects.select_for_update(of=("self",)).get(pk=report.pk)
+    if locked.user_id == user.id:
+        return locked
+    if locked.user_id is not None or locked.is_expired:
+        raise ReportError("not_found", "Relatório não encontrado.")
+    locked.user = user
+    locked.expires_at = None
+    locked.save(update_fields=["user", "expires_at", "updated_at"])
+    upload = locked.upload
+    if upload is not None and upload.user_id is None:
+        upload.user = user
+        upload.expires_at = ProtectedUpload.expiry_for(user)
+        upload.save(update_fields=["user", "expires_at"])
+    return locked

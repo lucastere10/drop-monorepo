@@ -32,7 +32,8 @@ class EnvProfile(TypedDict):
 
 _PROFILES: dict[str, EnvProfile] = {
     "local": {
-        "queue": "inline",
+        # In a thread, so the page shows the progress as it does in production.
+        "queue": "thread",
         "email": "console",
         "storage": "local",
         "web_base_url": "http://localhost:3000",

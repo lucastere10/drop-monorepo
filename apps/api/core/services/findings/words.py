@@ -201,7 +201,11 @@ def inline(text: str) -> str:
 
 def number(value: float) -> str:
     """1234.5 as `1.234,5`."""
-    text = f"{value:,.2f}".rstrip("0").rstrip(".")
+    return swap_marks(f"{value:,.2f}".rstrip("0").rstrip("."))
+
+
+def swap_marks(text: str) -> str:
+    """From the English marks, `1,234.5`, to the Brazilian ones."""
     return text.replace(",", "_").replace(".", ",").replace("_", ".")
 
 

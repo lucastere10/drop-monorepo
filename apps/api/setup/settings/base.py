@@ -190,6 +190,9 @@ LLM_CONFIG = {
         "insights": _llm_use("LLM_INSIGHTS", 4096),
         "chat": _llm_use("LLM_CHAT", 2048),
         "charts": _llm_use("LLM_CHARTS", 2048),
+        # No limit here: the thinking of the model counts, and a cut answer is not valid JSON.
+        "report": _llm_use("LLM_REPORT"),
+        "report_chat": _llm_use("LLM_REPORT_CHAT"),
     },
 }
 

@@ -7,7 +7,7 @@ from pathlib import Path
 from django.conf import settings
 from django.utils import timezone
 
-from core.models import Analysis, ProtectedTable, ProtectedUpload, UploadedFile
+from core.models import Analysis, ProtectedTable, ProtectedUpload, Report, UploadedFile
 from core.services.storage import get_storage
 
 logger = logging.getLogger(__name__)
@@ -20,11 +20,11 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
 
     # With or without an account.
     for upload in ProtectedUpload.objects.filter(expires_at__lt=timezone.now()):
-        keys = list(upload.tables.values_list("storage_key", flat=True))
-        upload.delete()
-        for key in keys:
-            _delete_file(storage, key)
+        delete_protected_upload(upload)
         deleted += 1
+
+    # Only the reports made without an account have a date.
+    Report.objects.filter(expires_at__lt=timezone.now()).delete()
 
     expired = Analysis.objects.filter(user__isnull=True, expires_at__lt=timezone.now())
     for analysis in expired.select_related("uploaded_file"):
@@ -55,6 +55,14 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
                 path.unlink(missing_ok=True)
 
     return deleted
+
+
+def delete_protected_upload(upload: ProtectedUpload) -> None:
+    keys = list(upload.tables.values_list("storage_key", flat=True))
+    upload.delete()
+    storage = get_storage()
+    for key in keys:
+        _delete_file(storage, key)
 
 
 def _delete_file(storage, key: str) -> None:

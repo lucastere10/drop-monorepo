@@ -87,6 +87,7 @@ class ProtectedUploadView(APIView):
         return Response(
             {
                 "id": str(upload.id),
+                "report_id": str(upload.reports.get().id),
                 "expires_at": upload.expires_at,
                 "tables": [
                     {"id": t["id"], "n_rows": t["n_rows"], "n_cols": len(t["columns"])}

@@ -1,5 +1,3 @@
-import csv
-import io
 import json
 import logging
 import os
@@ -19,54 +17,11 @@ from core.models import ProtectedTable, ProtectedUpload, RateLimitEvent
 from core.services.cleanup import cleanup_expired_uploads
 from core.services.personal_data import find_personal_data
 from core.services.protected_upload import load_protected_tables
+from tests.masked import ROOT, column, masked_vaga_lume, people, send, table
 
-ROOT = Path(__file__).resolve().parents[3]
-SAMPLES = ROOT / "apps/web/public/samples/vaga-lume"
 CASES = json.loads((Path(__file__).parent / "personal_data_cases.json").read_text("utf-8"))
 
 CPF = "529.982.247-25"
-
-
-def column(name, kind="text", protection=None):
-    return {"name": name, "type": kind, "protection": protection}
-
-
-def table(table_id, rows, columns, **changes):
-    """Manifest entry and CSV of one table."""
-    out = io.StringIO()
-    writer = csv.writer(out, lineterminator="\n")
-    writer.writerows([[c["name"] for c in columns], *rows])
-    entry = {
-        "id": table_id,
-        "source": {"file_name": f"{table_id}.csv", "sheet": None},
-        "n_rows": len(rows),
-        "columns": columns,
-        "dropped_columns": [],
-    }
-    return {**entry, **changes}, out.getvalue()
-
-
-def people(**changes):
-    return table(
-        "clientes",
-        [["C1", "Pessoa 0001", "2026-01-05"], ["C2", "Pessoa 0002", ""]],
-        [
-            column("id"),
-            column("nome", protection={"kind": "name", "masked_values": 2}),
-            column("cadastro", "date"),
-        ],
-        **changes,
-    )
-
-
-def send(client, *tables, **extra):
-    manifest = {"version": 1, "tables": [entry for entry, _ in tables]}
-    files = {
-        entry["id"]: SimpleUploadedFile(f"{entry['id']}.csv", text.encode(), "text/csv")
-        for entry, text in tables
-    }
-    data = {"manifest": json.dumps(manifest), **files, **extra}
-    return client.post("/api/uploads/", data, format="multipart")
 
 
 @pytest.fixture(autouse=True)
@@ -78,6 +33,7 @@ def storage(settings, tmp_path):
 @pytest.fixture
 def user(db):
     ActionCost.objects.get_or_create(action="analysis.upload", defaults={"cost": 1})
+    ActionCost.objects.get_or_create(action="ai.overview", defaults={"cost": 5})
     return User.objects.create_user(email="dona@example.com")
 
 
@@ -96,27 +52,7 @@ def visitor(db):
 
 @pytest.fixture
 def vaga_lume():
-    """The six tables of the contract example, masked here as the browser does."""
-    manifest = json.loads((ROOT / "contracts/examples/protected-upload.json").read_text("utf-8"))
-    read = {"sep": ";", "decimal": ",", "dtype": {"cpf": str}}
-    data = {n: pd.read_csv(SAMPLES / f"{n}.csv", **read) for n in
-            ("clientes", "pedidos", "itens", "pagamentos")}
-    data |= pd.read_excel(SAMPLES / "produtos.xlsx", sheet_name=None)
-    labels = {"name": "Pessoa", "cpf": "CPF", "email": "E-mail", "phone": "Telefone"}
-    tables = []
-    for entry in manifest["tables"]:
-        df = data[entry["id"]][[c["name"] for c in entry["columns"]]].copy()
-        for c in entry["columns"]:
-            values = df[c["name"]]
-            if c["protection"]:
-                codes = pd.factorize(values)[0] + 1
-                df[c["name"]] = [f"{labels[c['protection']['kind']]} {n:04d}" for n in codes]
-            elif c["type"] == "date":
-                df[c["name"]] = pd.to_datetime(values, format="%d/%m/%Y").dt.date
-            elif c["type"] == "integer":
-                df[c["name"]] = values.astype("Int64")
-        tables.append((entry, df.to_csv(index=False, lineterminator="\n")))
-    return tables
+    return masked_vaga_lume()
 
 
 def test_stores_the_six_tables_and_gives_them_back_typed(visitor, vaga_lume, storage):
@@ -304,7 +240,8 @@ def test_an_upload_costs_the_same_as_before(owner, user, storage):
     before = account.balance
     assert send(owner, people()).status_code == 201
     account.refresh_from_db()
-    assert account.balance == before - 1
+    # 1 for the upload and 5 for the text, as an upload of one file costs.
+    assert account.balance == before - 6
 
     account.balance = 0
     account.save()
