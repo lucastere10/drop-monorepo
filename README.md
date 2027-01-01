@@ -65,6 +65,11 @@ Web (em `apps/web`): `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 
 Para parar o Postgres: `make down`.
 
+### O que ainda está desligado
+
+- **Proteção na página inicial:** a promessa sobre os nomes só aparece com `PROTECTION_READY` (`apps/web/lib/features.ts`), porque hoje o envio ainda manda o arquivo original. Para ver antes, rode `pnpm dev` com `NEXT_PUBLIC_PROTECTION_READY=true`.
+- **Relatório novo:** http://localhost:3000/exemplo mostra o layout com dados fictícios, sem a API.
+
 ## Produção
 
 Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (limpeza e créditos).

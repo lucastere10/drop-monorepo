@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
-const PUBLIC_PREFIXES = ["/login", "/auth", "/share", "/samples", "/brand", "/interesse"]
+const PUBLIC_PREFIXES = ["/login", "/auth", "/share", "/samples", "/brand", "/interesse", "/exemplo"]
 
 function isPublicPath(pathname: string) {
   if (pathname === "/") return true
