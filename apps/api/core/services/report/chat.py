@@ -52,7 +52,8 @@ quando isso mudar o sentido.
 - Ao comparar anos, semestres, trimestres ou meses, veja "datas" no resultado da consulta. Se um \
 período comparado estiver em "incompletos", responda primeiro o que foi perguntado, com os números \
 de "linhas", e depois diga em uma frase o dia em que os dados começam ou terminam. Se vier \
-"mesmos_dias", é a mesma consulta só com os dias que todos os períodos têm: conte também esse \
+"mesmos_dias", é a mesma consulta só com os dias que todos os períodos têm, que o programa já fez \
+por você: conte também esse \
 resultado, que é a comparação justa, e veja em "quem_tem_o_maior_valor" se ela muda quem está na \
 frente. Nunca diga o que acontece nos mesmos \
 meses sem esses números. Se não houver "incompletos", ou se a pergunta não comparar períodos, não \
@@ -439,25 +440,28 @@ class Agent:
     def _dates(self, sql: str, rows: list[list]) -> dict:
         """Which periods of the query are not complete. Nothing when all of them are."""
         covered = periods.coverage(sql, self.tables)
+        kind = periods.compared_kind(sql, rows)
+        days = {name: periods.same_days(cover, kind) for name, cover in covered.items()}
+        fair = self._same_days(sql, rows, {k: v for k, v in days.items() if v}) if any(days.values()) else {}
+        if fair is None:
+            return {}
         self.dated.append((covered, rows))
         found = {
             name: {
                 "de": cover.first,
                 "ate": cover.last,
-                "incompletos": [p.label for p in cover.incomplete()],
+                "incompletos": [p.label for p in incomplete],
             }
             for name, cover in covered.items()
-            if cover.incomplete()
+            if (incomplete := periods.relevant(cover, rows))
         }
-        out = {"datas": found} if found else {}
-        kind = periods.compared_kind(sql, rows)
-        days = {name: periods.same_days(cover, kind) for name, cover in covered.items()}
-        if any(days.values()):
-            out |= self._same_days(sql, rows, {k: v for k, v in days.items() if v})
-        return out
+        return {**({"datas": found} if found else {}), **fair}
 
-    def _same_days(self, sql: str, rows: list[list], days: dict[str, periods.SameDays]) -> dict:
-        """The same query, only with the days that all the periods have."""
+    def _same_days(
+        self, sql: str, rows: list[list], days: dict[str, periods.SameDays]
+    ) -> dict | None:
+        """The same query, only with the days that all the periods have. None when that changes
+        nothing: the query already compares the same days, and there is nothing to warn about."""
         tables = dict(self.tables)
         for name, same in days.items():
             table, column = name.rsplit(".", 1)
@@ -469,8 +473,8 @@ class Agent:
             return {}
         finally:
             house.close()
-        if fair.rows == rows:  # The query already had this filter.
-            return {}
+        if fair.rows == rows:
+            return None
         label = "; ".join(dict.fromkeys(same.label for same in days.values()))
         self.known.add_rows(fair.rows)
         self.known.add_text(" ".join(str(n) for same in days.values() for n in (*same.since, *same.until)))

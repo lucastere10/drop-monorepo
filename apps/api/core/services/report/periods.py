@@ -141,10 +141,15 @@ def same_days(cover: Coverage, kind: str) -> SameDays | None:
 def compared_kind(sql: str, rows: list[list[Any]]) -> str:
     """What a query puts side by side: "year", "month" or something else."""
     shown = in_rows(rows)
-    if shown:
-        return next(iter(shown)).kind
-    # Everything in one row, as in sum(case when year = 2025 ...).
-    return "year" if len(set(re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", sql))) > 1 else ""
+    if shown and (kind := next(iter(shown)).kind) in ("year", "month"):
+        return kind
+    # Without a column of periods, as in sum(case when year = 2025 ...). A query that only goes from
+    # one year to another has the two years as well, and compares nothing.
+    years = set(re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", sql))
+    apart = re.search(r"\b(?:case|filter|if)\b", sql, re.IGNORECASE) or (
+        len(re.findall(r"\bselect\b", sql, re.IGNORECASE)) > 1
+    )
+    return "year" if len(years) > 1 and apart else ""
 
 
 def coverage(sql: str, tables: dict[str, pd.DataFrame]) -> dict[str, Coverage]:
@@ -173,7 +178,8 @@ def in_rows(rows: Iterable[Iterable[Any]]) -> set[Period]:
 
 
 def _side_by_side(rows: Iterable[Iterable[Any]]) -> list[Period]:
-    """The period of each row, or nothing when the rows are about something else."""
+    """The period of each row, or nothing when the rows are about something else. The first column
+    that has them counts: the others may be the first and the last day of each period."""
     for column in zip(*rows, strict=True):
         found = [_period(cell) for cell in column]
         if None in found or len(set(found)) < 2:
@@ -187,6 +193,13 @@ def _side_by_side(rows: Iterable[Iterable[Any]]) -> list[Period]:
         if len({p.kind for p in found}) == 1:
             return found
     return []
+
+
+def relevant(cover: Coverage, rows: list[list[Any]]) -> list[Period]:
+    """The incomplete periods that matter for these rows. When the rows show their periods, only
+    those: a year that starts in July says nothing about two months of spring."""
+    shown = in_rows(rows)
+    return [p for p in cover.incomplete() if not shown or p in shown]
 
 
 def largest(columns: list[str], rows: list[list[Any]]) -> dict[str, str]:
@@ -216,7 +229,13 @@ def _period(cell: Any) -> Period | None:
     try:
         return Period("day", date.fromisoformat(text[:10]))
     except ValueError:
-        return None
+        pass
+    # As an AI writes it in a query: "2º semestre de 2025".
+    for kind, names in in_text(text).items():
+        number, year = next(iter(names))
+        if len(names) == 1 and year and kind != "year":
+            return Period(kind, date(year, (number - 1) * _KINDS[kind] + 1, 1))
+    return None
 
 
 _DATES = re.compile(r"\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2}")

@@ -275,15 +275,8 @@ def test_the_ai_learns_which_periods_are_not_complete():
         "pedidos.data": {
             "de": "2025-12-01",
             "ate": "2026-02-20",
-            "incompletos": [
-                "2025",
-                "2026",
-                "segundo semestre de 2025",
-                "primeiro semestre de 2026",
-                "quarto trimestre de 2025",
-                "primeiro trimestre de 2026",
-                "fevereiro de 2026",
-            ],
+            # The rows are years, so the halves and the quarters do not matter.
+            "incompletos": ["2025", "2026"],
         }
     }
 
@@ -314,7 +307,27 @@ def test_does_the_same_sum_with_the_days_that_all_years_have():
     llm = Script(query(both), query(sql.replace("GROUP", "WHERE month(data) >= 7 GROUP")), "Certo.")
     agent(llm, tables={"vendas": sales}).answer("?", [])
     assert json.loads(llm.told(1))["mesmos_dias"]["linhas"] == [[-18.0]]
-    assert "mesmos_dias" not in json.loads(llm.told(2))
+    assert set(json.loads(llm.told(2))) == {"colunas", "linhas"}
+
+
+def test_nothing_to_warn_about_when_the_query_compares_the_same_days():
+    days = pd.to_datetime(["2025-07-01", "2025-12-31", "2026-02-01", "2026-08-10", "2026-12-31"])
+    sales = pd.DataFrame({"data": days, "valor": [10.0, 20.0, 500.0, 5.0, 7.0]})
+    halves = (
+        "SELECT CASE WHEN data < DATE '2026-01-01' THEN '2º semestre de 2025' ELSE "
+        "'2º semestre de 2026' END AS periodo, sum(valor) FROM vendas WHERE month(data) > 6 GROUP BY 1"
+    )
+    text = "Foram R$ 30,00 em 2025 e R$ 12,00 em 2026."
+    with_ends = halves.replace("sum(valor)", "sum(valor), min(data), max(data)")
+    for sql in (halves, with_ends, halves.replace("2º semestre de ", "")):
+        llm = Script(query(sql), text)
+        assert agent(llm, tables={"vendas": sales}).answer("Compare os semestres", []).text == text
+        assert set(json.loads(llm.told())) == {"colunas", "linhas"}, sql
+    # From one year to the other, all in one sum.
+    whole = "SELECT sum(valor) FROM vendas WHERE data BETWEEN '2025-07-01' AND '2026-12-31'"
+    llm = Script(query(whole), "Foram R$ 542,00.")
+    answer = agent(llm, tables={"vendas": sales}).answer("E no total?", [])
+    assert "mesmos_dias" not in json.loads(llm.told()) and len(answer.queries) == 1
 
 
 @pytest.mark.parametrize(

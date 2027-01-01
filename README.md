@@ -114,6 +114,8 @@ O painel ao lado do relatório responde perguntas e muda o relatório (`core/ser
 | `make_chart` | Faz um gráfico com o resultado de uma consulta |
 | `edit_report` | Muda textos e blocos, com a mesma conferência do primeiro texto |
 
+Quando uma consulta compara anos ou meses e um deles está incompleto, o código refaz a mesma conta só com os dias que todos têm, e a resposta precisa avisar (`periods.py`). Sem isso, seis meses de 2025 contra 2026 inteiro parecem um grande crescimento.
+
 Cada número da resposta é comparado com o que as ferramentas devolveram (`numbers.py`). Se nada o explica, a resposta volta para a IA; se ela insistir, a tela avisa. "Ver a conta" mostra a consulta. Um nome digitado na pergunta vira código no navegador antes de sair (`apps/web/lib/real-names.ts`).
 
 ### Sem conta

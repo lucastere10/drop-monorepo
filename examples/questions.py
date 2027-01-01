@@ -44,7 +44,9 @@ _UNEVEN = re.compile(
 )
 # The sales start in July 2025, so 2025 has half a year. The tickets go from March to September.
 WARNS = Rule("avisa que um período está incompleto", lambda a: _UNEVEN.search(a) is not None)
-QUIET = Rule("sem aviso, porque os períodos são completos", lambda a: not _UNEVEN.search(a))
+# "No mesmo período de 2026" is how anyone compares, and not a warning.
+_NEEDLESS = re.compile(r"incomplet|parcia(?:l|is)|só (?:começ|t[eê]m|vão|há)|começ\w* em", re.IGNORECASE)
+QUIET = Rule("sem aviso, porque os períodos são completos", lambda a: not _NEEDLESS.search(a))
 
 # A question that the data cannot answer: the chat has to say so.
 CANNOT = "não"
@@ -79,6 +81,7 @@ def shop_tuned(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
     supplier = sold.merge(t["fornecedores"], on="id_fornecedor")
     outside = sold[sold.categoria == "Externa"].quantidade
     year = sold.groupby(sold.data.dt.year).receita.sum()
+    late = sold[sold.data.dt.month >= 7].groupby(sold.data.dt.year).receita.sum()
     return [
         ("Qual o total do Sul em março?", [march.receita.sum()]),
         ("Quantos pedidos foram feitos em 2026?", [int((orders.data.dt.year == 2026).sum())]),
@@ -121,6 +124,11 @@ def shop_tuned(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
         (
             "Em qual ano tivemos mais pedidos, e quantos?",
             ["2026", int((orders.data.dt.year == 2026).sum()), WARNS],
+        ),
+        # And this one got a warning that it did not need.
+        (
+            "Compare a receita do segundo semestre de 2025 com a do segundo semestre de 2026",
+            [late[2025], late[2026], QUIET],
         ),
     ]
 
@@ -211,8 +219,8 @@ def shop_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
 
 def _shop_periods(orders: pd.DataFrame, sold: pd.DataFrame) -> list[tuple[str, list]]:
     """Comparisons: some are fair, and some need a warning."""
-    year, month = sold.data.dt.year, sold.data.dt.strftime("%Y-%m")
-    late = sold[sold.data.dt.month >= 7].groupby(year).receita.sum()
+    month = sold.data.dt.strftime("%Y-%m")
+    late = orders[orders.data.dt.month >= 7].data.dt.year.value_counts()
     northeast = sold[sold.regiao == "Nordeste"]
     ordered = orders[orders.regiao == "Nordeste"]
     store = orders[orders.canal == "loja física"].data.dt.year.value_counts()
@@ -228,8 +236,8 @@ def _shop_periods(orders: pd.DataFrame, sold: pd.DataFrame) -> list[tuple[str, l
             ["2026", southeast[southeast.data.dt.year == 2026].receita.sum(), WARNS],
         ),
         (
-            "Compare a receita do segundo semestre de 2025 com a do segundo semestre de 2026",
-            [late[2025], late[2026], QUIET],
+            "Compare o número de pedidos de julho a dezembro de 2025 com o de julho a dezembro de 2026",
+            [int(late[2025]), int(late[2026]), QUIET],
         ),
         (
             "Quanto a receita de março de 2026 foi maior que a de fevereiro de 2026?",

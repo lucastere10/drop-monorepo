@@ -148,8 +148,8 @@ export default function ResultsPage() {
           title={`Responde certo ${formatCount(rights(questions))} de ${formatCount(questions.length)} perguntas`}
         >
           <p>
-            Cada resposta foi comparada com um cálculo feito à parte. As perguntas novas não ajudaram a
-            ajustar a IA: este é o resultado da primeira vez que ela as viu.
+            Cada resposta foi comparada com um cálculo feito à parte. As perguntas novas nunca foram
+            usadas para ajustar as instruções da IA.
           </p>
           <Score answers={questions} tuned="Perguntas que usamos para ajustar a IA" fresh="Perguntas novas" />
           <Mistakes answers={questions} />
@@ -208,10 +208,9 @@ export default function ResultsPage() {
               As duas empresas e as perguntas são nossas. Planilhas reais são mais bagunçadas, e ali o
               Drop deve errar mais.
             </li>
-            {/* Seen by reading the answers of 01/01/2027. Read them again after a new measure. */}
             <li className="py-3">
-              Um número certo ainda pode enganar. Ao comparar a receita de 2026 com a de 2025, a IA
-              acertou a conta, mas não avisou que os dados de 2025 só começam em julho.
+              Um número certo ainda pode enganar. O Drop avisa quando compara um ano incompleto, mas não
+              percebe outras diferenças, como uma loja que ficou fechada por um mês.
             </li>
             <li className="py-3">
               A máscara pode deixar passar um nome raro em uma coluna de título desconhecido.
