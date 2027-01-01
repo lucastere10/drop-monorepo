@@ -80,6 +80,47 @@ class Analysis(models.Model):
         return timezone.now() + timedelta(hours=hours)
 
 
+class ProtectedUpload(models.Model):
+    """Tables that the browser masked before sending. The original files never get here."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="protected_uploads",
+        null=True,
+        blank=True,
+    )
+    # contracts/protected-upload.schema.json
+    manifest = models.JSONField()
+    size_bytes = models.BigIntegerField()
+    # Never empty: masked data can still point to a person, so it always has an end date.
+    expires_at = models.DateTimeField(db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def is_expired(self) -> bool:
+        return timezone.now() > self.expires_at
+
+    @staticmethod
+    def expiry_for(user):
+        if user is None:
+            return Analysis.anonymous_expiry()
+        return timezone.now() + timedelta(days=settings.PROTECTED_UPLOAD_TTL_DAYS)
+
+
+class ProtectedTable(models.Model):
+    upload = models.ForeignKey(ProtectedUpload, on_delete=models.CASCADE, related_name="tables")
+    table_id = models.CharField(max_length=64)
+    storage_key = models.CharField(max_length=512)
+    n_rows = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["upload", "table_id"], name="uniq_upload_table"),
+        ]
+
+
 class Conversation(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     analysis = models.ForeignKey(Analysis, on_delete=models.CASCADE, related_name="conversations")

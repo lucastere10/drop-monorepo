@@ -54,7 +54,7 @@ make test
 
 Ruff + pytest da API (CI mocka o LLM; não chama OpenAI/Gemini/Resend).
 
-Web (em `apps/web`): `pnpm lint`, `pnpm typecheck`, `pnpm build`.
+Web (em `apps/web`): `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 
 ### Manual (fluxo feliz)
 
@@ -91,6 +91,12 @@ Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (l
 
 - **Logs:** a API escreve uma linha JSON por evento. No Logs Explorer, filtre por `severity>=ERROR` ou por `jsonPayload.event` (`job.succeeded`, `job.retry`, `job.failed`, `job.abandoned`, `llm.complete`).
 - **Verificações:** `/health/live/` não usa o banco, para o Neon poder dormir. `/health/` testa o banco.
+
+### Envio protegido
+
+`apps/web/lib/protection` lê e mascara os arquivos no navegador, e só o resultado vai para `POST /api/uploads/`. A API confere de novo e recusa o envio se ainda achar CPF, CNPJ ou e-mail. As regras dos dois lados precisam mudar juntas (`patterns.ts` e `core/services/personal_data.py`).
+
+As tabelas são apagadas pela limpeza do Cloud Scheduler: depois de 24 horas para quem não tem conta e de `PROTECTED_UPLOAD_TTL_DAYS` dias (padrão 7) para quem tem.
 
 ## Makefile
 

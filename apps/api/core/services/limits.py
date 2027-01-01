@@ -21,6 +21,14 @@ class RateLimited(Exception):
         super().__init__(message)
 
 
+def tier_limits(user) -> tuple[int, int]:
+    """Megabytes and rows that one upload may have."""
+    if user is not None and hasattr(user, "credit_account"):
+        tier = user.credit_account.tier
+        return tier.max_upload_mb, tier.max_rows
+    return int(settings.ANONYMOUS_MAX_UPLOAD_MB), int(settings.ANONYMOUS_MAX_ROWS)
+
+
 def check_and_hit(*, scope: str, key: str, limit: int) -> None:
     if limit <= 0 or not key:
         return

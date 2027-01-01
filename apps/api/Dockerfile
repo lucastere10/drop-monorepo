@@ -27,6 +27,8 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /opt/drop/apps/api
 COPY --from=builder /opt/venv /opt/venv
 COPY apps/api ./
+# The API checks uploads with the same schema the site uses.
+COPY contracts /opt/drop/contracts
 RUN python -m compileall -q . && mkdir -p /data/uploads
 
 EXPOSE 8080

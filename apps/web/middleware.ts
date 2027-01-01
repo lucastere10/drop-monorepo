@@ -47,5 +47,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|brand/).*)"],
+  // Next.js cuts at 10 MB the body of every request that passes here, so uploads must not.
+  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico|brand/).*)"],
 }
