@@ -1,0 +1,70 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+> Escrito a partir do plano do novo produto, do código e do README. O que está marcado com
+> **(inferido)** ainda precisa do seu ok.
+
+## Platform
+
+web
+
+## Users
+
+- **Recrutadores e pessoas da área**, que abrem o Drop por um minuto para avaliar a engenharia. Precisam sair dizendo: "é aquele que protege os dados e escreve o relatório".
+- **Quem tem planilhas e precisa apresentar algo** para a diretoria, sem tempo ou sem prática de análise. (inferido)
+
+## Product Purpose
+
+O Drop transforma planilhas em um relatório executivo com gráficos relevantes, e mascara os dados pessoais antes de qualquer envio.
+
+É uma peça de portfólio. Não precisa ser comercial, mas precisa entregar benefício real.
+
+## Positioning
+
+Seus dados viram um relatório pronto para a diretoria. Os nomes ficam no seu computador.
+
+Em um chat de IA, o arquivo é enviado como está e a resposta se perde na conversa. No Drop, os dados chegam mascarados e o resultado é um documento para guardar e compartilhar.
+
+## Operating Context
+
+1. **Soltar:** CSV, Excel ou JSON abrem no navegador.
+2. **Proteger:** as colunas com dados pessoais são mascaradas, à vista da pessoa.
+3. **Ler:** manchete, 3 a 5 achados com gráfico, ressalvas e próximos passos.
+4. **Entregar:** PDF ou link.
+
+O relatório é lido na tela e em papel A4.
+
+## Capabilities and Constraints
+
+- **Hoje o envio ainda manda o arquivo original.** Tudo que promete proteção fica atrás de `PROTECTION_READY` (`apps/web/lib/features.ts`), desligada até a máscara real entrar.
+- O código calcula todos os números. A IA escolhe os achados e escreve o texto, mas não digita números.
+- Dizer **"mascarado"**, nunca "anonimizado": dá para recuperar os nomes, então a LGPD ainda trata os dados como pessoais.
+- Termos: achado, ressalva, próximo passo, exemplo. Não usar "sample", "insight" ou "dataset" em telas novas. (inferido)
+- Os formatos trocados entre as partes estão em `contracts/`.
+
+## Brand Commitments
+
+- Nome e marca: **DRO/P**. A barra faz parte do nome.
+- O drop no centro, poucas frases, muito espaço vazio.
+- Sem telas de confirmação: a proteção aparece como uma animação curta.
+- Português do Brasil, frases simples.
+
+## Evidence on Hand
+
+- Loja fictícia Vaga-lume: `apps/web/public/samples/vaga-lume`, com gabarito em `examples/vaga-lume/truth.json`.
+- Relatório de exemplo: `contracts/examples/report.json`.
+- Não existem clientes, depoimentos nem números de uso. Não inventar.
+
+## Product Principles
+
+- **Mostrar, não prometer:** a pessoa vê a proteção acontecer nas colunas dela.
+- **Só o que é verdade hoje:** uma frase entra na tela quando o código já cumpre.
+- **O documento é o produto:** o que aparece na tela é o que sai no PDF.
+- **Menos telas:** se dá para resolver no lugar, não abre outra página.
+
+## Accessibility & Inclusion
+
+- Cor nunca é o único sinal: sempre junto de ícone e texto.
+- Toda animação respeita `prefers-reduced-motion`.
+- Contraste mínimo de 4,5:1 no texto. (inferido)
