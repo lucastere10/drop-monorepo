@@ -166,6 +166,10 @@ class ReportVersion(models.Model):
 
     report = models.ForeignKey(Report, on_delete=models.CASCADE, related_name="versions")
     content = models.JSONField()
+    # The answer of the chat that made the change after this version, when it was the chat.
+    message = models.ForeignKey(
+        "ReportMessage", on_delete=models.SET_NULL, related_name="+", null=True, blank=True
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
 

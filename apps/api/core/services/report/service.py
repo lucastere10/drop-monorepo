@@ -24,6 +24,7 @@ CHAT_CREDIT_ACTION = "ai.chat_message"
 MAX_QUESTION = 1000
 # How many messages the AI reads again.
 HISTORY = 12
+UNDONE = "\n\n(A pessoa desfez esta mudança. O relatório voltou ao que era antes dela.)"
 
 
 class ReportError(Exception):
@@ -178,7 +179,7 @@ def reply(job: Job) -> dict:
     # Filtered here: in SQL, `exclude` on a key of a JSON also drops the rows without that key.
     last = report.messages.order_by("-id").values("role", "content", "meta")[: HISTORY + 1]
     history = [
-        {"role": m["role"], "content": m["content"]}
+        {"role": m["role"], "content": m["content"] + UNDONE * bool(m["meta"].get("undone"))}
         for m in reversed(last)
         if m["meta"].get("job_id") != str(job.id)
     ]
@@ -204,9 +205,7 @@ def reply(job: Job) -> dict:
     )
     answer = agent.answer(question, history)
     with transaction.atomic():
-        if answer.content is not None:
-            save_content(report, answer.content)
-        ReportMessage.objects.create(
+        message = ReportMessage.objects.create(
             report=report,
             role=ReportMessage.Role.ASSISTANT,
             content=answer.text,
@@ -216,6 +215,8 @@ def reply(job: Job) -> dict:
                 "changed": answer.content is not None,
             },
         )
+        if answer.content is not None:
+            save_content(report, answer.content, message)
     return {"steps": answer.steps, "changed": answer.content is not None}
 
 
@@ -244,9 +245,9 @@ def is_busy(report: Report) -> bool:
 
 
 @transaction.atomic
-def save_content(report: Report, content: dict) -> None:
+def save_content(report: Report, content: dict, message: ReportMessage | None = None) -> None:
     """Keep what was there, for the undo."""
-    ReportVersion.objects.create(report=report, content=report.content)
+    ReportVersion.objects.create(report=report, content=report.content, message=message)
     old = report.versions.order_by("-id").values_list("id", flat=True)[MAX_VERSIONS:]
     ReportVersion.objects.filter(id__in=list(old)).delete()
     content = {**content, "findings": needed(content, content["findings"])}
@@ -257,9 +258,13 @@ def save_content(report: Report, content: dict) -> None:
 
 @transaction.atomic
 def undo(report: Report) -> None:
-    last = report.versions.order_by("-id").first()
+    last = report.versions.select_related("message").order_by("-id").first()
     if last is None:
         raise ReportError("nothing_to_undo", "Não há mudança para desfazer.")
+    if last.message is not None:
+        # The chat reads it, or it would go on as if the change were still there.
+        last.message.meta["undone"] = True
+        last.message.save(update_fields=["meta"])
     report.content = last.content
     report.title = title_of(last.content)
     report.save(update_fields=["content", "title", "updated_at"])

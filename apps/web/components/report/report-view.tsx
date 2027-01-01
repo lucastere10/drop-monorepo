@@ -28,6 +28,8 @@ type ReportViewProps = {
   readonly renderChart?: (finding: Finding) => ReactNode
   /** Controls of one block. They do not print. */
   readonly blockActions?: (blockId: string, index: number) => ReactNode
+  /** Blocks that have just changed: they light up for a moment. */
+  readonly freshBlocks?: ReadonlySet<string>
   /** One line under the summary: where the data comes from. */
   readonly source?: string
   readonly className?: string
@@ -41,6 +43,7 @@ export function ReportView({
   report,
   renderChart,
   blockActions,
+  freshBlocks,
   source,
   className,
 }: ReportViewProps) {
@@ -72,6 +75,7 @@ export function ReportView({
             order={i + 1}
             title={text(block.title)}
             actions={blockActions?.(block.id, i)}
+            fresh={freshBlocks?.has(block.id)}
           >
             <p className="mt-2 max-w-[65ch] text-pretty leading-relaxed">{text(block.text)}</p>
             {finding ? (
@@ -133,6 +137,7 @@ function Section({
   order,
   title,
   actions,
+  fresh = false,
   canSplit = false,
   children,
 }: {
@@ -140,6 +145,7 @@ function Section({
   order: number
   title: ReactNode
   actions?: ReactNode
+  fresh?: boolean
   /** A long list may go on in the next page. Everything else stays in one piece. */
   canSplit?: boolean
   children: ReactNode
@@ -147,6 +153,7 @@ function Section({
   return (
     <section
       id={id}
+      data-fresh={fresh || undefined}
       className={cn(
         "report-section group/section relative mt-12 scroll-mt-4 pt-8 print:mt-4 print:pt-4",
         !canSplit && "break-inside-avoid"

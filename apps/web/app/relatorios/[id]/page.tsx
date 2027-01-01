@@ -8,6 +8,7 @@ import { flushSync } from "react-dom"
 
 import { useAuth } from "@/components/auth-provider"
 import { BlockActions } from "@/components/report/block-actions"
+import { ChatPanel, SignInToAsk } from "@/components/report/chat-panel"
 import { FindingChart } from "@/components/report/charts/finding-chart"
 import { ReportView } from "@/components/report/report-view"
 import { ReportWriting } from "@/components/report/report-writing"
@@ -17,6 +18,7 @@ import { prefersReducedMotion } from "@/lib/motion"
 import { deleteOriginals, loadOriginals } from "@/lib/originals"
 import { hasTokens, reveal, revealAll } from "@/lib/real-names"
 import { formatDay, formatMoment, request, RequestError, type ReportDetail } from "@/lib/reports"
+import { cn } from "@/lib/utils"
 
 const NO_NAMES = new Map<string, string>()
 
@@ -24,9 +26,11 @@ export default function ReportPage() {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const client = useQueryClient()
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, loading: authLoading } = useAuth()
   const [namesOn, setNamesOn] = useState(false)
   const [notice, setNotice] = useState("")
+  const [chatOpen, setChatOpen] = useState(false)
+  const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set())
   const key = useMemo(() => ["report", id], [id])
   const url = `/api/reports/${id}`
 
@@ -117,6 +121,33 @@ export default function ReportPage() {
   const ids = shown.blocks.map((block) => block.id)
   const arrange = (blocks: string[]) => mutate({ method: "PATCH", body: { blocks } })
 
+  const undo = () =>
+    mutate(
+      { path: "/undo" },
+      // The conversation says which change was undone.
+      { onSuccess: () => void client.invalidateQueries({ queryKey: ["report-messages", id] }) }
+    )
+
+  /** After the chat changed the report: show it, light up what is new and go there. */
+  async function showChange() {
+    const before = new Map(content?.blocks.map((block) => [block.id, JSON.stringify(block)]))
+    const next = await request<ReportDetail>(url)
+    const changed = (next.content?.blocks ?? [])
+      .filter((block) => before.get(block.id) !== JSON.stringify(block))
+      .map((block) => block.id)
+    setFresh(new Set())
+    withTransition(() => {
+      client.setQueryData(key, next)
+      setFresh(new Set(changed))
+    })
+    requestAnimationFrame(() => {
+      const target = changed.length > 0 ? document.getElementById(changed[0]) : null
+      const behavior = prefersReducedMotion() ? "auto" : "smooth"
+      if (target) target.scrollIntoView({ behavior, block: "start" })
+      else window.scrollTo({ top: 0, behavior })
+    })
+  }
+
   async function remove() {
     try {
       await request(url, "DELETE")
@@ -129,12 +160,13 @@ export default function ReportPage() {
 
   return (
     <Page
+      aside={chatOpen}
       actions={
         <>
           {report.can_undo ? (
             <HeaderButton
               disabled={change.isPending}
-              onClick={() => mutate({ path: "/undo" })}
+              onClick={undo}
             >
               Desfazer
             </HeaderButton>
@@ -192,6 +224,7 @@ export default function ReportPage() {
         report={shown}
         source={`Feito com ${namesOn ? reveal(report.source, originals) : report.source}, em ${formatDay(report.created_at)}.`}
         renderChart={(finding) => <FindingChart chart={finding.chart} />}
+        freshBlocks={fresh}
         blockActions={(blockId, index) => (
           <BlockActions
             index={index}
@@ -207,6 +240,25 @@ export default function ReportPage() {
         )}
       />
       <Footer report={report} onRemove={() => void remove()} />
+      <ChatPanel
+        reportId={id}
+        report={content ?? shown}
+        originals={originals}
+        open={chatOpen}
+        onOpen={setChatOpen}
+        locked={
+          !report.has_data ? (
+            <p>
+              Os dados mascarados já saíram do servidor. <HomeLink /> de novo para conversar.
+            </p>
+          ) : !isAuthenticated && !authLoading ? (
+            <SignInToAsk reportId={id} />
+          ) : null
+        }
+        canUndo={report.can_undo && !change.isPending}
+        onUndo={undo}
+        onChanged={showChange}
+      />
     </Page>
   )
 }
@@ -222,20 +274,23 @@ function withTransition(update: () => void) {
 function Page({
   actions,
   strip,
+  aside = false,
   children,
 }: {
+  /** The chat is open: leave room for it. */
+  aside?: boolean
   actions?: ReactNode
   strip?: ReactNode
   children: ReactNode
 }) {
   return (
-    <>
+    <div className={cn(aside && "max-lg:pb-[80svh] lg:pr-100 print:p-0")}>
       <div className="print:hidden">
         <SiteHeader rightExtra={actions} />
       </div>
       {strip}
-      <main className="py-12 sm:py-16 print:py-0">{children}</main>
-    </>
+      <main className="py-12 pb-24 sm:py-16 print:py-0">{children}</main>
+    </div>
   )
 }
 

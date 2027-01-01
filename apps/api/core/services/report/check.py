@@ -21,6 +21,14 @@ _UP = re.compile(r"\b(sob\w+|subi\w+|sobe\w*|aument\w+|cresc\w+|dobr\w+)\b")
 _DOWN = re.compile(r"\b(cai\w*|caem|diminu\w+|reduz\w+|queda|despenc\w+|encolh\w+|derrub\w+)\b")
 
 
+# "Discount raises the sales". The same verb without an object, or in the past, tells what happened.
+_CAUSE = re.compile(
+    r"\b((?:causam?|provocam?|geram?|derrubam?|reduzem?|aumentam?|elevam?|diminuem?|melhoram?|"
+    r"pioram?|prejudicam?|impulsionam?|afetam?|impactam?) (?:[oa]s?|n[oa]s?))\b"
+    r"|\b(por causa d\w+|lev(?:a|am) a|faz(?:em)? (?:cair|subir|crescer|aumentar|diminuir))\b"
+)
+
+
 def tidy(text: str, findings: list[dict]) -> str:
     """Small slips that need no second try: a unit the fact already has, and bold marks."""
     facts = facts_of(findings)
@@ -45,11 +53,19 @@ def tidy(text: str, findings: list[dict]) -> str:
     )
 
 
-def problems(text: str, findings: list[dict], part: str) -> list[str]:
-    """`text` with the marks of the contract. An empty list means it may be shown."""
+def problems(
+    text: str, findings: list[dict], part: str, own: str | None = None
+) -> list[str]:
+    """`text` with the marks of the contract. An empty list means it may be shown.
+
+    `own` is the finding of a block: its text has to be about the chart beside it.
+    """
     facts = facts_of(findings)
     cited = [(m[1], m[2]) for m in MARK.finditer(text)]
     out = [f"A marca {{{{{i}#{f}}}}} não existe." for i, f in cited if (i, f) not in facts]
+    if own and (strange := sorted({i for i, f in cited if (i, f) in facts and i != own})):
+        marks = ", ".join(f"{{{{{i}#...}}}}" for i in strange)
+        out.append(f"O texto cita {marks}, mas o gráfico deste bloco é de outro achado.")
     bare = MARK.sub(" ", text)
     if not text.strip():
         out.append("O texto está vazio.")
@@ -64,6 +80,10 @@ def problems(text: str, findings: list[dict], part: str) -> list[str]:
         )
     if found := _COLUMN_NAME.findall(bare):
         out.append(f"Nome técnico de coluna: {', '.join(found)}. Escreva em linguagem comum.")
+    if found := [a or b for a, b in _CAUSE.findall(words.plain(MARK.sub("x", text)))]:
+        out.append(
+            f"A frase afirma causa: {', '.join(found)}. Os dados só mostram o que acontece junto."
+        )
     size = len(MARK.sub(lambda m: _shown(facts, m), text))
     if size > LIMITS[part]:
         out.append(f"Texto longo: {size} caracteres, e o limite é {LIMITS[part]}.")

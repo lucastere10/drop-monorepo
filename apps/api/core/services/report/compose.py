@@ -34,7 +34,9 @@ do fato, como {{F1.cut}}: o programa troca a marca pelo valor já formatado, com
 - Use só as marcas da lista, e leia "o_que_e" e "valor" para que a frase faça sentido com o valor \
 no lugar. Quando o fato tiver "unidade", escreva-a depois da marca: {{F1.cut}} dias.
 - O título de cada bloco diz a conclusão, não o assunto. O texto tem uma ou duas frases curtas.
-- Nunca afirme que uma coisa causa outra. Diga o que acontece junto.
+- Nunca afirme que uma coisa causa outra, nem com verbos como reduz, derruba ou aumenta. Diga o \
+que acontece junto.
+- O título e o texto de um bloco só usam marcas do achado dele, que é o do gráfico ao lado.
 - Use palavras comuns. Nada de nome técnico de coluna, como dias_entrega, nem termos de estatística.
 - Códigos como "Pessoa 0012" são pessoas com o nome protegido. Use-os só pela marca do fato.
 - "manchete": o achado mais importante, dito de forma concreta, até 80 caracteres, sem marcas. Bom: \
@@ -166,10 +168,10 @@ def _read(answer: str, aliases: Aliases, findings: list[dict]) -> _Draft:
         draft.problems.append("A resposta não é o JSON pedido.")
         return draft
 
-    def text(value, part: str, where: str) -> str:
+    def text(value, part: str, where: str, own: str | None = None) -> str:
         """Empty when it must not be shown."""
         value = check.tidy(aliases.expand(str(value or "")), findings)
-        found = check.problems(value, findings, part)
+        found = check.problems(value, findings, part, own)
         draft.problems += [f"{where}: {aliases.shorten(p)}" for p in found]
         return "" if found else value
 
@@ -187,8 +189,8 @@ def _read(answer: str, aliases: Aliases, findings: list[dict]) -> _Draft:
         draft.blocks.append(
             (
                 finding,
-                text(raw_block.get("titulo"), "title", f"{where}, título"),
-                text(raw_block.get("texto"), "text", f"{where}, texto"),
+                text(raw_block.get("titulo"), "title", f"{where}, título", finding["id"]),
+                text(raw_block.get("texto"), "text", f"{where}, texto", finding["id"]),
             )
         )
     if not draft.blocks:

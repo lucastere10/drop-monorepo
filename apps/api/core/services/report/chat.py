@@ -61,6 +61,8 @@ nome protegido, como "Pessoa 0012", serve.
 SOBRE AS CONSULTAS
 - É DuckDB, só leitura. Ponha nomes de coluna entre aspas duplas. Uma consulta SELECT por vez.
 - Cuidado ao ligar tabelas: não some o valor de um pedido repetido por vários itens.
+- Para receita, vendas ou faturamento, some sempre a fórmula de "medidas", com a data indicada \
+nela. Só use outra conta, como pagamentos, se a pessoa pedir.
 - Agrupe pelo código e mostre o nome: duas pessoas podem ter o mesmo nome.
 - Os textos podem ter grafias diferentes para a mesma coisa. Veja os problemas conhecidos.
 
@@ -74,7 +76,10 @@ busca de achados só nessa parte. Depois ponha no relatório os que interessam.
 - Título de bloco diz a conclusão. Texto de bloco tem uma ou duas frases com o que os números \
 mostram, usando as marcas. Nunca descreva o gráfico. Ruim: "O gráfico compara a receita das \
 regiões". Bom: "{{F8.x_1}} lidera, com {{F8.y_1}}. {{F8.x_5}} fica por último, com {{F8.y_5}}."
-- Ao mudar o foco do relatório, ajuste também a manchete e o resumo.
+- O título e o texto de um bloco só usam marcas do achado dele, que é o do gráfico ao lado. Para \
+trocar o assunto de um bloco, mude também o achado, com finding.
+- Ao mudar o foco do relatório, troque os achados dos blocos pelos novos, e ajuste a manchete, o \
+resumo e os próximos passos.
 - Depois de mudar, conte em uma frase o que mudou. Não repita o texto do relatório.
 
 Códigos como "Pessoa 0012" ou "CPF 0003" são dados protegidos: a pessoa vê o nome real na tela \
@@ -181,7 +186,8 @@ TOOLS = [
                             "block": {"type": "string", "description": "Ex.: b2"},
                             "finding": {
                                 "type": "string",
-                                "description": "Em add_block. Ex.: F7",
+                                "description": "O achado do bloco, e do gráfico dele. Em add_block, "
+                                "ou em change_block para trocar. Ex.: F7",
                             },
                             "title": _TEXT,
                             "text": {
@@ -381,6 +387,7 @@ class Agent:
                 ],
                 "tabelas": self.shape["tables"],
                 "ligacoes": self.shape["links"],
+                "medidas": self.shape.get("measures", []),
                 "problemas_conhecidos": [
                     f"{q['message']}: {q['count']} de {q['total']}" for q in c["quality"]
                 ],
@@ -495,9 +502,9 @@ class Agent:
     ) -> None:
         action, blocks = change["action"], draft["blocks"]
 
-        def checked(value, part: str) -> str:
+        def checked(value, part: str, own: str | None = None) -> str:
             value = check.tidy(self.aliases.expand(str(value or "")), findings)
-            for problem in check.problems(value, findings, part):
+            for problem in check.problems(value, findings, part, own):
                 problems.append(f"Mudança {i}, {part}: {self.aliases.shorten(problem)}")
             return value
 
@@ -506,6 +513,14 @@ class Agent:
             if found is None:
                 raise ToolRefused("Esse bloco não existe.")
             return found
+
+        def chosen() -> dict:
+            finding = self.aliases.get(change.get("finding") or "")
+            if finding is None:
+                raise ToolRefused("Esse achado não existe. Use um da lista, como F3.")
+            if any(b["finding_id"] == finding["id"] for b in blocks):
+                raise ToolRefused("Esse achado já está no relatório.")
+            return finding
 
         def place(item: dict) -> None:
             at = change.get("position")
@@ -522,11 +537,7 @@ class Agent:
                 raise ToolRefused("São de 1 a 3 próximos passos.")
             draft["next_steps"] = [checked(step, "step") for step in steps]
         elif action == "add_block":
-            finding = self.aliases.get(change.get("finding") or "")
-            if finding is None:
-                raise ToolRefused("Esse achado não existe. Use um da lista, como F3.")
-            if any(b["finding_id"] == finding["id"] for b in blocks):
-                raise ToolRefused("Esse achado já está no relatório.")
+            finding = chosen()
             if len(blocks) >= MAX_BLOCKS:
                 raise ToolRefused(f"O relatório tem no máximo {MAX_BLOCKS} blocos. Tire um antes.")
             numbers = [int(b["id"][1:]) for b in blocks if b["id"][1:].isdigit()]
@@ -534,18 +545,22 @@ class Agent:
                 {
                     "id": f"b{max(numbers, default=0) + 1}",
                     "finding_id": finding["id"],
-                    "title": checked(change.get("title"), "title"),
-                    "text": checked(change.get("text"), "text"),
+                    "title": checked(change.get("title"), "title", finding["id"]),
+                    "text": checked(change.get("text"), "text", finding["id"]),
                 }
             )
         elif action == "change_block":
             found = block()
-            if not change.get("title") and not change.get("text"):
-                raise ToolRefused("Diga o título ou o texto novo.")
-            if change.get("title"):
-                found["title"] = checked(change["title"], "title")
-            if change.get("text"):
-                found["text"] = checked(change["text"], "text")
+            if change.get("finding") and change["finding"] != self.aliases.of(found["finding_id"]):
+                if not change.get("title") or not change.get("text"):
+                    raise ToolRefused("Ao trocar o achado, escreva também o título e o texto.")
+                found["finding_id"] = chosen()["id"]
+            elif not change.get("title") and not change.get("text"):
+                raise ToolRefused("Diga o título, o texto ou o achado novo.")
+            own = found["finding_id"]
+            for key in ("title", "text"):
+                if change.get(key):
+                    found[key] = checked(change[key], key, own)
         elif action == "remove_block":
             blocks.remove(block())
         elif action == "move_block":

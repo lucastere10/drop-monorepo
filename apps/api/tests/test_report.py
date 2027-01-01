@@ -66,7 +66,7 @@ def finding(**changes):
 
 
 GOOD = {
-    "manchete": "Entrega lenta derruba a nota",
+    "manchete": "Entregas lentas vêm com notas menores",
     "resumo": "A nota cai de {{F1.until}} para {{F1.after}} quando o pedido demora.",
     "blocos": [
         {
@@ -99,6 +99,8 @@ def with_text(text):
         ("A nota sobe de {{F1.until}} para {{F1.after}}.", "diz que o valor sobe"),
         ("A nota cai de {{F1.after}} para {{F1.until}}.", "diz que o valor cai"),
         ("palavra " * 80, "Texto longo"),
+        ("Entregas lentas reduzem a nota.", "afirma causa: reduzem a"),
+        ("O desconto faz subir a quantidade.", "afirma causa"),
         ("  ", "vazio"),
     ],
 )
@@ -115,6 +117,7 @@ def test_refuses_what_cannot_be_trusted(text, problem):
         "A nota cai de {{F1.until}} para {{F1.after}} depois do limite.",
         "A nota sobe de {{F1.after}} para {{F1.until}} com entrega rápida.",
         "Um cliente em cada pedido, e uma nota por vez.",
+        "A nota cai com a demora, e o Sul reduziu o prazo.",
     ],
 )
 def test_accepts_a_text_whose_numbers_come_from_the_data(text):
@@ -156,6 +159,14 @@ def test_a_typed_number_goes_back_to_the_ai_with_the_reason():
     assert "Número digitado: 12" in ai.requests[1]["messages"][-1]["content"]
     assert "12" not in json.dumps(made.content["blocks"])
     follows_contract("report", made.content)
+
+
+def test_a_block_only_talks_about_its_own_chart():
+    other = finding(id="threshold:a>b")
+    wrong = {**GOOD["blocos"][0], "texto": "Depois, é {{F2.after}}."}
+    ai = FakeAI({**GOOD, "blocos": [wrong]}, GOOD)
+    compose(ai, [finding(), other], [], [])
+    assert "O texto cita F2, mas o gráfico" in ai.requests[1]["messages"][-1]["content"]
 
 
 def test_a_text_that_never_passes_becomes_a_plain_sentence():

@@ -457,6 +457,47 @@
     calc(min(var(--order, 0), 5) * 90ms) backwards;
 }
 
+/* What the chat has just changed. The outline grows from the block and fades. */
+.report-section[data-fresh] > .report-enter {
+  animation: report-fresh 2400ms ease-out both;
+}
+
+@keyframes report-fresh {
+  0%,
+  45% {
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    box-shadow: 0 0 0 0.75rem color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 0.75rem transparent;
+  }
+}
+
+.chat-enter {
+  animation: chat-enter 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes chat-enter-side {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .chat-enter {
+    animation-name: chat-enter-side;
+  }
+}
+
 @keyframes report-enter {
   from {
     opacity: 0;
@@ -472,6 +513,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .report-enter,
+  .chat-enter,
   .report-section::before {
     animation: none;
   }

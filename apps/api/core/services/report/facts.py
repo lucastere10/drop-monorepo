@@ -63,8 +63,12 @@ class Aliases:
         return _SHORT.sub(long, text)
 
     def shorten(self, text: str) -> str:
-        return MARK.sub(
+        text = MARK.sub(
             lambda m: f"{{{{{self._alias[m[1]]}.{m[2]}}}}}" if m[1] in self._alias else m[0], text
+        )
+        # "{{finding#...}}" stands for all the marks of a finding, in the message of a problem.
+        return re.sub(
+            r"\{\{([^{}#]+)#\.\.\.\}\}", lambda m: self._alias.get(m[1], m[1]), text
         )
 
 

@@ -84,8 +84,12 @@ def build(
 
 
 def _facts(rows: list[list], kind: str, x, y, cell) -> list[dict]:
+    monthly = kind == "line" and all(str(r[0])[8:10] == "01" for r in rows)
+
     def name(value, format: str) -> tuple[str, str]:
         """A number or a date on the x axis keeps its format. The rest is text."""
+        if monthly:
+            return words.day(date.fromisoformat(value[:10]), whole_month=True), "text"
         if format == "date" and _day(value):
             return value, "date"
         return (value, format) if _number(value) and format != "text" else (str(value), "text")

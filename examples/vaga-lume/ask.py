@@ -58,10 +58,7 @@ def questions(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
     orders = t["pedidos"].merge(t["clientes"][["id_cliente", "nome", "regiao"]], how="left")
     sold = t["itens"].merge(t["produtos"]).merge(orders, on="id_pedido")
     sold["receita"] = sold.quantidade * sold.preco_unitario * (1 - sold.desconto_pct / 100)
-    paid = t["pagamentos"].merge(orders[["id_pedido", "regiao", "data"]], on="id_pedido")
     march = sold[(sold.regiao == "Sul") & (sold.data.dt.strftime("%Y-%m") == "2026-03")]
-    march_paid = paid[(paid.regiao == "Sul") & (paid.data_y.dt.strftime("%Y-%m") == "2026-03")]
-    march_orders = march.id_pedido.nunique()
     by = lambda c, v="receita", df=sold: df.groupby(c)[v].sum().sort_values(ascending=False)
     channel = orders.canal.value_counts()
     month = orders.data.dt.to_period("M").value_counts()
@@ -80,16 +77,16 @@ def questions(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
     pay = t["pagamentos"].forma.value_counts()
     low = orders[orders.nota <= 2]
     return [
-        ("Qual o total do Sul em março?", [(march.receita.sum(), march_paid.valor.sum(), march_orders)]),
+        ("Qual o total do Sul em março?", [march.receita.sum()]),
         ("Quantos pedidos foram feitos em 2026?", [int((orders.data.dt.year == 2026).sum())]),
         ("Qual canal tem mais pedidos, e quantos são?", [channel.index[0], int(channel.iloc[0])]),
         ("Qual a nota média dos pedidos?", [orders.nota.mean()]),
         ("E a nota média de quem comprou pelo site?", [orders[orders.canal == "site"].nota.mean()]),
         ("Quantos clientes temos no Nordeste?", [int((t["clientes"].regiao == "Nordeste").sum())]),
         ("Qual produto traz mais receita? Quanto?", [product.index[0], product.iloc[0]]),
-        ("Qual foi a receita total?", [(sold.receita.sum(), t["pagamentos"].valor.sum())]),
+        ("Qual foi a receita total?", [sold.receita.sum()]),
         ("Quantos pedidos estão sem pagamento?", [37]),
-        ("Qual o valor médio de um pedido?", [(sold.groupby("id_pedido").receita.sum().mean(), t["pagamentos"].valor.mean())]),
+        ("Qual o valor médio de um pedido?", [sold.groupby("id_pedido").receita.sum().mean()]),
         ("Quantos dias leva em média a entrega no Norte?", [orders[orders.regiao == "Norte"].dias_entrega.mean()]),
         ("Que porcentagem dos pedidos demora mais de 10 dias?", [late]),
         ("Em que mês houve mais pedidos?", [top_month]),
@@ -119,7 +116,9 @@ def changes() -> list[tuple[str, Callable[[dict, dict], bool]]]:
         return fill(" ".join([content["headline"], content["summary"], *blocks]), content["findings"])
 
     def scoped(content: dict, value: str) -> bool:
-        return any(f.get("scope", {}).get("value") == value for f in content["findings"])
+        """Every chart is about that part, not only the words beside it."""
+        shown = {b["finding_id"] for b in content["blocks"]}
+        return all(f.get("scope", {}).get("value") == value for f in content["findings"] if f["id"] in shown)
 
     def first(content: dict) -> str:
         return content["blocks"][0]["finding_id"]

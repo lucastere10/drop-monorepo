@@ -33,7 +33,25 @@ def describe_tables(tables: dict[str, pd.DataFrame], manifest: dict | None = Non
             f"{link.child}.{link.child_column} = {link.parent}.{link.parent_column}"
             for link in data.links
         ],
+        "measures": [_measure(data, c) for c in data.columns.values() if c.calculated],
     }
+
+
+def _measure(data: dataset.Dataset, column: dataset.Column) -> dict:
+    """What the findings call revenue. The chat must add up the same thing, or the same question
+    would have two answers."""
+    quantity, price, *discount = (f'"{t}"."{c}"' for t, c in column.parts)
+    formula = f"{quantity} * {price}"
+    if discount:
+        # 15 means 15% in a column of percentages. Otherwise it is a fraction.
+        percent = data.columns[column.parts[2]].format == "percent"
+        formula += f" * (1 - coalesce({discount[0]}, 0){' / 100.0' if percent else ''})"
+    dates = [
+        (len(path), f'"{table}"."{c.name}"')
+        for table, (path, _) in data.routes[column.table].items()
+        for c in data.of(table, "time")
+    ]
+    return {"name": column.label, "each_row": formula, "date": min(dates)[1] if dates else None}
 
 
 def _column(table: str, name: str, values: pd.Series, masked: bool) -> dict:

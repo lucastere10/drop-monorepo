@@ -178,6 +178,7 @@ class ReportMessagesView(_ReportView):
                     "queries": m.meta.get("queries", []),
                     "unchecked": m.meta.get("unchecked", []),
                     "changed": m.meta.get("changed", False),
+                    "undone": m.meta.get("undone", False),
                 }
                 for m in messages
             ]

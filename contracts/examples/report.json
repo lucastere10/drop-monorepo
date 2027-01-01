@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "headline": "Entrega lenta é o que mais derruba a nota dos clientes",
+  "headline": "Entregas lentas vêm com notas bem menores",
   "summary": "A nota cai de {{threshold:pedidos.dias_entrega>pedidos.nota#until}} para {{threshold:pedidos.dias_entrega>pedidos.nota#after}} quando o pedido demora mais de {{threshold:pedidos.dias_entrega>pedidos.nota#cut}} dias. O Sul já corrigiu o problema.",
   "blocks": [
     {
       "id": "b-a",
       "finding_id": "threshold:pedidos.dias_entrega>pedidos.nota",
-      "title": "Depois de certo ponto, a demora derruba a nota",
+      "title": "Depois de certo ponto de espera, a nota cai",
       "text": "Até {{threshold:pedidos.dias_entrega>pedidos.nota#cut}} dias de entrega, a nota média é {{threshold:pedidos.dias_entrega>pedidos.nota#until}}. Passando disso, cai para {{threshold:pedidos.dias_entrega>pedidos.nota#after}}. Isso aconteceu em {{threshold:pedidos.dias_entrega>pedidos.nota#late_orders}} pedidos."
     },
     {

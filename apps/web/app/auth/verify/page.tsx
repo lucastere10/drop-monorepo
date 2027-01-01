@@ -29,9 +29,9 @@ function VerifyInner() {
         await qc.invalidateQueries({ queryKey: ["auth"] })
         const next =
           typeof window !== "undefined"
-            ? sessionStorage.getItem("drop_auth_next") || "/dashboard"
+            ? localStorage.getItem("drop_auth_next") || "/dashboard"
             : "/dashboard"
-        sessionStorage.removeItem("drop_auth_next")
+        localStorage.removeItem("drop_auth_next")
         router.replace(next.startsWith("/") ? next : "/dashboard")
       })
       .catch((err) => {

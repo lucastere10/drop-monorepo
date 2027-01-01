@@ -18,7 +18,7 @@ const FIELD =
 
 function rememberNext(next: string) {
   if (typeof window === "undefined") return
-  sessionStorage.setItem("drop_auth_next", next.startsWith("/") ? next : "/")
+  localStorage.setItem("drop_auth_next", next.startsWith("/") ? next : "/")
 }
 
 function readableMessage(message: unknown, fallback: string) {

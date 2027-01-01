@@ -148,6 +148,21 @@ def test_describes_the_tables_without_their_rows():
     assert columns["valor"] == {"name": "valor", "type": "número", "empty": 1}
 
 
+def test_says_how_revenue_is_worked_out():
+    lines = pd.DataFrame(
+        {"id_pedido": ["P1", "P1", "P2"], "quantidade": [1, 2, 3], "preco": [10.5, 20.25, 5.0],
+         "desconto_pct": [0, 10, 5]}
+    )
+    orders = ORDERS.rename(columns={"id": "id_pedido"})
+    (measure,) = describe_tables({"itens": lines, "pedidos": orders})["measures"]
+    assert measure == {
+        "name": "Receita",
+        "each_row": '"itens"."quantidade" * "itens"."preco" * '
+        '(1 - coalesce("itens"."desconto_pct", 0) / 100.0)',
+        "date": '"pedidos"."data"',
+    }
+
+
 # --- the numbers of an answer -----------------------------------------------------------------------
 
 
@@ -332,6 +347,22 @@ def test_moves_changes_and_removes_blocks():
     assert len(two["blocks"]) == 2
 
 
+def test_a_block_changes_subject_only_with_its_chart():
+    other = finding(id="threshold:a>b")
+    new = {"title": "Outro", "text": "É {{F2.after}}."}
+    llm = Script(
+        edit({"action": "change_block", "block": "b1", **new}),
+        edit({"action": "change_block", "block": "b1", "finding": "F2"}),
+        edit({"action": "change_block", "block": "b1", "finding": "F2", **new}),
+        "Troquei.",
+    )
+    answer = agent(llm, candidates={"findings": [other]}).answer("Troque", [])
+    assert "O texto cita F2, mas o gráfico" in llm.told(1)
+    assert "também o título e o texto" in llm.told(2)
+    assert answer.content["blocks"][0]["finding_id"] == other["id"]
+    assert [f["id"] for f in answer.content["findings"]] == [other["id"]]
+
+
 def test_looks_for_findings_in_a_part_of_the_data():
     data = masked_vaga_lume()
     manifest = {"version": 1, "tables": [entry for entry, _ in data]}
@@ -393,6 +424,9 @@ def test_a_change_can_be_undone(talk):
     assert [b["id"] for b in body["content"]["blocks"]] == ["b2", "b3"] and body["can_undo"]
     body = client.post(f"{url}undo/").json()
     assert [b["id"] for b in body["content"]["blocks"]] == ["b1", "b2", "b3"]
+    assert client.get(f"{url}messages/").json()[-1]["undone"] is True
+    _, llm = ask("E agora?", "Certo.")
+    assert "A pessoa desfez esta mudança" in llm.requests[0]["messages"][3]["content"]
 
 
 def test_a_failure_gives_the_credits_back(talk):
