@@ -2,15 +2,30 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
-import { FileSearch, Scale, ScanSearch, Upload } from "lucide-react"
+import { useEffect, useRef, useState, type DragEvent } from "react"
+import {
+  FileDown,
+  FileSearch,
+  FileText,
+  Scale,
+  ScanSearch,
+  Send,
+  ShieldCheck,
+  Upload,
+} from "lucide-react"
 
 import { useAuth } from "@/components/auth-provider"
 import { CreditsAlert } from "@/components/credits-alert"
-import { isCreditsNotice } from "@/lib/credits"
 import { DropIntroOverlay } from "@/components/drop-intro-overlay"
+import { DropLogoMark } from "@/components/drop-logo-mark"
+import { DEMO_END, DEMO_START } from "@/components/protection/demo"
+import { ProtectionStage, type ProtectionStep } from "@/components/protection/protection-stage"
 import { SampleDialog } from "@/components/sample-dialog"
 import { SiteHeader } from "@/components/site-header"
+import type { ProtectionProgress } from "@/lib/contracts"
+import { isCreditsNotice } from "@/lib/credits"
+import { PROTECTION_READY } from "@/lib/features"
+import { prefersReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 const SAMPLES = [
@@ -46,12 +61,19 @@ const SAMPLES = [
   },
 ]
 
-const PILLARS = [
-  { label: "Enviar", Icon: Upload },
-  { label: "Analisar", Icon: FileSearch },
-  { label: "Entender", Icon: ScanSearch },
-  { label: "Decidir", Icon: Scale },
-]
+const FLOW = PROTECTION_READY
+  ? [
+      { label: "Soltar", Icon: FileDown },
+      { label: "Proteger", Icon: ShieldCheck },
+      { label: "Ler", Icon: FileText },
+      { label: "Entregar", Icon: Send },
+    ]
+  : [
+      { label: "Enviar", Icon: Upload },
+      { label: "Analisar", Icon: FileSearch },
+      { label: "Entender", Icon: ScanSearch },
+      { label: "Decidir", Icon: Scale },
+    ]
 
 const LOADING_MSGS = [
   "Lendo arquivo…",
@@ -68,7 +90,11 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false)
   const [samplesOpen, setSamplesOpen] = useState(false)
   const [msgIdx, setMsgIdx] = useState(0)
-  const [introDone, setIntroDone] = useState(false)
+  const [demoRun, setDemoRun] = useState(0)
+  const [demoStep, setDemoStep] = useState<ProtectionStep>("reading")
+  const dropRef = useRef<HTMLDivElement>(null)
+
+  const demoOn = demoRun > 0 && !loading
 
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
@@ -84,8 +110,26 @@ export default function HomePage() {
     return () => window.clearInterval(id)
   }, [loading])
 
+  function startDemo() {
+    setError("")
+    setDemoStep("reading")
+    setDemoRun((n) => n + 1)
+    dropRef.current?.scrollIntoView({
+      block: "nearest",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    })
+  }
+
+  function onDrop(e: DragEvent) {
+    e.preventDefault()
+    setDragging(false)
+    const file = e.dataTransfer.files?.[0]
+    if (file && !loading) void upload(file)
+  }
+
   async function upload(file: File) {
     setLoading(true)
+    setDemoRun(0)
     setError("")
     setMsgIdx(0)
     setSamplesOpen(false)
@@ -116,79 +160,106 @@ export default function HomePage() {
       const file = new File([blob], sample.filename, { type: "text/csv" })
       await upload(file)
     } catch {
-      setError("Não foi possível carregar o sample.")
+      setError("Não foi possível carregar o exemplo.")
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-svh">
-      <DropIntroOverlay onDone={() => setIntroDone(true)} />
+    // The whole page takes the file: a drop next to the box would make the browser open it.
+    <div
+      className="min-h-svh"
+      onDragOver={(e) => {
+        e.preventDefault()
+        if (loading || !e.dataTransfer.types.includes("Files")) return
+        setDragging(true)
+        setDemoRun(0)
+      }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false)
+      }}
+      onDrop={onDrop}
+    >
+      <DropIntroOverlay />
       <SiteHeader />
 
       <main className="mx-auto flex max-w-2xl flex-col px-5 pb-16 pt-10">
-        <div className={cn("text-center", introDone && "animate-fade-up")}>
-          <h1 className="font-bebas text-7xl tracking-[0.04em] md:text-8xl">DRO/P</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Dados limpos, Insights claros.
-          </p>
+        <div className="text-center">
+          <h1 className="font-bebas text-7xl md:text-8xl">
+            <DropLogoMark intro />
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">Dados limpos, Insights claros.</p>
+          {PROTECTION_READY ? (
+            <p className="mt-1 text-sm">
+              Os nomes ficam no seu computador.{" "}
+              <button
+                type="button"
+                disabled={loading}
+                onClick={startDemo}
+                className="inline-block py-1 text-muted-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:text-foreground hover:decoration-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+              >
+                Ver como funciona
+              </button>
+            </p>
+          ) : null}
         </div>
 
-        <ul className="mt-8 grid grid-cols-4 gap-2 border-y border-border py-5">
-          {PILLARS.map(({ label, Icon }, i) => (
+        <ol className="mt-8 grid grid-cols-4 gap-2 border-y border-border py-5">
+          {FLOW.map(({ label, Icon }, i) => (
             <li
               key={label}
               className={cn(
-                "flex flex-col items-center gap-2",
-                introDone && "animate-fade-up",
+                "flex flex-col items-center gap-2 transition-opacity duration-300",
+                demoOn && demoStep !== "done" && i !== (demoStep === "reading" ? 0 : 1) && "opacity-35",
               )}
-              style={introDone ? { animationDelay: `${120 + i * 80}ms` } : undefined}
             >
-              <Icon className="size-4 text-foreground" strokeWidth={1.5} />
+              <Icon className="size-4 text-foreground" strokeWidth={1.5} aria-hidden />
               <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                 {label}
               </span>
             </li>
           ))}
-        </ul>
+        </ol>
 
-        <label
+        <div
+          ref={dropRef}
           className={cn(
-            "relative mt-8 flex cursor-pointer flex-col items-center justify-center border border-dashed px-6 py-14 transition-all duration-300",
-            dragging && "scale-[1.01] border-foreground bg-muted/30",
-            !dragging && "border-border hover:border-foreground/50",
-            loading && "pointer-events-none"
+            "relative mt-8 flex flex-col items-center justify-center border border-dashed transition-all duration-300 has-[:focus-visible]:border-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+            // Room for the demo, so nothing on the page moves when it starts.
+            PROTECTION_READY ? "min-h-76 px-4 py-5 sm:min-h-60 sm:px-6" : "px-6 py-14",
+            dragging
+              ? "scale-[1.01] border-foreground bg-muted/30"
+              : "border-border hover:border-foreground/50",
           )}
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault()
-            setDragging(false)
-            const file = e.dataTransfer.files?.[0]
-            if (file) void upload(file)
-          }}
         >
-          <input
-            type="file"
-            accept=".csv,.xlsx,.xls,.json"
-            className="hidden"
-            disabled={loading}
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) void upload(file)
-            }}
-          />
+          {/* On top of everything, so the whole box opens the file picker. */}
+          <label className={cn("absolute inset-0 z-10", loading ? "cursor-wait" : "cursor-pointer")}>
+            <span className="sr-only">Selecionar um arquivo CSV, XLSX ou JSON</span>
+            <input
+              type="file"
+              accept=".csv,.xlsx,.xls,.json"
+              className="sr-only"
+              disabled={loading}
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                // Empty again, so the same file can be picked after an error.
+                e.target.value = ""
+                if (file) void upload(file)
+              }}
+            />
+          </label>
           {loading ? (
             <div className="flex flex-col items-center gap-3">
               <div className="size-2 rounded-full bg-foreground animate-drop-pulse" />
-              <p className="font-mono text-xs tracking-wide text-muted-foreground">
+              <p role="status" className="font-mono text-xs tracking-wide text-muted-foreground">
                 {LOADING_MSGS[msgIdx]}
                 <span className="animate-stream-blink">_</span>
               </p>
             </div>
+          ) : dragging ? (
+            <p className="text-sm">Solte para começar</p>
+          ) : demoOn ? (
+            <ProtectionDemo key={demoRun} step={demoStep} onStep={setDemoStep} />
           ) : (
             <div className="text-center">
               <p className="text-sm">Arraste CSV, XLSX ou JSON</p>
@@ -197,13 +268,15 @@ export default function HomePage() {
               </p>
             </div>
           )}
-        </label>
+        </div>
 
         {error ? (
           isCreditsNotice(error) ? (
             <CreditsAlert className="mt-3">{error}</CreditsAlert>
           ) : (
-            <p className="mt-3 text-center text-sm text-red-700">{error}</p>
+            <p role="alert" className="mt-3 text-center text-sm text-destructive">
+              {error}
+            </p>
           )
         ) : null}
 
@@ -213,7 +286,7 @@ export default function HomePage() {
           onClick={() => setSamplesOpen(true)}
           className="mt-5 w-full border border-dashed border-border py-3 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground disabled:opacity-50"
         >
-          Testar com um sample →
+          Testar com um exemplo →
         </button>
 
         <p className="mt-8 text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -238,5 +311,31 @@ export default function HomePage() {
         disabled={loading}
       />
     </div>
+  )
+}
+
+/** The same stage a real file will use, fed with made-up people. */
+function ProtectionDemo({
+  step,
+  onStep,
+}: {
+  step: ProtectionStep
+  onStep: (step: ProtectionStep) => void
+}) {
+  const [progress, setProgress] = useState<ProtectionProgress>(DEMO_START)
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setProgress(DEMO_END), 0)
+    return () => window.clearTimeout(id)
+  }, [])
+
+  return (
+    <>
+      <ProtectionStage progress={progress} onStep={onStep} />
+      <p className="mt-2 min-h-8 text-center font-mono text-[10px] uppercase leading-4 tracking-widest text-muted-foreground">
+        Exemplo com dados inventados
+        {step === "done" ? <span className="block">Agora arraste os seus</span> : null}
+      </p>
+    </>
   )
 }
