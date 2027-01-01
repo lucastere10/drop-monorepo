@@ -18,6 +18,7 @@ const CHART_NAMES: Record<ChartType, string> = {
   line: "linha no tempo",
   pareto: "barras com acumulado",
   dumbbell: "antes e depois",
+  interval: "média de cada grupo",
 }
 
 type ReportViewProps = {

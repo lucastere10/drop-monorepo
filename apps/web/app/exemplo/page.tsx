@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { FindingChart } from "@/components/report/charts/finding-chart"
 import { PrintButton } from "@/components/report/print-button"
 import { ReportView } from "@/components/report/report-view"
 import { SiteHeader } from "@/components/site-header"
@@ -23,6 +24,7 @@ export default function ExampleReportPage() {
       <main className="py-12 sm:py-16 print:py-0">
         <ReportView
           report={example as Report}
+          renderChart={(finding) => <FindingChart chart={finding.chart} />}
           source="Exemplo com a Vaga-lume, uma loja fictícia. Todos os dados são inventados."
         />
       </main>
