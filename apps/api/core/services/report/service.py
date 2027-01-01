@@ -8,7 +8,7 @@ import secrets
 from django.db import transaction
 
 from accounts.services.credits import refund
-from core.models import ProtectedUpload, Report, ReportVersion
+from core.models import ProtectedUpload, Report, ReportMessage, ReportVersion
 from core.services.report.facts import fill, needed
 from workers.models import Job
 
@@ -18,6 +18,12 @@ JOB_TYPE = "ai_report"
 # The price of the text, the same as the summary of a single file.
 CREDIT_ACTION = "ai.overview"
 MAX_VERSIONS = 20
+
+CHAT_JOB_TYPE = "ai_report_chat"
+CHAT_CREDIT_ACTION = "ai.chat_message"
+MAX_QUESTION = 1000
+# How many messages the AI reads again.
+HISTORY = 12
 
 
 class ReportError(Exception):
@@ -66,6 +72,7 @@ def generate(job: Job) -> dict:
     from core.services.findings import analyze
     from core.services.protected_upload import load_protected_tables
     from core.services.report.compose import compose
+    from core.services.report.tables import describe_tables
     from workers.services.llm_factory import get_llm_client
 
     report = Report.objects.select_related("upload").get(pk=job.payload["report_id"])
@@ -73,12 +80,17 @@ def generate(job: Job) -> dict:
     if upload is None:
         raise ValueError("Os dados deste relatório já foram apagados. Envie os arquivos de novo.")
     _tell(job, "crossing")
-    analysis = analyze(load_protected_tables(upload), upload.manifest)
+    data = load_protected_tables(upload)
+    analysis = analyze(data, upload.manifest)
     _tell(job, "writing")
     tables = [{"nome": t["id"], "linhas": t["n_rows"]} for t in upload.manifest["tables"]]
     composed = compose(get_llm_client(), analysis.findings, analysis.quality, tables)
 
-    report.candidates = {"findings": analysis.findings, "quality": analysis.quality}
+    report.candidates = {
+        "findings": analysis.findings,
+        "quality": analysis.quality,
+        **describe_tables(data, upload.manifest),
+    }
     report.content = composed.content
     report.written_by_ai = composed.by_ai
     report.title = title_of(composed.content)
@@ -114,6 +126,97 @@ def _give_back(job: Job) -> None:
         refund(job.user, action=job.credit_action, reference_id=str(job.id))
         job.credits_refunded = True
         job.save(update_fields=["credits_refunded"])
+
+
+# --- the conversation -------------------------------------------------------------------------------
+
+
+def ask(report: Report, question: str) -> Job:
+    """Puts a question in the queue. The answer and any change come with the job."""
+    from core.services.personal_data import find_personal_data
+    from workers.services.dispatch import enqueue_job
+
+    question = question.strip()
+    if not report.content:
+        raise ReportError("not_ready", "O relatório ainda não está pronto.")
+    if not report.has_data:
+        raise ReportError(
+            "data_expired",
+            "Os dados mascarados já foram apagados. Envie os arquivos de novo para conversar.",
+        )
+    if not question or len(question) > MAX_QUESTION:
+        raise ReportError(
+            "invalid_question", f"Escreva uma pergunta de até {MAX_QUESTION} caracteres."
+        )
+    # The browser already put codes in the place of names. This is the second barrier.
+    if find_personal_data(question):
+        raise ReportError(
+            "personal_data_found",
+            "A pergunta tem um CPF, CNPJ ou e-mail. Pergunte sem ele, ou use o nome da pessoa.",
+        )
+    if is_busy(report):
+        raise ReportError("busy", "Ainda estou respondendo à pergunta anterior.")
+    return enqueue_job(
+        user=report.user,
+        job_type=CHAT_JOB_TYPE,
+        payload={"report_id": str(report.id), "question": question},
+        credit_action=CHAT_CREDIT_ACTION if report.user_id else "",
+        charge=report.user_id is not None,
+    )
+
+
+def reply(job: Job) -> dict:
+    """The job: answer with the data, change the report if asked, save both."""
+    from core.services.protected_upload import load_protected_tables
+    from core.services.report.chat import Agent
+    from workers.services.llm_factory import get_llm_client
+
+    report = Report.objects.select_related("upload").get(pk=job.payload["report_id"])
+    question = job.payload["question"]
+    if not report.has_data:
+        raise ValueError("Os dados mascarados já foram apagados. Envie os arquivos de novo.")
+    # Filtered here: in SQL, `exclude` on a key of a JSON also drops the rows without that key.
+    last = report.messages.order_by("-id").values("role", "content", "meta")[: HISTORY + 1]
+    history = [
+        {"role": m["role"], "content": m["content"]}
+        for m in reversed(last)
+        if m["meta"].get("job_id") != str(job.id)
+    ]
+    # A job that runs again must not repeat the question.
+    ReportMessage.objects.get_or_create(
+        report=report,
+        role=ReportMessage.Role.USER,
+        meta__job_id=str(job.id),
+        defaults={"content": question, "meta": {"job_id": str(job.id)}},
+    )
+
+    def tell(steps: list[str]) -> None:
+        job.result = {"steps": steps}
+        job.save(update_fields=["result", "updated_at"])
+
+    agent = Agent(
+        llm=get_llm_client(),
+        content=report.content,
+        candidates=report.candidates,
+        tables=load_protected_tables(report.upload),
+        manifest=report.upload.manifest,
+        on_step=tell,
+    )
+    answer = agent.answer(question, history)
+    with transaction.atomic():
+        if answer.content is not None:
+            save_content(report, answer.content)
+        ReportMessage.objects.create(
+            report=report,
+            role=ReportMessage.Role.ASSISTANT,
+            content=answer.text,
+            meta={
+                "queries": answer.queries,
+                "unchecked": answer.unchecked,
+                "changed": answer.content is not None,
+            },
+        )
+    return {"steps": answer.steps, "changed": answer.content is not None}
 
 
 def title_of(content: dict) -> str:

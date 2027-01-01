@@ -82,7 +82,9 @@ export function ReportView({
                     <p key={caveat}>{CAVEATS[caveat]}</p>
                   ))}
                   <p className="font-mono text-[11px]">
-                    Base: {formatCount(finding.n)} {finding.n === 1 ? "linha" : "linhas"}
+                    {finding.kind === "requested"
+                      ? "Gráfico pedido no chat, direto dos dados"
+                      : `Base: ${formatCount(finding.n)} ${finding.n === 1 ? "linha" : "linhas"}`}
                     {finding.scope ? ` · só ${finding.scope.label}: ${finding.scope.value}` : null}
                   </p>
                 </figcaption>

@@ -3,7 +3,9 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from accounts.services.credits import InsufficientCredits
 from core.models import Report
+from core.services.limits import RateLimited, check_ai_jobs
 from core.services.report import service
 from workers.models import Job
 from workers.services.lifecycle import fail_stale_job, is_stale
@@ -22,6 +24,11 @@ def refuse(code: str, message: str, details: dict | None = None) -> Response:
         {"code": code, "message": message, "details": details or {}},
         status=_STATUS.get(code, status.HTTP_400_BAD_REQUEST),
     )
+
+
+def _no_credits(exc: InsufficientCredits) -> Response:
+    details = {"required": exc.required, "balance": exc.balance}
+    return refuse("insufficient_credits", str(exc), details)
 
 
 def find_report(request, pk) -> Report | None:
@@ -151,18 +158,48 @@ class ReportUndoView(_ReportView):
 
 class ReportRewriteView(_ReportView):
     def post(self, request, pk):
-        from accounts.services.credits import InsufficientCredits
-
         report = self.found()
         try:
             service.rewrite(report)
         except InsufficientCredits as exc:
-            return refuse(
-                "insufficient_credits",
-                str(exc),
-                {"required": exc.required, "balance": exc.balance},
-            )
+            return _no_credits(exc)
         return Response(write_report(report), status=status.HTTP_202_ACCEPTED)
+
+
+class ReportMessagesView(_ReportView):
+    def get(self, request, pk):
+        messages = self.found().messages.order_by("id")
+        return Response(
+            [
+                {
+                    "id": m.id,
+                    "role": m.role,
+                    "content": m.content,
+                    "queries": m.meta.get("queries", []),
+                    "unchecked": m.meta.get("unchecked", []),
+                    "changed": m.meta.get("changed", False),
+                }
+                for m in messages
+            ]
+        )
+
+
+class ReportChatView(_ReportView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        report = self.found()
+        if report.user_id is None:
+            # Claimed by the page as soon as the person signs in.
+            return refuse("not_found", "Relatório não encontrado.")
+        try:
+            check_ai_jobs(request.user)
+            job = service.ask(report, str(request.data.get("message") or ""))
+        except RateLimited as exc:
+            return refuse(exc.code, exc.message)
+        except InsufficientCredits as exc:
+            return _no_credits(exc)
+        return Response({"job_id": str(job.id)}, status=status.HTTP_202_ACCEPTED)
 
 
 class ReportClaimView(APIView):

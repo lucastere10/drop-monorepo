@@ -121,12 +121,11 @@ _CAVEATS = {
 }
 
 
-def _unit(fact: dict) -> dict:
+def unit_of(fact: dict) -> str:
     """ "10" says little without "dias", and the mark only brings the number."""
     if fact["format"] not in ("integer", "decimal"):
-        return {}
-    unit = next((words.UNITS[t] for t in words.tokens(fact["label"]) if t in words.UNITS), None)
-    return {"unidade": unit} if unit else {}
+        return ""
+    return next((words.UNITS[t] for t in words.tokens(fact["label"]) if t in words.UNITS), "")
 
 
 def describe(alias: str, finding: dict) -> dict:
@@ -142,7 +141,7 @@ def describe(alias: str, finding: dict) -> dict:
                 "marca": f"{{{{{alias}.{fact['id']}}}}}",
                 "o_que_e": fact["label"],
                 "valor": show(fact["value"], fact["format"]),
-                **_unit(fact),
+                **({"unidade": unit} if (unit := unit_of(fact)) else {}),
             }
             for fact in finding["facts"]
         ],

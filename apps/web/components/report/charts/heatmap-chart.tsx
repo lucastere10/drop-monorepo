@@ -1,7 +1,7 @@
 import type { FindingChart } from "@/lib/contracts"
 
 import { AxisText, type Drawing } from "./chart-frame"
-import { formatValue, inline } from "./format"
+import { formatShort, formatValue, inline } from "./format"
 import { shorten, textWidth } from "./scale"
 
 const GAP = 2
@@ -17,7 +17,8 @@ export function drawHeatmap(chart: FindingChart, width: number): Drawing {
       row: rows.indexOf(String(cell.y)),
     }))
     .sort((a, b) => a.row - b.row || a.col - b.col)
-  const most = Math.max(...cells.map((cell) => cell.value), 1)
+  const format = chart.cell?.format ?? "percent"
+  const most = Math.max(...cells.map((cell) => Math.abs(cell.value))) || 1
 
   const left =
     Math.min(Math.max(...rows.map((row) => textWidth(row))), width * 0.34) + 10
@@ -32,7 +33,9 @@ export function drawHeatmap(chart: FindingChart, width: number): Drawing {
     height: Math.round(top + rows.length * cellHeight),
     snap: "point",
     columns: cols.length,
-    caption: `Percentual em cada ${inline(chart.y.label)}, por ${inline(chart.x.label)}`,
+    caption: chart.cell
+      ? `${chart.cell.label}, por ${inline(chart.y.label)} e ${inline(chart.x.label)}`
+      : `Percentual em cada ${inline(chart.y.label)}, por ${inline(chart.x.label)}`,
     legend: roomy ? undefined : (
       <span className="flex items-center gap-2">
         menos
@@ -47,8 +50,8 @@ export function drawHeatmap(chart: FindingChart, width: number): Drawing {
       title: `${cell.y}, ${cell.x}`,
       rows: [
         {
-          label: `em ${cell.y}`,
-          value: formatValue(cell.value, "percent"),
+          label: chart.cell ? inline(chart.cell.label) : `em ${cell.y}`,
+          value: formatValue(cell.value, format),
         },
       ],
     })),
@@ -93,7 +96,7 @@ export function drawHeatmap(chart: FindingChart, width: number): Drawing {
                 // Dark enough for the number on it to reach a contrast of 4.5.
                 cell.highlight
                   ? "color-mix(in oklab, var(--accent-mark) 80%, var(--ink))"
-                  : `color-mix(in oklab, var(--ink) ${(3 + (37 * cell.value) / most).toFixed(1)}%, var(--surface))`
+                  : `color-mix(in oklab, var(--ink) ${(3 + (37 * Math.abs(cell.value)) / most).toFixed(1)}%, var(--surface))`
               }
               stroke={index === active ? "var(--ink)" : "none"}
               strokeWidth={2}
@@ -109,9 +112,9 @@ export function drawHeatmap(chart: FindingChart, width: number): Drawing {
                     : "fill-(--ink) text-xs tabular-nums"
                 }
               >
-                {formatValue(
+                {formatShort(
                   cellWidth < 52 ? Math.round(cell.value) : cell.value,
-                  "percent"
+                  format
                 )}
               </text>
             )}

@@ -72,7 +72,9 @@ function tableOf(chart: FindingChartData): ChartTable {
   const extra: Partial<Record<ChartType, [string, typeof y.format]>> = {
     strip: ["Registros", "integer"],
     scatter: ["Registros", "integer"],
-    heatmap: ["Percentual", "percent"],
+    heatmap: chart.cell
+      ? [chart.cell.label, chart.cell.format]
+      : ["Percentual", "percent"],
     pareto: ["Acumulado", "percent"],
     dumbbell: ["Depois", y.format],
     interval: ["Registros", "integer"],

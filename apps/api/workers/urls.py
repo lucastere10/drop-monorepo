@@ -23,6 +23,10 @@ class _Report(InternalWorkerView):
     job_type = "ai_report"
 
 
+class _ReportChat(InternalWorkerView):
+    job_type = "ai_report_chat"
+
+
 class _CronRenew(InternalWorkerView):
     job_type = "cron_renew_credits"
 
@@ -37,6 +41,7 @@ urlpatterns = [
     path("ai_chat/", _Chat.as_view()),
     path("ai_charts/", _Charts.as_view()),
     path("ai_report/", _Report.as_view()),
+    path("ai_report_chat/", _ReportChat.as_view()),
     path("cron_renew_credits/", _CronRenew.as_view()),
     path("cron_cleanup_uploads/", _CronCleanup.as_view()),
 ]

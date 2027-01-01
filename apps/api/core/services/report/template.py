@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections import Counter
 
 from core.services.findings import words
+from core.services.report.facts import unit_of
 
 NOTHING = {
     "headline": "Nenhum padrão forte apareceu nestes dados",
@@ -39,7 +40,8 @@ def block(finding: dict) -> tuple[str, str]:
     x, y = (_name(finding, side) for side in "xy")
 
     def f(id: str) -> str:
-        return f"{{{{{finding['id']}#{id}}}}}"
+        unit = unit_of(facts[id]) if id in facts else ""
+        return f"{{{{{finding['id']}#{id}}}}}{unit and ' ' + unit}"
 
     kind = finding["kind"]
     if kind == "threshold":

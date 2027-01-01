@@ -83,6 +83,8 @@ export type FindingChart = {
   type: ChartType
   x: ChartAxis
   y: ChartAxis
+  /** heatmap: what the value of a cell is. Percent when absent. */
+  cell?: ChartAxis
   /**
    * `value`: rows (strip, scatter, interval), cell (heatmap), running share (pareto), after
    * (dumbbell). `low` and `high`: where the middle half of the rows is (interval).
