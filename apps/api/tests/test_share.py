@@ -117,3 +117,29 @@ def test_expired_public_share_is_404(setup_tier, monkeypatch):
 
     resp = APIClient().get(f"/api/share/{analysis.share_token}/")
     assert resp.status_code == 404
+
+
+def test_visitors_never_receive_values_from_the_file(auth_client):
+    rows = "".join(f"Pessoa Secreta {i},{i}\n" for i in range(60))
+    f = SimpleUploadedFile("people.csv", f"name,value\n{rows}".encode(), content_type="text/csv")
+    created = auth_client.post("/api/analyses/", {"file": f}, format="multipart")
+    assert created.status_code == 201
+    analysis_id = created.json()["id"]
+    assert Analysis.objects.get(pk=analysis_id).summary["sample_rows"]
+
+    published = auth_client.patch(
+        f"/api/analyses/{analysis_id}/", {"is_public": True}, format="json"
+    ).json()
+
+    visitor = APIClient()
+    shared = visitor.get(f"/api/share/{published['share_token']}/")
+    by_id = visitor.get(f"/api/analyses/{analysis_id}/")
+    for resp in (shared, by_id):
+        assert resp.status_code == 200
+        assert "summary" not in resp.json()
+        assert "share_token" not in resp.json()
+        assert "Pessoa Secreta" not in resp.content.decode()
+
+    owner = auth_client.get(f"/api/analyses/{analysis_id}/").json()
+    assert owner["summary"]["schema"]
+    assert "sample_rows" not in owner["summary"]
