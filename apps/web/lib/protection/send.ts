@@ -4,6 +4,8 @@ import { ProtectionError } from "./errors"
 
 export type StoredUpload = {
   id: string
+  /** Its report, which is already being written. */
+  report_id: string
   expires_at: string
   tables: { id: string; n_rows: number; n_cols: number }[]
 }

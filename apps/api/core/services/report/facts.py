@@ -82,6 +82,16 @@ def fill(text: str, findings: list[dict]) -> str:
     return MARK.sub(value, text)
 
 
+def needed(content: dict, findings: list[dict]) -> list[dict]:
+    """What a report has to carry: the findings of its blocks, and any other a text cites."""
+    texts = [content["headline"], content["summary"], *content["next_steps"]]
+    for block in content["blocks"]:
+        texts += [block["title"], block["text"]]
+    used = {m[1] for text in texts for m in MARK.finditer(text)}
+    used |= {block["finding_id"] for block in content["blocks"]}
+    return [f for f in findings if f["id"] in used]
+
+
 def prepare(finding: dict) -> dict:
     """A column called `vendas_2025` has a digit, and a text may only have digits in a fact."""
     labels = {side: finding["chart"][side]["label"] for side in "xy"}
@@ -111,6 +121,14 @@ _CAVEATS = {
 }
 
 
+def _unit(fact: dict) -> dict:
+    """ "10" says little without "dias", and the mark only brings the number."""
+    if fact["format"] not in ("integer", "decimal"):
+        return {}
+    unit = next((words.UNITS[t] for t in words.tokens(fact["label"]) if t in words.UNITS), None)
+    return {"unidade": unit} if unit else {}
+
+
 def describe(alias: str, finding: dict) -> dict:
     """A finding as the AI reads it."""
     out = {
@@ -124,6 +142,7 @@ def describe(alias: str, finding: dict) -> dict:
                 "marca": f"{{{{{alias}.{fact['id']}}}}}",
                 "o_que_e": fact["label"],
                 "valor": show(fact["value"], fact["format"]),
+                **_unit(fact),
             }
             for fact in finding["facts"]
         ],

@@ -259,3 +259,15 @@ test("the map to the original values is not sent", async () => {
   expect(sent).not.toMatch(/Rui|Ana|originals/)
   expect(Object.keys(manifest)).toEqual(["version", "tables"])
 })
+
+test("a person named in the file name keeps the name typed in the cells", async () => {
+  const csv = "cliente,valor\nAna Lima,10\nBruno Alves,20\n"
+  const { manifest, originals } = await protect(
+    [new File([csv], "vendas da Ana Lima.csv")],
+    () => {}
+  )
+  const token = [...originals].find(([, original]) => original === "Ana Lima")?.[0]
+  expect(token).toMatch(/^Pessoa \d{4}$/)
+  expect(manifest.tables[0].source.file_name).toContain(token)
+  expect([...originals.values()].sort()).toEqual(["Ana Lima", "Bruno Alves"])
+})

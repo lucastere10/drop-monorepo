@@ -40,7 +40,7 @@
       }
     },
     "next_steps": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/text" } },
-    "findings": { "type": "array", "items": { "$ref": "finding.schema.json" }, "description": "The ones used by the blocks" }
+    "findings": { "type": "array", "items": { "$ref": "finding.schema.json" }, "description": "The ones of the blocks, and any other that a text cites" }
   },
   "$defs": {
     "text": {

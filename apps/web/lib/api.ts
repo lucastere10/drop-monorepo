@@ -1,4 +1,7 @@
 import { cookies, headers as requestHeaders } from "next/headers"
+import { NextResponse } from "next/server"
+
+import { setAuthCookies } from "@/lib/auth-cookies"
 
 export const ACCESS_COOKIE = "drop_access"
 export const REFRESH_COOKIE = "drop_refresh"
@@ -54,6 +57,12 @@ function refreshTokens(refresh: string): Promise<Refreshed> {
   return started
 }
 
+const unavailable = () =>
+  Response.json(
+    { code: "unavailable", message: "O servidor do Drop não está respondendo. Tente de novo." },
+    { status: 503 }
+  )
+
 export async function apiFetchWithAuth(path: string, init: RequestInit = {}) {
   const jar = await cookies()
   const token = jar.get(ACCESS_COOKIE)?.value
@@ -61,14 +70,19 @@ export async function apiFetchWithAuth(path: string, init: RequestInit = {}) {
   // Shows the site and API logs of one request together in Cloud Logging.
   const trace = (await requestHeaders()).get("x-cloud-trace-context")
 
-  const doFetch = (access?: string) => {
+  const doFetch = async (access?: string) => {
     const headers = new Headers(init.headers)
     if (trace) headers.set("X-Cloud-Trace-Context", trace)
     if (access) headers.set("Authorization", `Bearer ${access}`)
     if (!headers.has("Content-Type") && !(init.body instanceof FormData)) {
       headers.set("Content-Type", "application/json")
     }
-    return fetch(`${apiBaseUrl()}${path}`, { ...init, headers, cache: "no-store" })
+    try {
+      return await fetch(`${apiBaseUrl()}${path}`, { ...init, headers, cache: "no-store" })
+    } catch (error) {
+      console.error(`API unreachable: ${path}`, error)
+      return unavailable()
+    }
   }
 
   // The access cookie expires together with its token: go straight to the refresh.
@@ -80,8 +94,7 @@ export async function apiFetchWithAuth(path: string, init: RequestInit = {}) {
   const tokens = await refreshTokens(refresh as string)
   if (tokens === "unavailable") {
     // Not a 401: the session may still be good, so it must not be cleared.
-    const body = { code: "unavailable", message: "Serviço indisponível. Tente de novo." }
-    return { resp: Response.json(body, { status: 503 }), newAccess: null, newRefresh: null }
+    return { resp: unavailable(), newAccess: null, newRefresh: null }
   }
   if (tokens === "rejected") {
     return { resp: resp ?? (await doFetch()), newAccess: null, newRefresh: null }
@@ -91,4 +104,19 @@ export async function apiFetchWithAuth(path: string, init: RequestInit = {}) {
     newAccess: tokens.access,
     newRefresh: tokens.refresh,
   }
+}
+
+/** Answers a browser request with what the API says, and keeps a renewed session. */
+export async function proxyApi(path: string, init?: RequestInit) {
+  const { resp, newAccess, newRefresh } = await apiFetchWithAuth(path, init)
+  // These cannot carry a body.
+  const empty = [204, 205, 304].includes(resp.status)
+  const out = new NextResponse(empty ? null : await resp.text(), {
+    status: resp.status,
+    headers: empty
+      ? undefined
+      : { "Content-Type": resp.headers.get("Content-Type") || "application/json" },
+  })
+  if (newAccess && newRefresh) setAuthCookies(out, newAccess, newRefresh)
+  return out
 }

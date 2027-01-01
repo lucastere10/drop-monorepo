@@ -2,13 +2,14 @@
 
 import { useEffect } from "react"
 
+import type { Sample } from "@/lib/samples"
 import { cn } from "@/lib/utils"
 
 type SampleDialogProps = {
   open: boolean
   onClose: () => void
-  samples: { id: string; title: string; file: string; filename: string }[]
-  onSelect: (sample: { id: string; title: string; file: string; filename: string }) => void
+  samples: Sample[]
+  onSelect: (sample: Sample) => void
   disabled?: boolean
 }
 
@@ -63,7 +64,7 @@ export function SampleDialog({ open, onClose, samples, onSelect, disabled }: Sam
                 className="flex w-full items-center justify-between px-5 py-4 text-left text-sm transition-colors hover:bg-muted/40 disabled:opacity-50"
               >
                 <span>{s.title}</span>
-                <span className="font-mono text-xs text-muted-foreground">abrir →</span>
+                <span className="font-mono text-xs text-muted-foreground">{s.about}</span>
               </button>
             </li>
           ))}

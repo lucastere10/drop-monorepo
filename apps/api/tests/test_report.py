@@ -323,6 +323,22 @@ def test_moves_and_removes_blocks_and_undoes(vaga_lume):
     assert client.post(f"{url}undo/").status_code == 400
 
 
+def test_a_summary_keeps_its_numbers_when_their_block_leaves(db, ai, monkeypatch):
+    other = finding(id="threshold:a>b")
+    monkeypatch.setattr(
+        "core.services.findings.analyze",
+        lambda *a: type("A", (), {"findings": [finding(), other], "quality": [], "tests": 1})(),
+    )
+    second = {"achado": "F2", "titulo": "Outro", "texto": "Outro texto."}
+    ai.answers = [{**GOOD, "blocos": [*GOOD["blocos"], second]}]
+    client = APIClient()
+    report = make(client)
+    url = f"/api/reports/{report.id}/"
+    content = client.patch(url, {"blocks": ["b2"]}, format="json").json()["content"]
+    follows_contract("report", content)
+    assert "{{" not in fill(content["summary"], content["findings"])
+
+
 def test_the_link_shows_only_the_report(vaga_lume):
     client, report = vaga_lume
     url = f"/api/reports/{report.id}/"

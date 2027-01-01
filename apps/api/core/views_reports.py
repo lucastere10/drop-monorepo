@@ -34,31 +34,31 @@ def find_report(request, pk) -> Report | None:
     return report
 
 
-def _progress(report: Report) -> tuple[str, str]:
+def _progress(report: Report) -> dict:
     """ready, writing or failed, and what to say about it."""
     if report.content:
-        return "ready", ""
+        return {"status": "ready", "step": "", "error": ""}
     job = Job.objects.filter(pk=report.job_id).first()
     if job is not None and is_stale(job):
         fail_stale_job(job)
         job.refresh_from_db()
     if job is None or job.status == Job.Status.FAILED:
-        return "failed", (job.error if job else "") or "Não consegui escrever o relatório."
-    return "writing", ""
+        error = (job.error if job else "") or "Não consegui escrever o relatório."
+        return {"status": "failed", "step": "", "error": error}
+    return {"status": "writing", "step": job.result.get("step", "waiting"), "error": ""}
 
 
 def write_report(report: Report) -> dict:
-    state, error = _progress(report)
     return {
         "id": str(report.id),
-        "status": state,
-        "error": error,
+        **_progress(report),
         "title": report.title,
         "source": report.source,
         "content": report.content or None,
         "written_by_ai": report.written_by_ai,
         "can_undo": report.versions.exists(),
         "has_data": report.has_data,
+        "data_expires_at": report.upload.expires_at if report.has_data else None,
         "is_anonymous": report.user_id is None,
         "is_public": report.is_public,
         "share_token": report.share_token if report.is_public else "",

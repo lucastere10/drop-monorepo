@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 
-import { apiFetchWithAuth } from "@/lib/api"
-import { setAuthCookies } from "@/lib/auth-cookies"
+import { proxyApi } from "@/lib/api"
 
 /** Receives tables already masked by `lib/protection`. The API checks them again. */
 export async function POST(request: Request) {
@@ -15,22 +14,5 @@ export async function POST(request: Request) {
       { status: 400 }
     )
   }
-  const { resp, newAccess, newRefresh } = await apiFetchWithAuth(
-    "/api/uploads/",
-    {
-      method: "POST",
-      body: form,
-    }
-  )
-  const text = await resp.text()
-  const out = new NextResponse(text, {
-    status: resp.status,
-    headers: {
-      "Content-Type": resp.headers.get("Content-Type") || "application/json",
-    },
-  })
-  if (newAccess && newRefresh) {
-    setAuthCookies(out, newAccess, newRefresh)
-  }
-  return out
+  return proxyApi("/api/uploads/", { method: "POST", body: form })
 }

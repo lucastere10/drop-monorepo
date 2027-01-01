@@ -1,6 +1,6 @@
 # Drop
 
-Envie um arquivo tabular (CSV, Excel, JSON). O Drop perfila os dados, gera um resumo e deixa conversar em português — insights e gráficos com créditos.
+Solte suas planilhas. O Drop mascara os dados pessoais no navegador, cruza as tabelas e entrega um relatório com os achados que importam, cada um com o gráfico certo, em PDF ou link.
 
 Monorepo: API Django (`apps/api`) + web Next.js (`apps/web`).
 
@@ -58,17 +58,11 @@ Web (em `apps/web`): `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 
 ### Manual (fluxo feliz)
 
-1. Abra http://localhost:3000 e faça upload de um CSV (ou um sample da landing).
-2. A análise anônima mostra o resumo. Chat / insights / gráficos IA pedem login.
-3. Em `/login`, peça o magic link. O email **não** sai: o atalho `dev_verify_url` aparece na tela e o link também no log da API.
-4. Com as keys de LLM no `.env`, gere overview, uma pergunta no chat e um insight.
+1. Abra http://localhost:3000 e escolha **Testar com um exemplo → Loja de luminárias Vaga-lume**.
+2. Veja a proteção, e em menos de um minuto o relatório. Mova um bloco, desfaça, compartilhe e salve em PDF. Com as keys de LLM no `.env`, a IA escreve; sem elas, o texto é automático.
+3. Em `/login`, peça o magic link. O email **não** sai: o atalho `dev_verify_url` aparece na tela e o link também no log da API. O relatório feito sem conta passa a ser seu quando você o abre de novo.
 
 Para parar o Postgres: `make down`.
-
-### O que ainda está desligado
-
-- **Proteção na página inicial:** a promessa sobre os nomes só aparece com `PROTECTION_READY` (`apps/web/lib/features.ts`), porque hoje o envio ainda manda o arquivo original. Para ver antes, rode `pnpm dev` com `NEXT_PUBLIC_PROTECTION_READY=true`.
-- **Relatório novo:** http://localhost:3000/exemplo mostra o layout com dados fictícios, sem a API.
 
 ## Produção
 
@@ -97,6 +91,16 @@ Cloud Run (`drop-web` e `drop-api`), Neon, Cloud Tasks (IA) e Cloud Scheduler (l
 `apps/web/lib/protection` lê e mascara os arquivos no navegador, e só o resultado vai para `POST /api/uploads/`. A API confere de novo e recusa o envio se ainda achar CPF, CNPJ ou e-mail. As regras dos dois lados precisam mudar juntas (`patterns.ts` e `core/services/personal_data.py`).
 
 As tabelas são apagadas pela limpeza do Cloud Scheduler: depois de 24 horas para quem não tem conta e de `PROTECTED_UPLOAD_TTL_DAYS` dias (padrão 7) para quem tem.
+
+## Como nasce um relatório
+
+1. O navegador lê e mascara os arquivos (`apps/web/lib/protection`) e guarda os nomes reais nele mesmo (`lib/originals.ts`).
+2. `POST /api/uploads/` recebe só as tabelas mascaradas e já cria o relatório.
+3. O motor cruza as colunas e descarta coincidências (`core/services/findings`).
+4. A IA escolhe de 3 a 5 achados e escreve (`core/services/report/compose.py`). Ela nunca digita um número: usa uma marca, e o código põe o valor. Texto com número digitado, marca desconhecida ou frase no sentido errado volta para ela corrigir (`check.py`). Se a IA não responder, sai um texto automático e os créditos voltam.
+5. A página `/relatorios/<id>` mostra, edita, compartilha e imprime.
+
+As tabelas mascaradas são apagadas no prazo; o relatório de quem tem conta fica.
 
 ## Makefile
 

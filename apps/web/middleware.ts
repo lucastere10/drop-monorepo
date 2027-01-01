@@ -8,7 +8,7 @@ function isPublicPath(pathname: string) {
   if (PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return true
   }
-  if (/^\/analyses\/[^/]+$/.test(pathname)) return true
+  if (/^\/(analyses|relatorios)\/[^/]+$/.test(pathname)) return true
   return false
 }
 

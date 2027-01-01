@@ -9,7 +9,7 @@ from django.db import transaction
 
 from accounts.services.credits import refund
 from core.models import ProtectedUpload, Report, ReportVersion
-from core.services.report.facts import fill
+from core.services.report.facts import fill, needed
 from workers.models import Job
 
 logger = logging.getLogger(__name__)
@@ -72,7 +72,9 @@ def generate(job: Job) -> dict:
     upload = report.upload
     if upload is None:
         raise ValueError("Os dados deste relatório já foram apagados. Envie os arquivos de novo.")
+    _tell(job, "crossing")
     analysis = analyze(load_protected_tables(upload), upload.manifest)
+    _tell(job, "writing")
     tables = [{"nome": t["id"], "linhas": t["n_rows"]} for t in upload.manifest["tables"]]
     composed = compose(get_llm_client(), analysis.findings, analysis.quality, tables)
 
@@ -98,6 +100,12 @@ def generate(job: Job) -> dict:
         },
     )
     return {"report_id": str(report.id), "by_ai": composed.by_ai}
+
+
+def _tell(job: Job, step: str) -> None:
+    """The page shows it while the person waits."""
+    job.result = {"step": step}
+    job.save(update_fields=["result", "updated_at"])
 
 
 def _give_back(job: Job) -> None:
@@ -138,8 +146,7 @@ def save_content(report: Report, content: dict) -> None:
     ReportVersion.objects.create(report=report, content=report.content)
     old = report.versions.order_by("-id").values_list("id", flat=True)[MAX_VERSIONS:]
     ReportVersion.objects.filter(id__in=list(old)).delete()
-    used = {b["finding_id"] for b in content["blocks"]}
-    content["findings"] = [f for f in content["findings"] if f["id"] in used]
+    content = {**content, "findings": needed(content, content["findings"])}
     report.content = content
     report.title = title_of(content)
     report.save(update_fields=["content", "title", "updated_at"])

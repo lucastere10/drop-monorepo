@@ -2,10 +2,10 @@
 
 import {
   Database,
-  LayoutDashboard,
+  FileUp,
   PanelLeftClose,
   PanelLeftOpen,
-  ScanSearch,
+  FileText,
   Shield,
   X,
 } from "lucide-react"
@@ -20,8 +20,8 @@ import { useSidebarPrefs } from "@/hooks/use-sidebar-prefs"
 import { cn } from "@/lib/utils"
 
 const NAV = [
-  { href: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
-  { href: "/analyses", label: "Análises", Icon: ScanSearch },
+  { href: "/dashboard", label: "Novo", Icon: FileUp },
+  { href: "/analyses", label: "Relatórios", Icon: FileText },
   { href: "/datasets", label: "Datasets", Icon: Database },
   { href: "/admin", label: "Admin", Icon: Shield, staffOnly: true },
 ]

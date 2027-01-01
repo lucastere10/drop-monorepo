@@ -34,7 +34,7 @@ O relatório é lido na tela e em papel A4.
 
 ## Capabilities and Constraints
 
-- **Hoje o envio ainda manda o arquivo original.** Tudo que promete proteção fica atrás de `PROTECTION_READY` (`apps/web/lib/features.ts`), desligada até a máscara real entrar.
+- **O envio só manda dados mascarados.** Os nomes reais ficam no IndexedDB do navegador de quem enviou, e voltam só para a tela e o PDF dessa pessoa.
 - O código calcula todos os números. A IA escolhe os achados e escreve o texto, mas não digita números.
 - Dizer **"os nomes que o Drop reconhece"**, nunca "os nomes" ou "todos os nomes": a máscara ainda deixa passar alguns, como um primeiro nome raro em uma coluna de título desconhecido.
 - Dizer **"mascarado"**, nunca "anonimizado": dá para recuperar os nomes, então a LGPD ainda trata os dados como pessoais.

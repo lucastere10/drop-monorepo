@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 
 from core.services.report import check, template
-from core.services.report.facts import Aliases, describe, prepare
+from core.services.report.facts import Aliases, describe, needed, prepare
 
 logger = logging.getLogger(__name__)
 
@@ -32,12 +32,14 @@ ESCREVA
 - Nunca digite um número, em algarismos ou por extenso (dois, dez, metade, dobro). Copie a marca \
 do fato, como {{F1.cut}}: o programa troca a marca pelo valor já formatado, com R$, % ou data.
 - Use só as marcas da lista, e leia "o_que_e" e "valor" para que a frase faça sentido com o valor \
-no lugar.
+no lugar. Quando o fato tiver "unidade", escreva-a depois da marca: {{F1.cut}} dias.
 - O título de cada bloco diz a conclusão, não o assunto. O texto tem uma ou duas frases curtas.
 - Nunca afirme que uma coisa causa outra. Diga o que acontece junto.
 - Use palavras comuns. Nada de nome técnico de coluna, como dias_entrega, nem termos de estatística.
 - Códigos como "Pessoa 0012" são pessoas com o nome protegido. Use-os só pela marca do fato.
-- "manchete": a conclusão principal, até 80 caracteres, sem marcas.
+- "manchete": o achado mais importante, dito de forma concreta, até 80 caracteres, sem marcas. Bom: \
+"Entregas lentas vêm com notas bem menores". Ruim: "Dados mostram oportunidades na operação". Não \
+tente resumir todos os achados nela.
 - "resumo": até duas frases.
 - "proximos_passos": de 1 a 3 ações concretas que os achados sugerem, sem marcas.
 
@@ -222,8 +224,7 @@ def _content(
     findings: list[dict],
     quality: list[dict],
 ) -> dict:
-    used = {finding["id"] for finding, _, _ in blocks}
-    return {
+    content = {
         "version": 1,
         "headline": headline,
         "summary": summary,
@@ -233,5 +234,5 @@ def _content(
         ],
         "quality": quality,
         "next_steps": steps,
-        "findings": [f for f in findings if f["id"] in used],
     }
+    return {**content, "findings": needed(content, findings)}

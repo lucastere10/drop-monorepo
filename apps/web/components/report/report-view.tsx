@@ -19,12 +19,15 @@ const CHART_NAMES: Record<ChartType, string> = {
   pareto: "barras com acumulado",
   dumbbell: "antes e depois",
   interval: "média de cada grupo",
+  bar: "barras",
 }
 
 type ReportViewProps = {
   readonly report: Report
   /** Draws the chart of a finding. Without it, the report keeps the place of each chart. */
   readonly renderChart?: (finding: Finding) => ReactNode
+  /** Controls of one block. They do not print. */
+  readonly blockActions?: (blockId: string, index: number) => ReactNode
   /** One line under the summary: where the data comes from. */
   readonly source?: string
   readonly className?: string
@@ -34,7 +37,13 @@ type ReportViewProps = {
  * The report, for the screen and for paper. The column is 672px wide, the same as an A4 page with
  * 16mm margins, so charts and line breaks are the same in the PDF.
  */
-export function ReportView({ report, renderChart, source, className }: ReportViewProps) {
+export function ReportView({
+  report,
+  renderChart,
+  blockActions,
+  source,
+  className,
+}: ReportViewProps) {
   const { blocks, findings, quality, next_steps: nextSteps } = report
   const text = (value: string) => <FilledText text={value} findings={findings} />
 
@@ -57,7 +66,13 @@ export function ReportView({ report, renderChart, source, className }: ReportVie
       {blocks.map((block, i) => {
         const finding = findings.find((f) => f.id === block.finding_id)
         return (
-          <Section key={block.id} order={i + 1} title={text(block.title)}>
+          <Section
+            key={block.id}
+            id={block.id}
+            order={i + 1}
+            title={text(block.title)}
+            actions={blockActions?.(block.id, i)}
+          >
             <p className="mt-2 max-w-[65ch] text-pretty leading-relaxed">{text(block.text)}</p>
             {finding ? (
               <figure className="mt-6">
@@ -68,6 +83,7 @@ export function ReportView({ report, renderChart, source, className }: ReportVie
                   ))}
                   <p className="font-mono text-[11px]">
                     Base: {formatCount(finding.n)} {finding.n === 1 ? "linha" : "linhas"}
+                    {finding.scope ? ` · só ${finding.scope.label}: ${finding.scope.value}` : null}
                   </p>
                 </figcaption>
               </figure>
@@ -82,14 +98,9 @@ export function ReportView({ report, renderChart, source, className }: ReportVie
             {quality.map((issue) => (
               <li
                 key={`${issue.code}:${issue.columns.join()}`}
-                className="flex break-inside-avoid items-baseline justify-between gap-6 py-3 print:py-1.5"
+                className="flex break-inside-avoid items-baseline justify-between gap-6 py-3 print:py-1"
               >
-                <div className="min-w-0">
-                  <p className="text-sm">{issue.message}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-muted-foreground wrap-anywhere">
-                    {issue.columns.join(", ")}
-                  </p>
-                </div>
+                <p className="min-w-0 text-sm">{issue.message}</p>
                 <p className="shrink-0 font-mono text-xs tabular-nums">
                   {formatCount(issue.count)}{" "}
                   <span className="text-muted-foreground">de {formatCount(issue.total)}</span>
@@ -104,7 +115,7 @@ export function ReportView({ report, renderChart, source, className }: ReportVie
         <Section order={blocks.length + 2} title="Próximos passos">
           <ul className="mt-3 divide-y divide-border">
             {nextSteps.map((step) => (
-              <li key={step} className="py-3 print:py-1.5 print:text-sm">
+              <li key={step} className="py-3 print:py-1 print:text-sm">
                 {text(step)}
               </li>
             ))}
@@ -116,27 +127,37 @@ export function ReportView({ report, renderChart, source, className }: ReportVie
 }
 
 function Section({
+  id,
   order,
   title,
+  actions,
   canSplit = false,
   children,
 }: {
+  id?: string
   order: number
   title: ReactNode
+  actions?: ReactNode
   /** A long list may go on in the next page. Everything else stays in one piece. */
   canSplit?: boolean
   children: ReactNode
 }) {
   return (
     <section
+      id={id}
       className={cn(
-        "report-section relative mt-12 pt-8 print:mt-6 print:pt-5",
+        "report-section group/section relative mt-12 scroll-mt-4 pt-8 print:mt-4 print:pt-4",
         !canSplit && "break-inside-avoid"
       )}
-      style={{ "--order": order } as CSSProperties}
+      style={{ "--order": order, viewTransitionName: id && `block-${id}` } as CSSProperties}
     >
       <div className="report-enter">
-        <h2 className="break-after-avoid text-balance text-xl font-semibold leading-snug">{title}</h2>
+        <div className="flex items-start justify-between gap-4">
+          <h2 className="break-after-avoid text-balance text-xl font-semibold leading-snug">
+            {title}
+          </h2>
+          {actions ? <div className="-mt-1 shrink-0 print:hidden">{actions}</div> : null}
+        </div>
         {children}
       </div>
     </section>

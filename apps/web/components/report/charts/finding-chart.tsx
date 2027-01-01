@@ -7,6 +7,7 @@ import type {
   FindingChart as FindingChartData,
 } from "@/lib/contracts"
 
+import { drawBars } from "./bar-chart"
 import { ChartFrame, type ChartTable, type Drawing } from "./chart-frame"
 import { drawDumbbell } from "./dumbbell-chart"
 import { formatDate, formatValue, inline, isMonthly } from "./format"
@@ -27,6 +28,7 @@ const DRAW: Record<
   pareto: drawPareto,
   dumbbell: drawDumbbell,
   interval: drawInterval,
+  bar: drawBars,
 }
 
 const NAMES: Record<ChartType, string> = {
@@ -37,6 +39,7 @@ const NAMES: Record<ChartType, string> = {
   pareto: "Barras em ordem, com o acumulado",
   dumbbell: "Antes e depois",
   interval: "Média e faixa de cada grupo",
+  bar: "Barras",
 }
 
 /** The drawing of one finding. The title and the text belong to whoever shows it. */

@@ -75,13 +75,13 @@ export function maskLabels(
       .length > 1
   return labels.map((label) => {
     const found = findPersonalData(label) ?? known.find(label)
-    if (found) return tokens.for(found.kind, found.key, label)
+    if (found) return tokens.forLabel(found.kind, found.key, label)
     const start = starts(label)
     const count = words(label).length
     const isPerson = start >= 0 && (count > start + 1 || onePerPerson)
     if (!isPerson) return label
     const person = words(label).slice(start).join(" ")
-    const token = tokens.for("name", person, label)
+    const token = tokens.forLabel("name", person, label)
     return [...words(label).slice(0, start), token].join(" ")
   })
 }
