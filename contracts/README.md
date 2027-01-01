@@ -30,6 +30,8 @@ example and the types together. `apps/api/tests/test_contracts.py` checks the ex
 - `strength` goes from 0 to 1 and ranks findings of different kinds. `p_value` is already
   corrected for the number of tests.
 - `chart.type` follows from `kind`. `chart.data` is ready to draw: components do no math.
+- A `group_difference` shows more than the means: `low` and `high` hold the middle half of each
+  group, so the reader sees how much the groups overlap.
 
 **report**
 

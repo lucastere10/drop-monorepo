@@ -1,4 +1,5 @@
-"""Findings about two columns: a turning point, a relation, or two groups that go together."""
+"""Findings about two columns: a turning point, a relation, two groups that go together, or a
+measure that differs between groups."""
 
 from __future__ import annotations
 
@@ -37,7 +38,14 @@ def _pairs(search: Search, columns: list[Column]) -> Iterator[tuple[str, Column,
 
 def _units(search: Search, base: str, a: Column, b: Column, use: np.ndarray):
     """What to shuffle on each side: the rows of the linked table that owns the column."""
-    far = [None if c.table == base else search.data.rows(base, c)[use] for c in (a, b)]
+    data, far = search.data, []
+    for c in (a, b):
+        home, path = c.table, data.routes[base][c.table][0]
+        # Each supplier has its own name, so there is nothing to shuffle among suppliers. What
+        # could have been otherwise is which supplier each product has.
+        if path and c.role != "measure" and len(data.levels[c.key]) >= 0.9 * data.size(home):
+            home = path[-1].child
+        far.append(None if home == base else data.routes[base][home][1][use])
     if all(units is None for units in far):
         far[1] = np.flatnonzero(use)
     return far
@@ -83,7 +91,7 @@ def _directions(a: Column, b: Column) -> list[tuple[Column, Column]]:
     return [(a, b), (b, a)]
 
 
-def _bins(x: np.ndarray) -> tuple[np.ndarray, int]:
+def in_bins(x: np.ndarray) -> tuple[np.ndarray, int]:
     edges = np.unique(x)
     if len(edges) > MAX_BINS:
         edges = np.unique(np.quantile(x, np.linspace(0, 1, MAX_BINS + 1)[1:], method="lower"))
@@ -96,7 +104,7 @@ def _smallest(n: int) -> int:
 
 def _turning_point(search: Search, base: str, x: Column, y: Column, use):
     """Share of `y` explained by a single cut of `x`, or 0 when a cut does not tell the story."""
-    bins, size = _bins(search.data.at(base, x)[use])
+    bins, size = in_bins(search.data.at(base, x)[use])
     values = search.data.at(base, y)[use]
     values = values - values.mean()
     sums, counts = np.bincount(bins, values, size), np.bincount(bins, minlength=size)
@@ -112,7 +120,7 @@ def _turning_point(search: Search, base: str, x: Column, y: Column, use):
 def _add_threshold(search: Search, base: str, x: Column, y: Column, use, strength: float) -> None:
     data = search.data
     xs, ys = data.at(base, x)[use], data.at(base, y)[use]
-    bins, size = _bins(xs)
+    bins, size = in_bins(xs)
     units = _units(search, base, x, y, use)
     rng = stats.seeded(f"threshold:{x.id}>{y.id}")
     p = stats.step_chance(bins, ys, *units, size, _smallest(len(ys)), rng)
@@ -302,12 +310,6 @@ def _add_cross(search: Search, base: str, a: Column, b: Column, use, joint: np.n
 
     codes = [data.at(base, c)[use] for c in (a, b)]
     units = _units(search, base, a, b, use)
-    for i, column in enumerate((a, b)):
-        # A name of its own for each linked row: its groups are the rows, nothing to shuffle there.
-        if units[i] is not None and len(data.levels[column.key]) >= 0.9 * data.size(column.table):
-            units[i] = None
-    if all(u is None for u in units):
-        units[1] = np.flatnonzero(use)
     rng = stats.seeded(f"category_cross:{a.id}>{b.id}")
     p = stats.cross_chance(*codes, *joint.shape, *units, rng)
 
@@ -358,7 +360,107 @@ def _add_cross(search: Search, base: str, a: Column, b: Column, use, joint: np.n
     )
 
 
-def _shown(counts: np.ndarray, always: int) -> list[int]:
-    """The most common levels, and the one the finding is about."""
-    order = [int(i) for i in np.argsort(-counts, kind="stable") if counts[i] > 0][:MAX_SHOWN]
-    return order if always in order else [*order[:-1], always]
+def _shown(counts: np.ndarray, *always: int) -> list[int]:
+    """The most common levels, and the ones the finding is about."""
+    order = [int(i) for i in np.argsort(-counts, kind="stable") if counts[i] > 0]
+    first = [i for i in order if i in always]
+    return (first + [i for i in order if i not in always])[:MAX_SHOWN]
+
+
+# --- a measure by group -----------------------------------------------------------------------------
+
+
+def group_measures(search: Search) -> None:
+    data = search.data
+    groups = [c for t in data.tables for c in data.of(t, "group", "place")[:MAX_COLUMNS]]
+    measures = [c for t in data.tables for c in search.measures(t)[:MAX_COLUMNS]]
+    for group in groups:
+        for measure in measures:
+            for base in data.bases((group.table, measure.table)):
+                _add_difference(search, base, group, measure)
+
+
+def _add_difference(search: Search, base: str, group: Column, measure: Column) -> None:
+    data = search.data
+    codes, values = data.at(base, group), data.at(base, measure)
+    use, size = (codes >= 0) & np.isfinite(values), len(data.levels[group.key])
+    counts = np.bincount(codes[use], minlength=size)
+    use &= counts[np.maximum(codes, 0)] >= max(10, 0.01 * use.sum())
+    counts = np.bincount(codes[use], minlength=size)
+    n, levels = int(counts.sum()), np.flatnonzero(counts)
+    if n < MIN_ROWS or len(levels) < 2:
+        return
+    search.tests += 1
+    codes, values = codes[use], values[use]
+    center = values - values.mean()
+    sums = np.bincount(codes, center, size)
+    share = float(stats.share_between(sums, counts, (center**2).sum()))
+    # Many groups explain something by chance. This takes that part out.
+    share = 1 - (1 - share) * (n - 1) / max(n - len(levels), 1)
+    if share < MIN_CORRELATION**2:
+        return
+    rng = stats.seeded(f"group_difference:{group.id}>{measure.id}")
+    p = stats.difference_chance(
+        codes, values, *_units(search, base, group, measure, use), size, rng
+    )
+    # The group furthest from the others, and the one at the other end.
+    means = values.mean() + sums[levels] / counts[levels]
+    rest = values.mean() - sums[levels] / (n - counts[levels])
+    # Two groups are equally far from each other: then it is the last one, as in Não and Sim.
+    distance = np.round(np.abs(means - rest), 9)
+    far = int(np.flatnonzero(distance == distance.max())[-1])
+    top, rest_mean = int(levels[far]), float(rest[far])
+    end = int(means.argmin() if means[far] > rest_mean else means.argmax())
+    other = int(levels[end])
+
+    def draw():
+        names, title = data.levels[group.key], words.inline(measure.label)
+        format = mean_format(measure)
+        facts = [
+            fact("group", group.label, names[top], "text"),
+            fact("mean", f"Média de {title} em {names[top]}", means[far], format),
+            fact("elsewhere", f"Média de {title} no restante", rest_mean, format),
+            fact("other_end", f"{group.label} na outra ponta", names[other], "text"),
+            fact("mean_other_end", f"Média de {title} em {names[other]}", means[end], format),
+            fact("overall", f"Média geral de {title}", values.mean(), format),
+        ]
+        points = []
+        for k in _shown(counts, top, other):
+            low, high = np.quantile(values[codes == k], [0.25, 0.75])
+            points.append(
+                {
+                    "x": names[k],
+                    "y": rounded(values[codes == k].mean(), format),
+                    "low": rounded(low, format),
+                    "high": rounded(high, format),
+                    "value": int(counts[k]),
+                    "highlight": k == top,
+                }
+            )
+        points.sort(key=lambda point: (-point["y"], point["x"]))
+        overall = rounded(values.mean(), format)
+        return facts, {
+            "type": "interval",
+            "x": axis(group.label, "text"),
+            "y": axis(measure.label, format),
+            "data": points,
+            "marks": [
+                {"axis": "y", "at": overall, "label": f"média geral: {with_unit(overall, measure)}"}
+            ],
+        }
+
+    search.found.append(
+        Candidate(
+            "group_difference",
+            base,
+            [group, measure],
+            math.sqrt(share),
+            p,
+            n,
+            draw,
+            subject=group,
+            measure=measure,
+            breadth=size,
+            level=top,
+        )
+    )

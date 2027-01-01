@@ -1329,5 +1329,124 @@
       "marks": []
     },
     "caveats": []
+  },
+  {
+    "version": 1,
+    "id": "group_difference:clientes.regiao>pedidos.dias_entrega",
+    "kind": "group_difference",
+    "columns": [
+      {
+        "table": "clientes",
+        "name": "regiao",
+        "role": "place"
+      },
+      {
+        "table": "pedidos",
+        "name": "dias_entrega",
+        "role": "measure"
+      }
+    ],
+    "strength": 0.66,
+    "p_value": 0.001,
+    "n": 3975,
+    "facts": [
+      {
+        "id": "group",
+        "label": "Região",
+        "value": "Norte",
+        "format": "text"
+      },
+      {
+        "id": "mean",
+        "label": "Dias de entrega na região",
+        "value": 12.03,
+        "format": "decimal"
+      },
+      {
+        "id": "elsewhere",
+        "label": "Nas outras regiões",
+        "value": 6.81,
+        "format": "decimal"
+      },
+      {
+        "id": "other_end",
+        "label": "Região mais rápida",
+        "value": "Sudeste",
+        "format": "text"
+      },
+      {
+        "id": "mean_other_end",
+        "label": "Dias de entrega na mais rápida",
+        "value": 5.05,
+        "format": "decimal"
+      },
+      {
+        "id": "overall",
+        "label": "Dias de entrega em geral",
+        "value": 7.15,
+        "format": "decimal"
+      }
+    ],
+    "chart": {
+      "type": "interval",
+      "x": {
+        "label": "Região",
+        "format": "text"
+      },
+      "y": {
+        "label": "Dias até a entrega",
+        "format": "decimal"
+      },
+      "data": [
+        {
+          "x": "Norte",
+          "y": 12.03,
+          "low": 11,
+          "high": 13,
+          "value": 259,
+          "highlight": true
+        },
+        {
+          "x": "Sul",
+          "y": 9.34,
+          "low": 7,
+          "high": 12,
+          "value": 835,
+          "highlight": false
+        },
+        {
+          "x": "Nordeste",
+          "y": 7.91,
+          "low": 6,
+          "high": 9,
+          "value": 722,
+          "highlight": false
+        },
+        {
+          "x": "Centro-Oeste",
+          "y": 7.1,
+          "low": 5.25,
+          "high": 9,
+          "value": 442,
+          "highlight": false
+        },
+        {
+          "x": "Sudeste",
+          "y": 5.05,
+          "low": 4,
+          "high": 7,
+          "value": 1717,
+          "highlight": false
+        }
+      ],
+      "marks": [
+        {
+          "axis": "y",
+          "at": 7.15,
+          "label": "média geral: 7,15 dias"
+        }
+      ]
+    },
+    "caveats": []
   }
 ]

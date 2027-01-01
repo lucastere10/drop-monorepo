@@ -67,6 +67,8 @@ class Candidate:
     measure: Column | None = None
     when: date | None = None
     breadth: int = 0
+    # Which level of the group stands out, in a difference between groups.
+    level: int = -1
 
     @property
     def id(self) -> str:

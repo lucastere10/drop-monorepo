@@ -67,7 +67,7 @@ def issue(result, code: str, *columns: str) -> tuple[int, int]:
 # --- Vaga-lume ----------------------------------------------------------------------------------
 
 
-def test_the_six_planted_findings_in_order(shop_result):
+def test_the_planted_findings_in_order(shop_result):
     """The obvious comes first, which is why the AI chooses afterwards."""
     assert [f["id"] for f in shop_result.findings] == [
         "relation:produtos.preco_tabela>produtos.custo",
@@ -75,6 +75,7 @@ def test_the_six_planted_findings_in_order(shop_result):
         "threshold:pedidos.dias_entrega>pedidos.nota",
         "change_over_time:pedidos.data>pedidos.canal",
         "before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao",
+        "group_difference:clientes.regiao>pedidos.dias_entrega",
         "concentration:produtos.sku>receita",
         "category_cross:clientes.regiao>produtos.categoria",
     ]
@@ -124,6 +125,14 @@ def test_planted_numbers_match_the_answer_key(shop_result, truth):
         want["mean_before"],
         want["mean_after"],
     )
+    got = facts(shop_result, "group_difference:clientes.regiao>pedidos.dias_entrega")
+    want = expect["group_difference"]
+    assert (got["group"], got["mean"], got["elsewhere"]) == (
+        want["group"],
+        want["mean"],
+        want["mean_elsewhere"],
+    )
+    assert (got["other_end"], got["mean_other_end"]) == (want["other_end"], want["mean_other_end"])
 
 
 def test_decoys_are_not_reported(shop_result, truth):
@@ -232,6 +241,7 @@ def test_second_company(desk_result):
         "category_cross:companies.segment>tickets.topic",
         "change_over_time:tickets.openedat>tickets.channel",
         "concentration:companies.id>invoices.total_amount",
+        "group_difference:companies.country>tickets.firstreplyminutes",
         "relation:agents.seniorityyears>tickets.handlingminutes",
         "threshold:tickets.waitminutes>tickets.csat",
     ]
@@ -245,6 +255,9 @@ def test_second_company(desk_result):
     assert (night["group"], night["since"]) == ("Night", support_desk.NEW_TOOL.isoformat())
     cross = facts(desk_result, "category_cross:companies.segment>tickets.topic")
     assert (cross["group"], cross["category"]) == ("Enterprise", "integration")
+    country = facts(desk_result, "group_difference:companies.country>tickets.firstreplyminutes")
+    assert country["group"] == support_desk.FAR_COUNTRY
+    assert country["mean"] > country["elsewhere"] + 15
     relation = facts(desk_result, "relation:agents.seniorityyears>tickets.handlingminutes")
     assert relation["direction"] == "diminui"
 
@@ -308,6 +321,53 @@ def test_p_values_are_honest_without_help_from_effect_size():
         by_row.append(stats.correlation_chance(rank_x, rank_y, None, np.arange(600), rng))
     assert np.mean(np.array(by_owner) < 0.05) < 0.09
     assert np.mean(np.array(by_row) < 0.05) > 0.3  # What counting rows as owners would do.
+
+
+def test_a_supplier_is_judged_by_its_products_not_by_its_sales():
+    """Each product has its own price, so some supplier always looks cheaper. That is luck."""
+    honest, naive = [], []
+    for seed in range(200):
+        rng = np.random.default_rng(seed)
+        product = rng.integers(0, 40, 2000)
+        supplier = rng.integers(0, 6, 40)[product]
+        price = rng.normal(size=40)[product] + rng.normal(size=2000)
+        honest.append(stats.difference_chance(supplier, price, product, None, 6, rng))
+        naive.append(stats.difference_chance(supplier, price, None, np.arange(2000), 6, rng))
+    assert np.mean(np.array(honest) < 0.05) < 0.1
+    assert np.mean(np.array(naive) < 0.05) > 0.5
+
+
+def test_a_difference_explained_by_another_is_told_once():
+    """One branch is slower, and slowness lowers the rating: the branch itself changes nothing."""
+    rng = np.random.default_rng(8)
+    branch = rng.choice(["Centro", "Norte", "Porto", "Sul"], 3000)
+    wait = np.round(rng.normal(np.where(branch == "Porto", 34, 20), 5))
+    df = pd.DataFrame(
+        {
+            "filial": branch,
+            "espera": wait,
+            "nota": np.round(10 - wait / 6 + rng.normal(0, 1, 3000), 1),
+        }
+    )
+    found = [f["id"] for f in analyze({"visitas": df}).findings]
+    assert sorted(found) == [
+        "group_difference:visitas.filial>visitas.espera",
+        "relation:visitas.espera>visitas.nota",
+    ]
+
+
+def test_the_chart_of_a_difference_shows_the_middle_half(shop_result, shop):
+    chart = next(f for f in shop_result.findings if f["kind"] == "group_difference")["chart"]
+    orders = shop["pedidos"].merge(shop["clientes"][["id_cliente", "regiao"]], on="id_cliente")
+    north = orders.dias_entrega[orders.regiao == "Norte"]
+    point = next(p for p in chart["data"] if p["highlight"])
+    assert (point["x"], point["low"], point["high"], point["value"]) == (
+        "Norte",
+        north.quantile(0.25),
+        north.quantile(0.75),
+        len(north),
+    )
+    assert chart["marks"][0]["axis"] == "y"
 
 
 def test_correction_counts_every_test():

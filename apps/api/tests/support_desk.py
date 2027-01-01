@@ -2,7 +2,7 @@
 
 A help desk with whole-number ids called `id` in every table, seven months of data (so weeks, not
 months) and patterns that the lamp store does not have: a cut in a decimal column, a relation that
-goes down and lives in a linked table, and a rise instead of a fall.
+goes down and lives in a linked table, a rise instead of a fall, and a country that waits longer.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ WEEKS = 30
 CHAT_OPENS = date(2025, 7, 7)
 NEW_TOOL = date(2025, 8, 4)
 SLOW_MINUTES = 37.5
+FAR_COUNTRY = "Peru"
 
 
 def build(seed: int = 11) -> dict[str, pd.DataFrame]:
@@ -74,6 +75,11 @@ def build(seed: int = 11) -> dict[str, pd.DataFrame]:
             "csat": csat,
             "weather": rng.choice(["sun", "rain", "cloud"], n),
         }
+    )
+    country = companies.country.to_numpy()[company - 1]
+    other = np.random.default_rng(seed + 1)
+    tickets["firstReplyMinutes"] = np.round(
+        other.normal(np.where(country == FAR_COUNTRY, 52, 35), 9, n), 1
     )
     tickets.loc[rng.choice(n, 31, replace=False), "companyId"] = np.nan
     tickets.loc[

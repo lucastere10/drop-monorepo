@@ -11,6 +11,7 @@ import { ChartFrame, type ChartTable, type Drawing } from "./chart-frame"
 import { drawDumbbell } from "./dumbbell-chart"
 import { formatDate, formatValue, inline, isMonthly } from "./format"
 import { drawHeatmap } from "./heatmap-chart"
+import { between, drawInterval } from "./interval-chart"
 import { drawLine } from "./line-chart"
 import { drawPareto } from "./pareto-chart"
 import { drawPoints } from "./point-chart"
@@ -25,6 +26,7 @@ const DRAW: Record<
   line: drawLine,
   pareto: drawPareto,
   dumbbell: drawDumbbell,
+  interval: drawInterval,
 }
 
 const NAMES: Record<ChartType, string> = {
@@ -34,6 +36,7 @@ const NAMES: Record<ChartType, string> = {
   line: "Linha no tempo",
   pareto: "Barras em ordem, com o acumulado",
   dumbbell: "Antes e depois",
+  interval: "Média e faixa de cada grupo",
 }
 
 /** The drawing of one finding. The title and the text belong to whoever shows it. */
@@ -56,7 +59,8 @@ export function FindingChart({
   )
 }
 
-function tableOf({ type, x, y, data }: FindingChartData): ChartTable {
+function tableOf(chart: FindingChartData): ChartTable {
+  const { type, x, y, data } = chart
   const monthly = type === "line" && isMonthly(data.map((d) => String(d.x)))
   const first = (value: number | string) =>
     x.format === "date"
@@ -68,17 +72,28 @@ function tableOf({ type, x, y, data }: FindingChartData): ChartTable {
     heatmap: ["Percentual", "percent"],
     pareto: ["Acumulado", "percent"],
     dumbbell: ["Depois", y.format],
+    interval: ["Registros", "integer"],
   }
   const third = extra[type]
+  const second: Partial<Record<ChartType, string>> = {
+    dumbbell: "Antes",
+    interval: `${y.label}, em média`,
+  }
   return {
-    head: [x.label, type === "dumbbell" ? "Antes" : y.label].concat(
-      third ? third[0] : []
-    ),
+    head: [
+      x.label,
+      second[type] ?? y.label,
+      ...(third ? [third[0]] : []),
+      ...(type === "interval" ? ["Metade dos registros"] : []),
+    ],
     rows: data.map((d) => [
       first(d.x),
       formatValue(d.y, y.format),
       ...(third
         ? [d.value === undefined ? "" : formatValue(d.value, third[1])]
+        : []),
+      ...(type === "interval"
+        ? [between(d.low ?? Number(d.y), d.high ?? Number(d.y), chart)]
         : []),
     ]),
   }

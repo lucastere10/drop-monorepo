@@ -37,13 +37,17 @@ const TITLES: Record<FindingKind, { title: string; kind: string }> = {
     kind: "Antes e depois",
     title: "Só no Sul a entrega ficou mais rápida",
   },
+  group_difference: {
+    kind: "Diferença entre grupos",
+    title: "O Norte espera mais do que o dobro do Sudeste",
+  },
 }
 
 export default function ChartSamplesPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-12 print:max-w-none print:bg-white print:p-0 print:text-black">
       <h1 className="text-2xl font-semibold text-balance">
-        Os seis gráficos do relatório
+        Os sete gráficos do relatório
       </h1>
       <p className="mt-2 max-w-prose text-muted-foreground print:text-black">
         Cada tipo de achado tem o seu desenho. Os números são da Vaga-lume, uma

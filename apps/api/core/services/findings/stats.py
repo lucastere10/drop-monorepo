@@ -91,30 +91,48 @@ def best_step(sums, counts, square, smallest: int):
 
 
 def step_chance(bins, y, units_x, units_y, n_bins: int, smallest: int, rng) -> float:
-    """Shuffle test for `best_step`. Returns the worst p over what can be shuffled."""
+    """Shuffle test for `best_step`."""
+
+    def share(sums, counts, square):
+        return best_step(sums, counts, square, smallest)[0]
+
+    return _bins_chance(share, bins, y, units_x, units_y, n_bins, rng)
+
+
+# --- a measure that differs between groups ------------------------------------------------------
+
+
+def share_between(sums, counts, square):
+    """Share of variance explained by the groups, which are in the last axis."""
+    n, s = np.sum(counts, -1), np.sum(sums, -1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        between = np.nan_to_num(sums**2 / counts).sum(-1) - s**2 / n
+        return np.nan_to_num(between / (square - s**2 / n))
+
+
+def difference_chance(codes, y, units_x, units_y, n_groups: int, rng) -> float:
+    """Shuffle test for `share_between`."""
+    return _bins_chance(share_between, codes, y, units_x, units_y, n_groups, rng)
+
+
+def _bins_chance(share, bins, y, units_x, units_y, n_bins: int, rng) -> float:
+    """The worst p over what can be shuffled: who owns the value, and who owns the bin."""
     y = y - y.mean()
+    square, worst = (y**2).sum(), 0.0
     observed = float(
-        best_step(
-            np.bincount(bins, y, n_bins),
-            np.bincount(bins, minlength=n_bins),
-            (y**2).sum(),
-            smallest,
-        )[0]
+        share(np.bincount(bins, y, n_bins), np.bincount(bins, minlength=n_bins), square)
     )
-    worst = 0.0
     if units_y is not None:
         ids, unit = np.unique(units_y, return_inverse=True)
-        value = np.zeros(len(ids))
+        value = np.zeros(len(ids), dtype=np.float32)
         value[unit] = y
         table = np.bincount(unit * n_bins + bins, minlength=len(ids) * n_bins)
         table = table.reshape(len(ids), n_bins).astype(np.float32)
         weight, counts = table.sum(1), table.sum(0).astype(float)
         chance = []
         for index in _shuffles(len(ids), rng):
-            drawn = value.astype(np.float32)[index]
-            chance.append(
-                best_step((drawn @ table).astype(float), counts, drawn**2 @ weight, smallest)[0]
-            )
+            drawn = value[index]
+            chance.append(share((drawn @ table).astype(float), counts, drawn**2 @ weight))
         worst = max(worst, p_value(observed, np.concatenate(chance), len(ids)))
     if units_x is not None:
         ids, unit = np.unique(units_x, return_inverse=True)
@@ -122,12 +140,11 @@ def step_chance(bins, y, units_x, units_y, n_bins: int, smallest: int, rng) -> f
         place[unit] = bins
         slots = one_hot(place, n_bins)
         total = np.bincount(unit, y).astype(np.float32)
-        weight = np.bincount(unit).astype(np.float32)
-        square, chance = (y**2).sum(), []
+        weight, chance = np.bincount(unit).astype(np.float32), []
         for index in _shuffles(len(ids), rng):
             sums = (total[index] @ slots).astype(float)
             counts = (weight[index] @ slots).astype(float)
-            chance.append(best_step(sums, counts, np.full(len(index), square), smallest)[0])
+            chance.append(share(sums, counts, np.full(len(index), square)))
         worst = max(worst, p_value(observed, np.concatenate(chance), len(ids)))
     return worst
 

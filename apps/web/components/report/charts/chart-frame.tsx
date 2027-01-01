@@ -195,7 +195,7 @@ function Tooltip({
   width: number
   height: number
 }) {
-  const below = target.y < 84
+  const below = target.y < 40 + 24 * target.rows.length
   const side = target.x < 110 ? "start" : target.x > width - 110 ? "end" : "mid"
   return (
     <div

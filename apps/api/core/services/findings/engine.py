@@ -16,7 +16,13 @@ from core.services.findings import dataset, stats
 from core.services.findings.candidate import Candidate, Search
 from core.services.findings.concentration import concentration
 from core.services.findings.dataset import Column
-from core.services.findings.pairs import determines, group_pairs, measure_pairs
+from core.services.findings.pairs import (
+    determines,
+    group_measures,
+    group_pairs,
+    in_bins,
+    measure_pairs,
+)
 from core.services.findings.quality import Issue, find_issues
 from core.services.findings.timeline import over_time
 
@@ -39,7 +45,7 @@ def analyze(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> An
     data = dataset.build({t: df for t, df in tables.items() if len(df)}, manifest)
     issues = find_issues(data)
     search = Search(data)
-    for detector in (measure_pairs, group_pairs, over_time, concentration):
+    for detector in (measure_pairs, group_pairs, group_measures, over_time, concentration):
         detector(search)
     corrected = stats.adjust([c.p for c in search.found], search.tests)
     solid = [
@@ -146,6 +152,11 @@ def _repeats(search: Search, same_group: Callable, a: Candidate, b: Candidate) -
         return straight or crossed or _echoes(search.data, a, b)
     if a.kind == "concentration":
         return same_group(a.subject, b.subject)
+    if a.kind == "group_difference":
+        if same_group(a.subject, b.subject):
+            alike = search.near(a.measure, b.measure, 0.95)
+            return alike or _explains(search.data, a.measure, b)
+        return a.measure.key == b.measure.key and _explains(search.data, a.subject, b)
     if (a.when is None) != (b.when is None) or (a.when and abs((a.when - b.when).days) > 31):
         return False
     if a.kind == "before_after":
@@ -187,6 +198,31 @@ def _echoes(data: dataset.Dataset, a: Candidate, b: Candidate) -> bool:
         left = gap - ((mine.sum(2, keepdims=True) * by_mix).sum(1) - elsewhere)
         at = np.unravel_index(np.abs(gap * (cube.sum((1, 2)) >= 30)[:, None]).argmax(), gap.shape)
         return bool(abs(left[at]) <= 0.5 * abs(gap[at]))
+    return False
+
+
+def _explains(data: dataset.Dataset, via: Column, b: Candidate) -> bool:
+    """Whether the difference in `b` is there only because of the column `via`.
+
+    The North rates lower because it waits longer. If customers elsewhere, with the same waits,
+    would give most of that difference, then the rating by region says nothing new.
+    """
+    for base in data.bases((via.table, b.subject.table, b.measure.table)):
+        code, group = data.at(base, via), data.at(base, b.subject)
+        values = data.at(base, b.measure)
+        use = (group >= 0) & np.isfinite(values)
+        use &= np.isfinite(code) if via.role == "measure" else code >= 0
+        code, size = in_bins(code[use])
+        mine, values = group[use] == b.level, values[use]
+        if not mine.any() or mine.all():
+            continue
+        seen = np.bincount(code[~mine], minlength=size)
+        usual = np.bincount(code[~mine], values[~mine], size) / np.maximum(seen, 1)
+        known = mine & (seen[code] > 0)
+        if known.sum() < 0.5 * mine.sum():
+            continue
+        gap = values[known].mean() - values[~mine].mean()
+        return bool(abs(values[known].mean() - usual[code[known]].mean()) <= 0.5 * abs(gap))
     return False
 
 
