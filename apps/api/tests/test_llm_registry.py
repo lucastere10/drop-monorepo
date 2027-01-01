@@ -252,7 +252,7 @@ def test_profile_token_params():
 
 def test_settings_llm_config_is_per_use_case():
     uses = settings.LLM_CONFIG["uses"]
-    assert set(uses) == {"overview", "insights", "chat", "charts"}
+    assert set(uses) == {"overview", "insights", "chat", "charts", "report", "report_chat"}
     for cfg in uses.values():
         assert cfg["provider"]
         assert cfg["model"]

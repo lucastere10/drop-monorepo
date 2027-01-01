@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "id": "clientes",
+      "source": {
+        "file_name": "clientes.csv",
+        "sheet": null
+      },
+      "n_rows": 1209,
+      "columns": [
+        {
+          "name": "id_cliente",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "nome",
+          "type": "text",
+          "protection": {
+            "kind": "name",
+            "masked_values": 1209
+          }
+        },
+        {
+          "name": "cpf",
+          "type": "text",
+          "protection": {
+            "kind": "cpf",
+            "masked_values": 1209
+          }
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "protection": {
+            "kind": "email",
+            "masked_values": 1209
+          }
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "protection": {
+            "kind": "phone",
+            "masked_values": 1209
+          }
+        },
+        {
+          "name": "cidade",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "regiao",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "cadastro",
+          "type": "date",
+          "protection": null
+        }
+      ],
+      "dropped_columns": [
+        {
+          "name": "observacoes",
+          "reason": "free_text"
+        }
+      ]
+    },
+    {
+      "id": "pedidos",
+      "source": {
+        "file_name": "pedidos.csv",
+        "sheet": null
+      },
+      "n_rows": 4000,
+      "columns": [
+        {
+          "name": "id_pedido",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "id_cliente",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "data",
+          "type": "date",
+          "protection": null
+        },
+        {
+          "name": "canal",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "dias_entrega",
+          "type": "integer",
+          "protection": null
+        },
+        {
+          "name": "nota",
+          "type": "integer",
+          "protection": null
+        }
+      ],
+      "dropped_columns": []
+    },
+    {
+      "id": "itens",
+      "source": {
+        "file_name": "itens.csv",
+        "sheet": null
+      },
+      "n_rows": 6955,
+      "columns": [
+        {
+          "name": "id_pedido",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "quantidade",
+          "type": "integer",
+          "protection": null
+        },
+        {
+          "name": "preco_unitario",
+          "type": "decimal",
+          "protection": null
+        },
+        {
+          "name": "desconto_pct",
+          "type": "integer",
+          "protection": null
+        }
+      ],
+      "dropped_columns": []
+    },
+    {
+      "id": "pagamentos",
+      "source": {
+        "file_name": "pagamentos.csv",
+        "sheet": null
+      },
+      "n_rows": 3975,
+      "columns": [
+        {
+          "name": "id_pagamento",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "id_pedido",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "data",
+          "type": "date",
+          "protection": null
+        },
+        {
+          "name": "valor",
+          "type": "decimal",
+          "protection": null
+        },
+        {
+          "name": "forma",
+          "type": "text",
+          "protection": null
+        }
+      ],
+      "dropped_columns": []
+    },
+    {
+      "id": "produtos",
+      "source": {
+        "file_name": "produtos.xlsx",
+        "sheet": "produtos"
+      },
+      "n_rows": 40,
+      "columns": [
+        {
+          "name": "sku",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "produto",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "categoria",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "id_fornecedor",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "preco_tabela",
+          "type": "decimal",
+          "protection": null
+        },
+        {
+          "name": "custo",
+          "type": "decimal",
+          "protection": null
+        }
+      ],
+      "dropped_columns": []
+    },
+    {
+      "id": "fornecedores",
+      "source": {
+        "file_name": "produtos.xlsx",
+        "sheet": "fornecedores"
+      },
+      "n_rows": 6,
+      "columns": [
+        {
+          "name": "id_fornecedor",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "fornecedor",
+          "type": "text",
+          "protection": null
+        },
+        {
+          "name": "prazo_dias",
+          "type": "integer",
+          "protection": null
+        }
+      ],
+      "dropped_columns": []
+    }
+  ]
+}

@@ -57,6 +57,8 @@
     --radius: 0.15rem;
 }
 
+/* Screen only: on paper every page is light. */
+@media screen {
 .dark {
     /* Ink — soft charcoal, not pure black */
     --background: oklch(0.24 0.008 260);
@@ -83,6 +85,7 @@
     --chart-4: oklch(0.8 0.1 85);
     --chart-5: oklch(0.72 0.09 15);
     --radius: 0.15rem;
+}
 }
 
 @layer base {
@@ -174,5 +177,360 @@
   }
   50% {
     opacity: 0;
+  }
+}
+
+/*
+ * Intro, 1.5 s (keep INTRO_MS in lib/motion.ts above it). A cursor blinks, leans and becomes the slash, the
+ * letters come out of it, and the mark rises to its place in the page. What moves is the page
+ * title itself, so the last frame is the title.
+ */
+.drop-intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--background);
+  pointer-events: none;
+  animation: intro-veil 350ms ease-in-out 1150ms both;
+}
+
+.drop-intro-mark {
+  position: relative;
+  animation: intro-rise 550ms cubic-bezier(0.65, 0, 0.15, 1) 950ms backwards;
+}
+
+.drop-intro-mark [data-part="slash"] {
+  /* Middle of the capitals, so the slash leans around its own center. */
+  transform-origin: 50% 45%;
+  animation:
+    intro-blink 260ms step-end backwards,
+    intro-lean 260ms cubic-bezier(0.16, 1, 0.3, 1) 320ms backwards;
+}
+
+.drop-intro-mark [data-part="dro"],
+.drop-intro-mark [data-part="p"] {
+  animation: intro-letters 400ms cubic-bezier(0.16, 1, 0.3, 1) 500ms backwards;
+}
+
+.drop-intro-mark [data-part="dro"] {
+  --from: 0.14em;
+}
+
+.drop-intro-mark [data-part="p"] {
+  --from: -0.14em;
+}
+
+[data-intro="seen"] .drop-intro-veil {
+  display: none;
+}
+
+[data-intro="seen"] .drop-intro-mark,
+[data-intro="seen"] .drop-intro-mark [data-part] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-intro-veil {
+    display: none;
+  }
+  .drop-intro-mark,
+  .drop-intro-mark [data-part] {
+    animation: none;
+  }
+}
+
+@keyframes intro-veil {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 89px is where the title starts: header (49px) plus the space above it (40px). */
+@keyframes intro-rise {
+  from {
+    z-index: 51;
+    transform: translateY(calc(50svh - 89px - 50%));
+  }
+  to {
+    z-index: 51;
+    transform: none;
+  }
+}
+
+@keyframes intro-blink {
+  40% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+/* The "/" of Bebas Neue leans 21.5deg. Skewing it back gives a straight cursor. */
+@keyframes intro-lean {
+  from {
+    transform: skewX(21.5deg);
+  }
+}
+
+@keyframes intro-letters {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+/*
+ * Protection (components/protection). Found: the column turns red and shakes. Protected: a tape
+ * passes over each value and leaves the code in its place. `--col` and `--row` set the order.
+ */
+.protect-sheet {
+  --tape: 480ms;
+  --exposed: var(--destructive);
+  --exposed-tint: color-mix(in oklch, var(--destructive) 14%, transparent);
+}
+
+/* On the tint, the dark red alone stays under 4.5:1. */
+.dark .protect-sheet {
+  --exposed: color-mix(in oklch, var(--destructive) 75%, var(--foreground));
+}
+
+.protect-column,
+.protect-value {
+  --wait: calc(var(--col) * 120ms + var(--row, 0) * 60ms);
+}
+
+.protect-value {
+  position: relative;
+}
+
+.protect-value::after {
+  content: "";
+  position: absolute;
+  inset: 0.05rem 0;
+  background: var(--foreground);
+  transform: scaleX(0);
+}
+
+.protect-after {
+  opacity: 0;
+}
+
+.protect-sheet[data-step="found"] .protect-column {
+  background: var(--exposed-tint);
+  color: var(--exposed);
+  animation:
+    protect-red 200ms ease-out var(--wait) backwards,
+    protect-shake 420ms ease-out calc(var(--wait) + 120ms);
+}
+
+.protect-sheet:not([data-step="found"]) .protect-before {
+  opacity: 0;
+}
+
+.protect-sheet:not([data-step="found"]) .protect-after {
+  opacity: 1;
+}
+
+.protect-sheet[data-step="protected"] .protect-column {
+  animation: protect-calm 300ms ease-out calc(var(--wait) + var(--tape) / 2) backwards;
+}
+
+.protect-sheet[data-step="protected"] .protect-value::after {
+  animation: protect-tape var(--tape) cubic-bezier(0.65, 0, 0.35, 1) var(--wait) backwards;
+}
+
+/* The text changes at the exact moment the tape covers it. */
+.protect-sheet[data-step="protected"] .protect-before {
+  animation: protect-hide 1ms linear calc(var(--wait) + var(--tape) / 2) backwards;
+}
+
+.protect-sheet[data-step="protected"] .protect-after {
+  animation: protect-show 1ms linear calc(var(--wait) + var(--tape) / 2) backwards;
+}
+
+.protect-scan {
+  animation: protect-scan 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Without movement, the colors, the icons and the text still tell each step. */
+@media (prefers-reduced-motion: reduce) {
+  .protect-sheet[data-step="found"] .protect-column {
+    animation: protect-red 200ms ease-out backwards;
+  }
+  .protect-sheet[data-step="protected"] .protect-value::after {
+    animation: none;
+  }
+  .protect-sheet[data-step="protected"] :is(.protect-before, .protect-after) {
+    animation-duration: 200ms;
+  }
+  .protect-scan {
+    display: none;
+  }
+}
+
+@keyframes protect-red {
+  from {
+    background: transparent;
+    color: var(--foreground);
+  }
+}
+
+@keyframes protect-calm {
+  from {
+    background: var(--exposed-tint);
+    color: var(--exposed);
+  }
+}
+
+@keyframes protect-shake {
+  15%,
+  55% {
+    transform: translateX(-3px);
+  }
+  35%,
+  75% {
+    transform: translateX(3px);
+  }
+  90% {
+    transform: translateX(-1px);
+  }
+}
+
+@keyframes protect-tape {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  45% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@keyframes protect-hide {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes protect-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes protect-scan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/*
+ * Report (components/report). The sections arrive in order: the line draws itself and the content
+ * comes up behind it. `--order` is the position. Less than a second in total.
+ */
+.report-enter {
+  animation: report-enter 500ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(min(var(--order, 0), 5) * 90ms) backwards;
+}
+
+.report-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid var(--border);
+  transform-origin: left;
+  animation: report-line 500ms cubic-bezier(0.16, 1, 0.3, 1)
+    calc(min(var(--order, 0), 5) * 90ms) backwards;
+}
+
+/* What the chat has just changed. The outline grows from the block and fades. */
+.report-section[data-fresh] > .report-enter {
+  animation: report-fresh 2400ms ease-out both;
+}
+
+@keyframes report-fresh {
+  0%,
+  45% {
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    box-shadow: 0 0 0 0.75rem color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 0.75rem transparent;
+  }
+}
+
+.chat-enter {
+  animation: chat-enter 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes chat-enter-side {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .chat-enter {
+    animation-name: chat-enter-side;
+  }
+}
+
+@keyframes report-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes report-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-enter,
+  .chat-enter,
+  .report-section::before {
+    animation: none;
+  }
+}
+
+/* The PDF is the printed page. 16mm margins leave 178mm, the width of the report on screen. */
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+@media print {
+  :root {
+    --background: white;
+  }
+  .report-enter,
+  .report-section::before {
+    animation: none;
   }
 }

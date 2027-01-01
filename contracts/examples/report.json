@@ -1,0 +1,1089 @@
+{
+  "version": 1,
+  "headline": "Entregas lentas vêm com notas bem menores",
+  "summary": "A nota cai de {{threshold:pedidos.dias_entrega>pedidos.nota#until}} para {{threshold:pedidos.dias_entrega>pedidos.nota#after}} quando o pedido demora mais de {{threshold:pedidos.dias_entrega>pedidos.nota#cut}} dias. O Sul já corrigiu o problema.",
+  "blocks": [
+    {
+      "id": "b-a",
+      "finding_id": "threshold:pedidos.dias_entrega>pedidos.nota",
+      "title": "Depois de certo ponto de espera, a nota cai",
+      "text": "Até {{threshold:pedidos.dias_entrega>pedidos.nota#cut}} dias de entrega, a nota média é {{threshold:pedidos.dias_entrega>pedidos.nota#until}}. Passando disso, cai para {{threshold:pedidos.dias_entrega>pedidos.nota#after}}. Isso aconteceu em {{threshold:pedidos.dias_entrega>pedidos.nota#late_orders}} pedidos."
+    },
+    {
+      "id": "b-b",
+      "finding_id": "before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao",
+      "title": "O Sul mostra que dá para resolver",
+      "text": "No {{before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao#group}}, a entrega levava {{before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao#before}} dias em média. Desde {{before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao#since}}, leva {{before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao#after}}."
+    },
+    {
+      "id": "b-c",
+      "finding_id": "concentration:produtos.sku>receita",
+      "title": "Poucos produtos sustentam a receita",
+      "text": "{{concentration:produtos.sku>receita#top}} dos {{concentration:produtos.sku>receita#total}} produtos trazem {{concentration:produtos.sku>receita#share}} da receita."
+    },
+    {
+      "id": "b-d",
+      "finding_id": "category_cross:clientes.regiao>produtos.categoria",
+      "title": "O Nordeste compra para a área externa",
+      "text": "No {{category_cross:clientes.regiao>produtos.categoria#group}}, {{category_cross:clientes.regiao>produtos.categoria#share}} dos itens são da categoria {{category_cross:clientes.regiao>produtos.categoria#category}}. Nas outras regiões, são {{category_cross:clientes.regiao>produtos.categoria#elsewhere}}."
+    }
+  ],
+  "quality": [
+    {
+      "code": "missing_match",
+      "columns": [
+        "pedidos.id_pedido",
+        "pagamentos.id_pedido"
+      ],
+      "count": 37,
+      "total": 4000,
+      "message": "Pedidos sem pagamento registrado"
+    },
+    {
+      "code": "missing_match",
+      "columns": [
+        "pedidos.id_cliente",
+        "clientes.id_cliente"
+      ],
+      "count": 25,
+      "total": 4000,
+      "message": "Pedidos de clientes que não estão no cadastro"
+    },
+    {
+      "code": "value_mismatch",
+      "columns": [
+        "pagamentos.valor",
+        "itens.quantidade",
+        "itens.preco_unitario"
+      ],
+      "count": 18,
+      "total": 3975,
+      "message": "Pagamentos com valor diferente do pedido"
+    },
+    {
+      "code": "duplicate",
+      "columns": [
+        "pagamentos.id_pedido"
+      ],
+      "count": 12,
+      "total": 3975,
+      "message": "Pedidos pagos duas vezes"
+    },
+    {
+      "code": "duplicate",
+      "columns": [
+        "clientes.cpf"
+      ],
+      "count": 9,
+      "total": 1209,
+      "message": "Clientes cadastrados duas vezes"
+    },
+    {
+      "code": "empty_values",
+      "columns": [
+        "pedidos.nota"
+      ],
+      "count": 320,
+      "total": 4000,
+      "message": "Pedidos sem nota"
+    },
+    {
+      "code": "different_spelling",
+      "columns": [
+        "clientes.cidade"
+      ],
+      "count": 40,
+      "total": 1209,
+      "message": "Mesma cidade escrita de formas diferentes"
+    }
+  ],
+  "next_steps": [
+    "Levar ao Norte a mudança de entrega feita no Sul.",
+    "Conferir os pedidos sem pagamento antes de fechar o mês.",
+    "Garantir estoque dos produtos que sustentam a receita."
+  ],
+  "findings": [
+    {
+      "version": 1,
+      "id": "threshold:pedidos.dias_entrega>pedidos.nota",
+      "kind": "threshold",
+      "columns": [
+        {
+          "table": "pedidos",
+          "name": "dias_entrega",
+          "role": "measure"
+        },
+        {
+          "table": "pedidos",
+          "name": "nota",
+          "role": "measure"
+        }
+      ],
+      "strength": 0.78,
+      "p_value": 0.001,
+      "n": 3680,
+      "facts": [
+        {
+          "id": "cut",
+          "label": "Último dia antes da queda",
+          "value": 10,
+          "format": "integer"
+        },
+        {
+          "id": "until",
+          "label": "Nota média até o corte",
+          "value": 4.54,
+          "format": "decimal"
+        },
+        {
+          "id": "after",
+          "label": "Nota média depois do corte",
+          "value": 2.16,
+          "format": "decimal"
+        },
+        {
+          "id": "late_orders",
+          "label": "Pedidos depois do corte",
+          "value": 618,
+          "format": "integer"
+        }
+      ],
+      "chart": {
+        "type": "strip",
+        "x": {
+          "label": "Dias até a entrega",
+          "format": "integer"
+        },
+        "y": {
+          "label": "Nota do cliente",
+          "format": "integer"
+        },
+        "data": [
+          {
+            "x": 1,
+            "y": 3,
+            "value": 9,
+            "highlight": false
+          },
+          {
+            "x": 1,
+            "y": 4,
+            "value": 26,
+            "highlight": false
+          },
+          {
+            "x": 1,
+            "y": 5,
+            "value": 48,
+            "highlight": false
+          },
+          {
+            "x": 2,
+            "y": 3,
+            "value": 6,
+            "highlight": false
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "value": 39,
+            "highlight": false
+          },
+          {
+            "x": 2,
+            "y": 5,
+            "value": 80,
+            "highlight": false
+          },
+          {
+            "x": 3,
+            "y": 3,
+            "value": 18,
+            "highlight": false
+          },
+          {
+            "x": 3,
+            "y": 4,
+            "value": 58,
+            "highlight": false
+          },
+          {
+            "x": 3,
+            "y": 5,
+            "value": 158,
+            "highlight": false
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "value": 27,
+            "highlight": false
+          },
+          {
+            "x": 4,
+            "y": 4,
+            "value": 110,
+            "highlight": false
+          },
+          {
+            "x": 4,
+            "y": 5,
+            "value": 215,
+            "highlight": false
+          },
+          {
+            "x": 5,
+            "y": 3,
+            "value": 39,
+            "highlight": false
+          },
+          {
+            "x": 5,
+            "y": 4,
+            "value": 136,
+            "highlight": false
+          },
+          {
+            "x": 5,
+            "y": 5,
+            "value": 278,
+            "highlight": false
+          },
+          {
+            "x": 6,
+            "y": 3,
+            "value": 40,
+            "highlight": false
+          },
+          {
+            "x": 6,
+            "y": 4,
+            "value": 123,
+            "highlight": false
+          },
+          {
+            "x": 6,
+            "y": 5,
+            "value": 286,
+            "highlight": false
+          },
+          {
+            "x": 7,
+            "y": 3,
+            "value": 38,
+            "highlight": false
+          },
+          {
+            "x": 7,
+            "y": 4,
+            "value": 117,
+            "highlight": false
+          },
+          {
+            "x": 7,
+            "y": 5,
+            "value": 258,
+            "highlight": false
+          },
+          {
+            "x": 8,
+            "y": 3,
+            "value": 37,
+            "highlight": false
+          },
+          {
+            "x": 8,
+            "y": 4,
+            "value": 110,
+            "highlight": false
+          },
+          {
+            "x": 8,
+            "y": 5,
+            "value": 237,
+            "highlight": false
+          },
+          {
+            "x": 9,
+            "y": 3,
+            "value": 23,
+            "highlight": false
+          },
+          {
+            "x": 9,
+            "y": 4,
+            "value": 109,
+            "highlight": false
+          },
+          {
+            "x": 9,
+            "y": 5,
+            "value": 176,
+            "highlight": false
+          },
+          {
+            "x": 10,
+            "y": 3,
+            "value": 21,
+            "highlight": false
+          },
+          {
+            "x": 10,
+            "y": 4,
+            "value": 65,
+            "highlight": false
+          },
+          {
+            "x": 10,
+            "y": 5,
+            "value": 175,
+            "highlight": false
+          },
+          {
+            "x": 11,
+            "y": 1,
+            "value": 48,
+            "highlight": true
+          },
+          {
+            "x": 11,
+            "y": 2,
+            "value": 96,
+            "highlight": true
+          },
+          {
+            "x": 11,
+            "y": 3,
+            "value": 58,
+            "highlight": true
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "value": 13,
+            "highlight": true
+          },
+          {
+            "x": 12,
+            "y": 1,
+            "value": 47,
+            "highlight": true
+          },
+          {
+            "x": 12,
+            "y": 2,
+            "value": 55,
+            "highlight": true
+          },
+          {
+            "x": 12,
+            "y": 3,
+            "value": 45,
+            "highlight": true
+          },
+          {
+            "x": 12,
+            "y": 4,
+            "value": 15,
+            "highlight": true
+          },
+          {
+            "x": 13,
+            "y": 1,
+            "value": 30,
+            "highlight": true
+          },
+          {
+            "x": 13,
+            "y": 2,
+            "value": 41,
+            "highlight": true
+          },
+          {
+            "x": 13,
+            "y": 3,
+            "value": 34,
+            "highlight": true
+          },
+          {
+            "x": 13,
+            "y": 4,
+            "value": 4,
+            "highlight": true
+          },
+          {
+            "x": 14,
+            "y": 1,
+            "value": 12,
+            "highlight": true
+          },
+          {
+            "x": 14,
+            "y": 2,
+            "value": 43,
+            "highlight": true
+          },
+          {
+            "x": 14,
+            "y": 3,
+            "value": 18,
+            "highlight": true
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "value": 7,
+            "highlight": true
+          },
+          {
+            "x": 15,
+            "y": 1,
+            "value": 14,
+            "highlight": true
+          },
+          {
+            "x": 15,
+            "y": 2,
+            "value": 11,
+            "highlight": true
+          },
+          {
+            "x": 15,
+            "y": 3,
+            "value": 11,
+            "highlight": true
+          },
+          {
+            "x": 16,
+            "y": 2,
+            "value": 3,
+            "highlight": true
+          },
+          {
+            "x": 16,
+            "y": 3,
+            "value": 5,
+            "highlight": true
+          },
+          {
+            "x": 17,
+            "y": 1,
+            "value": 1,
+            "highlight": true
+          },
+          {
+            "x": 17,
+            "y": 2,
+            "value": 2,
+            "highlight": true
+          },
+          {
+            "x": 17,
+            "y": 3,
+            "value": 2,
+            "highlight": true
+          },
+          {
+            "x": 18,
+            "y": 2,
+            "value": 2,
+            "highlight": true
+          },
+          {
+            "x": 19,
+            "y": 3,
+            "value": 1,
+            "highlight": true
+          }
+        ],
+        "marks": [
+          {
+            "axis": "x",
+            "at": 10.5,
+            "label": "mais de 10 dias"
+          }
+        ]
+      },
+      "caveats": [
+        "not_a_cause"
+      ]
+    },
+    {
+      "version": 1,
+      "id": "category_cross:clientes.regiao>produtos.categoria",
+      "kind": "category_cross",
+      "columns": [
+        {
+          "table": "clientes",
+          "name": "regiao",
+          "role": "place"
+        },
+        {
+          "table": "produtos",
+          "name": "categoria",
+          "role": "group"
+        }
+      ],
+      "strength": 0.27,
+      "p_value": 0.001,
+      "n": 6918,
+      "facts": [
+        {
+          "id": "group",
+          "label": "Região",
+          "value": "Nordeste",
+          "format": "text"
+        },
+        {
+          "id": "category",
+          "label": "Categoria",
+          "value": "Externa",
+          "format": "text"
+        },
+        {
+          "id": "share",
+          "label": "Parte dos itens da região",
+          "value": 56.3,
+          "format": "percent"
+        },
+        {
+          "id": "elsewhere",
+          "label": "Nas outras regiões",
+          "value": 24.8,
+          "format": "percent"
+        }
+      ],
+      "chart": {
+        "type": "heatmap",
+        "x": {
+          "label": "Categoria",
+          "format": "text"
+        },
+        "y": {
+          "label": "Região",
+          "format": "text"
+        },
+        "data": [
+          {
+            "x": "Decorativa",
+            "y": "Centro-Oeste",
+            "value": 22.0,
+            "highlight": false
+          },
+          {
+            "x": "Externa",
+            "y": "Centro-Oeste",
+            "value": 27.2,
+            "highlight": false
+          },
+          {
+            "x": "Industrial",
+            "y": "Centro-Oeste",
+            "value": 25.1,
+            "highlight": false
+          },
+          {
+            "x": "Smart",
+            "y": "Centro-Oeste",
+            "value": 25.7,
+            "highlight": false
+          },
+          {
+            "x": "Decorativa",
+            "y": "Nordeste",
+            "value": 14.8,
+            "highlight": false
+          },
+          {
+            "x": "Externa",
+            "y": "Nordeste",
+            "value": 56.3,
+            "highlight": true
+          },
+          {
+            "x": "Industrial",
+            "y": "Nordeste",
+            "value": 13.7,
+            "highlight": false
+          },
+          {
+            "x": "Smart",
+            "y": "Nordeste",
+            "value": 15.2,
+            "highlight": false
+          },
+          {
+            "x": "Decorativa",
+            "y": "Norte",
+            "value": 22.1,
+            "highlight": false
+          },
+          {
+            "x": "Externa",
+            "y": "Norte",
+            "value": 22.9,
+            "highlight": false
+          },
+          {
+            "x": "Industrial",
+            "y": "Norte",
+            "value": 28.5,
+            "highlight": false
+          },
+          {
+            "x": "Smart",
+            "y": "Norte",
+            "value": 26.6,
+            "highlight": false
+          },
+          {
+            "x": "Decorativa",
+            "y": "Sudeste",
+            "value": 23.7,
+            "highlight": false
+          },
+          {
+            "x": "Externa",
+            "y": "Sudeste",
+            "value": 24.7,
+            "highlight": false
+          },
+          {
+            "x": "Industrial",
+            "y": "Sudeste",
+            "value": 25.0,
+            "highlight": false
+          },
+          {
+            "x": "Smart",
+            "y": "Sudeste",
+            "value": 26.6,
+            "highlight": false
+          },
+          {
+            "x": "Decorativa",
+            "y": "Sul",
+            "value": 26.9,
+            "highlight": false
+          },
+          {
+            "x": "Externa",
+            "y": "Sul",
+            "value": 24.6,
+            "highlight": false
+          },
+          {
+            "x": "Industrial",
+            "y": "Sul",
+            "value": 25.4,
+            "highlight": false
+          },
+          {
+            "x": "Smart",
+            "y": "Sul",
+            "value": 23.1,
+            "highlight": false
+          }
+        ],
+        "marks": []
+      },
+      "caveats": []
+    },
+    {
+      "version": 1,
+      "id": "concentration:produtos.sku>receita",
+      "kind": "concentration",
+      "columns": [
+        {
+          "table": "produtos",
+          "name": "sku",
+          "role": "identifier"
+        },
+        {
+          "table": "itens",
+          "name": "quantidade",
+          "role": "measure"
+        },
+        {
+          "table": "itens",
+          "name": "preco_unitario",
+          "role": "measure"
+        }
+      ],
+      "strength": 0.57,
+      "p_value": 0.001,
+      "n": 6955,
+      "facts": [
+        {
+          "id": "top",
+          "label": "Produtos que concentram a receita",
+          "value": 8,
+          "format": "integer"
+        },
+        {
+          "id": "total",
+          "label": "Produtos no catálogo",
+          "value": 40,
+          "format": "integer"
+        },
+        {
+          "id": "share",
+          "label": "Parte da receita",
+          "value": 57.2,
+          "format": "percent"
+        }
+      ],
+      "chart": {
+        "type": "pareto",
+        "x": {
+          "label": "Produto",
+          "format": "text"
+        },
+        "y": {
+          "label": "Receita",
+          "format": "currency"
+        },
+        "data": [
+          {
+            "x": "Luminária Externa 1",
+            "y": 480509.02,
+            "value": 16.6,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Industrial 1",
+            "y": 304964.19,
+            "value": 27.2,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Industrial 2",
+            "y": 270131.18,
+            "value": 36.6,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Decorativa 1",
+            "y": 198305.42,
+            "value": 43.4,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Smart 2",
+            "y": 115863.3,
+            "value": 47.4,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Externa 2",
+            "y": 114545.86,
+            "value": 51.4,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Externa 9",
+            "y": 89043.2,
+            "value": 54.5,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Smart 1",
+            "y": 77804.36,
+            "value": 57.2,
+            "highlight": true
+          },
+          {
+            "x": "Luminária Industrial 3",
+            "y": 73195.54,
+            "value": 59.7,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 7",
+            "y": 72264.74,
+            "value": 62.2,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 10",
+            "y": 72139.57,
+            "value": 64.7,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 2",
+            "y": 70685.04,
+            "value": 67.2,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 8",
+            "y": 67281.42,
+            "value": 69.5,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 6",
+            "y": 64867.94,
+            "value": 71.7,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 8",
+            "y": 63597.84,
+            "value": 73.9,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 4",
+            "y": 59937.34,
+            "value": 76.0,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 3",
+            "y": 53303.32,
+            "value": 77.9,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 3",
+            "y": 49552.23,
+            "value": 79.6,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 8",
+            "y": 44353.82,
+            "value": 81.1,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 10",
+            "y": 43472.62,
+            "value": 82.6,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 7",
+            "y": 42217.99,
+            "value": 84.1,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 5",
+            "y": 41602.94,
+            "value": 85.5,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 6",
+            "y": 41241.98,
+            "value": 87.0,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 3",
+            "y": 36807.12,
+            "value": 88.2,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 9",
+            "y": 34380.54,
+            "value": 89.4,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 5",
+            "y": 34181.28,
+            "value": 90.6,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 4",
+            "y": 33291.33,
+            "value": 91.8,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 6",
+            "y": 31598.07,
+            "value": 92.9,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 9",
+            "y": 29985.79,
+            "value": 93.9,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 10",
+            "y": 29911.98,
+            "value": 94.9,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 7",
+            "y": 26004.87,
+            "value": 95.8,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 5",
+            "y": 21819.12,
+            "value": 96.6,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 4",
+            "y": 18323.45,
+            "value": 97.2,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 7",
+            "y": 16739.69,
+            "value": 97.8,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Industrial 6",
+            "y": 15917.92,
+            "value": 98.4,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 4",
+            "y": 12720.1,
+            "value": 98.8,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Externa 5",
+            "y": 11837.72,
+            "value": 99.2,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 9",
+            "y": 8407.72,
+            "value": 99.5,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Decorativa 8",
+            "y": 7455.42,
+            "value": 99.8,
+            "highlight": false
+          },
+          {
+            "x": "Luminária Smart 10",
+            "y": 7200.5,
+            "value": 100.0,
+            "highlight": false
+          }
+        ],
+        "marks": []
+      },
+      "caveats": []
+    },
+    {
+      "version": 1,
+      "id": "before_after:pedidos.data>pedidos.dias_entrega:clientes.regiao",
+      "kind": "before_after",
+      "columns": [
+        {
+          "table": "pedidos",
+          "name": "data",
+          "role": "time"
+        },
+        {
+          "table": "pedidos",
+          "name": "dias_entrega",
+          "role": "measure"
+        },
+        {
+          "table": "clientes",
+          "name": "regiao",
+          "role": "place"
+        }
+      ],
+      "strength": 0.75,
+      "p_value": 0.001,
+      "n": 3975,
+      "facts": [
+        {
+          "id": "group",
+          "label": "Região",
+          "value": "Sul",
+          "format": "text"
+        },
+        {
+          "id": "since",
+          "label": "Desde",
+          "value": "2026-06-01",
+          "format": "date"
+        },
+        {
+          "id": "before",
+          "label": "Dias de entrega antes",
+          "value": 10.97,
+          "format": "decimal"
+        },
+        {
+          "id": "after",
+          "label": "Dias de entrega depois",
+          "value": 6.0,
+          "format": "decimal"
+        }
+      ],
+      "chart": {
+        "type": "dumbbell",
+        "x": {
+          "label": "Região",
+          "format": "text"
+        },
+        "y": {
+          "label": "Dias até a entrega",
+          "format": "decimal"
+        },
+        "data": [
+          {
+            "x": "Centro-Oeste",
+            "y": 7.06,
+            "value": 7.17,
+            "highlight": false
+          },
+          {
+            "x": "Nordeste",
+            "y": 7.93,
+            "value": 7.86,
+            "highlight": false
+          },
+          {
+            "x": "Norte",
+            "y": 11.98,
+            "value": 12.13,
+            "highlight": false
+          },
+          {
+            "x": "Sudeste",
+            "y": 5.05,
+            "value": 5.05,
+            "highlight": false
+          },
+          {
+            "x": "Sul",
+            "y": 10.97,
+            "value": 6.0,
+            "highlight": true
+          }
+        ],
+        "marks": []
+      },
+      "caveats": []
+    }
+  ]
+}

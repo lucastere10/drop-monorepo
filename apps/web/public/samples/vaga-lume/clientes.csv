@@ -1,0 +1,1210 @@
+id_cliente;nome;cpf;email;telefone;cidade;regiao;cadastro;observacoes
+C0001;Davi Hora Lima;000.000.001-91;davi.hora.lima.1@example.com;(11) 90000-0001;Campinas;Sudeste;07/05/2023;
+C0002;Marina Gomes Silveira;000.000.002-72;marina.gomes.silveira.2@example.com;(81) 90000-0002;Recife;Nordeste;12/01/2025;
+C0003;Elisa Gomes Teixeira;000.000.003-53;elisa.gomes.teixeira.3@example.com;(41) 90000-0003;Porto Alegre;Sul;09/07/2023;
+C0004;Marina Duarte Nunes;000.000.004-34;marina.duarte.nunes.4@example.com;(11) 90000-0004;São Paulo;Sudeste;02/01/2025;
+C0005;Ana Hora Vieira;000.000.005-15;ana.hora.vieira.5@example.com;(81) 90000-0005;Recife;Nordeste;05/10/2024;
+C0006;Samuel Farias Vieira;000.000.006-04;samuel.farias.vieira.6@example.com;(11) 90000-0006;Belo Horizonte;Sudeste;23/02/2025;
+C0007;Vitor Alves Silveira;000.000.007-87;vitor.alves.silveira.7@example.com;(41) 90000-0007;Joinville;Sul;06/04/2023;
+C0008;Marina Barros Silveira;000.000.008-68;marina.barros.silveira.8@example.com;(11) 90000-0008;Rio de Janeiro;Sudeste;29/04/2025;
+C0009;Olivia Campos Moraes;000.000.009-49;olivia.campos.moraes.9@example.com;(91) 90000-0009;Manaus;Norte;25/10/2023;Prefere contato pela manhã.
+C0010;Davi Farias Vieira;000.000.010-82;davi.farias.vieira.10@example.com;(11) 90000-0010;SAO PAULO;Sudeste;20/04/2025;
+C0011;Elisa Esteves Queiroz;000.000.011-63;elisa.esteves.queiroz.11@example.com;(41) 90000-0011;Joinville;Sul;24/06/2024;
+C0012;Paulo Hora Silveira;000.000.012-44;paulo.hora.silveira.12@example.com;(11) 90000-0012;Rio de Janeiro;Sudeste;16/08/2024;Prefere contato pela manhã.
+C0013;Paulo Campos Teixeira;000.000.013-25;paulo.campos.teixeira.13@example.com;(81) 90000-0013;Recife;Nordeste;03/12/2024;
+C0014;Elisa Izidoro Lima;000.000.014-06;elisa.izidoro.lima.14@example.com;(41) 90000-0014;Joinville;Sul;30/08/2024;
+C0015;Iris Izidoro Queiroz;000.000.015-97;iris.izidoro.queiroz.15@example.com;(62) 90000-0015;Goiânia;Centro-Oeste;02/07/2024;
+C0016;Rita Farias Oliveira;000.000.016-78;rita.farias.oliveira.16@example.com;(41) 90000-0016;Joinville;Sul;24/03/2023;
+C0017;Gabriela Duarte Ramos;000.000.017-59;gabriela.duarte.ramos.17@example.com;(81) 90000-0017;Fortaleza;Nordeste;01/04/2023;
+C0018;Lucio Alves Lima;000.000.018-30;lucio.alves.lima.18@example.com;(41) 90000-0018;Porto Alegre;Sul;05/03/2024;
+C0019;Lucio Hora Queiroz;000.000.019-10;lucio.hora.queiroz.19@example.com;(81) 90000-0019;Salvador;Nordeste;10/04/2025;
+C0020;Gabriela Farias Oliveira;000.000.020-54;gabriela.farias.oliveira.20@example.com;(11) 90000-0020;Rio de Janeiro;Sudeste;01/10/2023;
+C0021;Ana Hora Queiroz;000.000.021-35;ana.hora.queiroz.21@example.com;(41) 90000-0021;Joinville;Sul;06/04/2025;
+C0022;Marina Duarte Silveira;000.000.022-16;marina.duarte.silveira.22@example.com;(11) 90000-0022;Campinas;Sudeste;13/04/2024;
+C0023;Marina Hora Ramos;000.000.023-05;marina.hora.ramos.23@example.com;(11) 90000-0023;S. Paulo;Sudeste;20/06/2023;
+C0024;Ana Campos Vieira;000.000.024-88;ana.campos.vieira.24@example.com;(91) 90000-0024;Manaus;Norte;29/03/2023;
+C0025;Vitor Hora Queiroz;000.000.025-69;vitor.hora.queiroz.25@example.com;(41) 90000-0025;Curitiba;Sul;18/12/2023;
+C0026;Davi Izidoro Nunes;000.000.026-40;davi.izidoro.nunes.26@example.com;(11) 90000-0026;Rio de Janeiro;Sudeste;21/01/2023;
+C0027;Ana Esteves Oliveira;000.000.027-20;ana.esteves.oliveira.27@example.com;(62) 90000-0027;Brasília;Centro-Oeste;04/02/2024;
+C0028;Iris Izidoro Ramos;000.000.028-01;iris.izidoro.ramos.28@example.com;(41) 90000-0028;Curitiba;Sul;30/04/2025;
+C0029;Olivia Jardim Teixeira;000.000.029-92;olivia.jardim.teixeira.29@example.com;(11) 90000-0029;Rio de Janeiro;Sudeste;08/03/2023;
+C0030;Samuel Campos Teixeira;000.000.030-26;samuel.campos.teixeira.30@example.com;(41) 90000-0030;Joinville;Sul;12/06/2025;
+C0031;Vitor Alves Nunes;000.000.031-07;vitor.alves.nunes.31@example.com;(81) 90000-0031;Recife;Nordeste;07/02/2025;
+C0032;Samuel Alves Queiroz;000.000.032-98;samuel.alves.queiroz.32@example.com;(81) 90000-0032;Fortaleza;Nordeste;18/01/2024;
+C0033;Davi Izidoro Lima;000.000.033-79;davi.izidoro.lima.33@example.com;(41) 90000-0033;Curitiba;Sul;18/12/2024;
+C0034;Rita Hora Teixeira;000.000.034-50;rita.hora.teixeira.34@example.com;(81) 90000-0034;Recife;Nordeste;15/05/2023;
+C0035;Karina Jardim Teixeira;000.000.035-30;karina.jardim.teixeira.35@example.com;(11) 90000-0035;Campinas;Sudeste;23/07/2023;
+C0036;Paulo Izidoro Oliveira;000.000.036-11;paulo.izidoro.oliveira.36@example.com;(41) 90000-0036;Joinville;Sul;13/01/2024;
+C0037;Iris Izidoro Oliveira;000.000.037-00;iris.izidoro.oliveira.37@example.com;(91) 90000-0037;Manaus;Norte;11/02/2025;
+C0038;Karina Barros Oliveira;000.000.038-83;karina.barros.oliveira.38@example.com;(11) 90000-0038;Rio de Janeiro;Sudeste;18/04/2025;
+C0039;Davi Campos Queiroz;000.000.039-64;davi.campos.queiroz.39@example.com;(11) 90000-0039;Campinas;Sudeste;15/10/2024;
+C0040;Heitor Barros Ramos;000.000.040-06;heitor.barros.ramos.40@example.com;(91) 90000-0040;Manaus;Norte;16/01/2025;
+C0041;Fabio Gomes Teixeira;000.000.041-89;fabio.gomes.teixeira.41@example.com;(62) 90000-0041;Brasília;Centro-Oeste;19/07/2024;
+C0042;Carla Farias Lima;000.000.042-60;carla.farias.lima.42@example.com;(11) 90000-0042;Belo Horizonte;Sudeste;12/12/2023;
+C0043;Marina Farias Teixeira;000.000.043-40;marina.farias.teixeira.43@example.com;(81) 90000-0043;Fortaleza;Nordeste;02/09/2024;
+C0044;Heitor Barros Moraes;000.000.044-21;heitor.barros.moraes.44@example.com;(11) 90000-0044;Belo Horizonte;Sudeste;26/09/2024;Pediu para falar com Iris antes da entrega.
+C0045;Nelson Esteves Ramos;000.000.045-02;nelson.esteves.ramos.45@example.com;(81) 90000-0045;Recife;Nordeste;30/12/2023;
+C0046;Karina Barros Prado;000.000.046-93;karina.barros.prado.46@example.com;(41) 90000-0046;Curitiba;Sul;05/04/2023;
+C0047;Carla Esteves Lima;000.000.047-74;carla.esteves.lima.47@example.com;(41) 90000-0047;Joinville;Sul;02/04/2025;
+C0048;Heitor Barros Prado;000.000.048-55;heitor.barros.prado.48@example.com;(11) 90000-0048;São Paulo;Sudeste;24/03/2024;Recebe no trabalho, portaria 2.
+C0049;Bruno Izidoro Oliveira;000.000.049-36;bruno.izidoro.oliveira.49@example.com;(81) 90000-0049;Recife;Nordeste;17/01/2025;
+C0050;Joao Esteves Teixeira;000.000.050-70;joao.esteves.teixeira.50@example.com;(11) 90000-0050;Campinas;Sudeste;08/09/2024;
+C0051;Iris Farias Lima;000.000.051-50;iris.farias.lima.51@example.com;(81) 90000-0051;Salvador;Nordeste;25/05/2025;Pediu para falar com Rita antes da entrega.
+C0052;Olivia Barros Ramos;000.000.052-31;olivia.barros.ramos.52@example.com;(41) 90000-0052;Joinville;Sul;11/02/2024;
+C0053;Rita Esteves Oliveira;000.000.053-12;rita.esteves.oliveira.53@example.com;(62) 90000-0053;Goiânia;Centro-Oeste;16/07/2024;
+C0054;Elisa Gomes Queiroz;000.000.054-01;elisa.gomes.queiroz.54@example.com;(62) 90000-0054;Goiânia;Centro-Oeste;25/02/2023;Prefere contato pela manhã.
+C0055;Bruno Barros Ramos;000.000.055-84;bruno.barros.ramos.55@example.com;(41) 90000-0055;Joinville;Sul;15/08/2023;
+C0056;Joao Alves Silveira;000.000.056-65;joao.alves.silveira.56@example.com;(41) 90000-0056;Curitiba;Sul;21/01/2025;
+C0057;Lucio Farias Teixeira;000.000.057-46;lucio.farias.teixeira.57@example.com;(11) 90000-0057;Belo Horizonte;Sudeste;24/10/2024;Cliente antigo, comprava na loja da rua.
+C0058;Ana Farias Ramos;000.000.058-27;ana.farias.ramos.58@example.com;(11) 90000-0058;São Paulo;Sudeste;02/03/2024;
+C0059;Heitor Izidoro Lima;000.000.059-08;heitor.izidoro.lima.59@example.com;(81) 90000-0059;Recife;Nordeste;04/10/2024;
+C0060;Tania Alves Ramos;000.000.060-41;tania.alves.ramos.60@example.com;(11) 90000-0060;São Paulo;Sudeste;29/08/2024;
+C0061;Tania Izidoro Nunes;000.000.061-22;tania.izidoro.nunes.61@example.com;(11) 90000-0061;Rio de Janeiro;Sudeste;11/05/2023;
+C0062;Elisa Esteves Vieira;000.000.062-03;elisa.esteves.vieira.62@example.com;(91) 90000-0062;Belém;Norte;18/05/2025;
+C0063;Rita Gomes Teixeira;000.000.063-94;rita.gomes.teixeira.63@example.com;(81) 90000-0063;Recife;Nordeste;12/01/2024;
+C0064;Ana Jardim Oliveira;000.000.064-75;ana.jardim.oliveira.64@example.com;(41) 90000-0064;Curitiba;Sul;31/05/2025;Cliente antigo, comprava na loja da rua.
+C0065;Olivia Izidoro Lima;000.000.065-56;olivia.izidoro.lima.65@example.com;(11) 90000-0065;S. Paulo;Sudeste;29/09/2023;
+C0066;Iris Alves Silveira;000.000.066-37;iris.alves.silveira.66@example.com;(11) 90000-0066;S. Paulo;Sudeste;27/05/2023;
+C0067;Carla Izidoro Moraes;000.000.067-18;carla.izidoro.moraes.67@example.com;(62) 90000-0067;Brasília;Centro-Oeste;16/10/2024;
+C0068;Heitor Duarte Oliveira;000.000.068-07;heitor.duarte.oliveira.68@example.com;(62) 90000-0068;Brasília;Centro-Oeste;12/02/2024;
+C0069;Joao Alves Vieira;000.000.069-80;joao.alves.vieira.69@example.com;(11) 90000-0069;Campinas;Sudeste;13/04/2025;
+C0070;Joao Jardim Vieira;000.000.070-13;joao.jardim.vieira.70@example.com;(11) 90000-0070;Campinas;Sudeste;19/06/2025;
+C0071;Davi Duarte Silveira;000.000.071-02;davi.duarte.silveira.71@example.com;(41) 90000-0071;Porto Alegre;Sul;07/07/2023;
+C0072;Olivia Barros Teixeira;000.000.072-85;olivia.barros.teixeira.72@example.com;(41) 90000-0072;Curitiba;Sul;16/08/2024;
+C0073;Ana Esteves Silveira;000.000.073-66;ana.esteves.silveira.73@example.com;(91) 90000-0073;Belém;Norte;15/03/2023;
+C0074;Iris Gomes Oliveira;000.000.074-47;iris.gomes.oliveira.74@example.com;(91) 90000-0074;Belém;Norte;16/04/2025;
+C0075;Rita Esteves Queiroz;000.000.075-28;rita.esteves.queiroz.75@example.com;(11) 90000-0075;Campinas;Sudeste;23/10/2023;
+C0076;Davi Farias Oliveira;000.000.076-09;davi.farias.oliveira.76@example.com;(41) 90000-0076;Porto Alegre;Sul;16/01/2023;
+C0077;Ana Hora Silveira;000.000.077-90;ana.hora.silveira.77@example.com;(11) 90000-0077;Rio de Janeiro;Sudeste;26/08/2024;
+C0078;Marina Farias Moraes;000.000.078-70;marina.farias.moraes.78@example.com;(11) 90000-0078;Belo Horizonte;Sudeste;30/06/2025;
+C0079;Marina Barros Oliveira;000.000.079-51;marina.barros.oliveira.79@example.com;(11) 90000-0079;S. Paulo;Sudeste;05/06/2023;
+C0080;Marina Gomes Vieira;000.000.080-95;marina.gomes.vieira.80@example.com;(11) 90000-0080;São Paulo;Sudeste;27/06/2024;
+C0081;Bruno Esteves Moraes;000.000.081-76;bruno.esteves.moraes.81@example.com;(81) 90000-0081;Recife;Nordeste;28/02/2023;
+C0082;Elisa Duarte Prado;000.000.082-57;elisa.duarte.prado.82@example.com;(81) 90000-0082;Salvador;Nordeste;25/01/2024;
+C0083;Nelson Alves Ramos;000.000.083-38;nelson.alves.ramos.83@example.com;(81) 90000-0083;Fortaleza;Nordeste;17/12/2023;
+C0084;Nelson Hora Vieira;000.000.084-19;nelson.hora.vieira.84@example.com;(11) 90000-0084;Campinas;Sudeste;11/09/2023;
+C0085;Samuel Campos Nunes;000.000.085-08;samuel.campos.nunes.85@example.com;(41) 90000-0085;Porto Alegre;Sul;03/05/2024;
+C0086;Iris Gomes Oliveira;000.000.086-80;iris.gomes.oliveira.86@example.com;(11) 90000-0086;Belo Horizonte;Sudeste;23/02/2024;
+C0087;Fabio Campos Moraes;000.000.087-61;fabio.campos.moraes.87@example.com;(11) 90000-0087;Campinas;Sudeste;05/02/2024;
+C0088;Heitor Hora Queiroz;000.000.088-42;heitor.hora.queiroz.88@example.com;(41) 90000-0088;Porto Alegre;Sul;20/04/2024;Pediu para falar com Heitor antes da entrega.
+C0089;Karina Izidoro Moraes;000.000.089-23;karina.izidoro.moraes.89@example.com;(11) 90000-0089;Belo Horizonte;Sudeste;30/10/2024;
+C0090;Gabriela Alves Ramos;000.000.090-67;gabriela.alves.ramos.90@example.com;(81) 90000-0090;Salvador;Nordeste;04/05/2024;
+C0091;Iris Farias Lima;000.000.091-48;iris.farias.lima.91@example.com;(11) 90000-0091;Rio de Janeiro;Sudeste;20/09/2024;
+C0092;Rita Izidoro Oliveira;000.000.092-29;rita.izidoro.oliveira.92@example.com;(11) 90000-0092;S. Paulo;Sudeste;27/09/2024;
+C0093;Olivia Gomes Prado;000.000.093-00;olivia.gomes.prado.93@example.com;(11) 90000-0093;São Paulo;Sudeste;21/02/2025;Recebe no trabalho, portaria 2.
+C0094;Carla Gomes Teixeira;000.000.094-90;carla.gomes.teixeira.94@example.com;(41) 90000-0094;Porto Alegre;Sul;29/03/2024;
+C0095;Elisa Campos Teixeira;000.000.095-71;elisa.campos.teixeira.95@example.com;(11) 90000-0095;São Paulo;Sudeste;09/03/2023;
+C0096;Olivia Barros Teixeira;000.000.096-52;olivia.barros.teixeira.96@example.com;(81) 90000-0096;Recife;Nordeste;30/06/2025;
+C0097;Bruno Esteves Nunes;000.000.097-33;bruno.esteves.nunes.97@example.com;(11) 90000-0097;Belo Horizonte;Sudeste;08/01/2024;
+C0098;Davi Barros Moraes;000.000.098-14;davi.barros.moraes.98@example.com;(81) 90000-0098;Salvador;Nordeste;11/01/2024;
+C0099;Iris Duarte Vieira;000.000.099-03;iris.duarte.vieira.99@example.com;(11) 90000-0099;São Paulo;Sudeste;21/06/2025;
+C0100;Iris Farias Oliveira;000.000.100-73;iris.farias.oliveira.100@example.com;(91) 90000-0100;Manaus;Norte;10/01/2024;
+C0101;Nelson Esteves Lima;000.000.101-54;nelson.esteves.lima.101@example.com;(11) 90000-0101;São Paulo;Sudeste;15/12/2024;
+C0102;Nelson Barros Prado;000.000.102-35;nelson.barros.prado.102@example.com;(81) 90000-0102;Recife;Nordeste;18/08/2023;
+C0103;Paulo Alves Queiroz;000.000.103-16;paulo.alves.queiroz.103@example.com;(11) 90000-0103;Rio de Janeiro;Sudeste;25/06/2024;
+C0104;Joao Izidoro Moraes;000.000.104-05;joao.izidoro.moraes.104@example.com;(11) 90000-0104;Campinas;Sudeste;10/02/2024;
+C0105;Gabriela Duarte Silveira;000.000.105-88;gabriela.duarte.silveira.105@example.com;(11) 90000-0105;Campinas;Sudeste;03/10/2024;
+C0106;Vitor Hora Vieira;000.000.106-69;vitor.hora.vieira.106@example.com;(11) 90000-0106;Campinas;Sudeste;15/11/2024;
+C0107;Bruno Jardim Nunes;000.000.107-40;bruno.jardim.nunes.107@example.com;(62) 90000-0107;Brasília;Centro-Oeste;07/05/2025;
+C0108;Elisa Gomes Lima;000.000.108-20;elisa.gomes.lima.108@example.com;(91) 90000-0108;Belém;Norte;25/12/2024;
+C0109;Karina Barros Moraes;000.000.109-01;karina.barros.moraes.109@example.com;(62) 90000-0109;Goiânia;Centro-Oeste;29/07/2024;
+C0110;Rita Hora Lima;000.000.110-45;rita.hora.lima.110@example.com;(81) 90000-0110;Salvador;Nordeste;21/08/2023;
+C0111;Karina Hora Nunes;000.000.111-26;karina.hora.nunes.111@example.com;(62) 90000-0111;Goiânia;Centro-Oeste;29/06/2025;Prefere contato pela manhã.
+C0112;Davi Izidoro Oliveira;000.000.112-07;davi.izidoro.oliveira.112@example.com;(41) 90000-0112;Porto Alegre;Sul;01/07/2024;
+C0113;Nelson Barros Lima;000.000.113-98;nelson.barros.lima.113@example.com;(11) 90000-0113;Rio de Janeiro;Sudeste;13/12/2024;
+C0114;Gabriela Farias Queiroz;000.000.114-79;gabriela.farias.queiroz.114@example.com;(62) 90000-0114;Brasília;Centro-Oeste;31/05/2025;
+C0115;Marina Alves Ramos;000.000.115-50;marina.alves.ramos.115@example.com;(11) 90000-0115;São Paulo;Sudeste;13/03/2024;Prefere contato pela manhã.
+C0116;Carla Jardim Queiroz;000.000.116-30;carla.jardim.queiroz.116@example.com;(11) 90000-0116;Belo Horizonte;Sudeste;26/09/2024;
+C0117;Bruno Esteves Queiroz;000.000.117-11;bruno.esteves.queiroz.117@example.com;(91) 90000-0117;Manaus;Norte;31/08/2024;Prefere contato pela manhã.
+C0118;Davi Hora Silveira;000.000.118-00;davi.hora.silveira.118@example.com;(62) 90000-0118;Brasília;Centro-Oeste;15/04/2023;
+C0119;Paulo Campos Silveira;000.000.119-83;paulo.campos.silveira.119@example.com;(41) 90000-0119;Curitiba;Sul;23/06/2025;
+C0120;Elisa Jardim Oliveira;000.000.120-17;elisa.jardim.oliveira.120@example.com;(81) 90000-0120;Salvador;Nordeste;01/02/2023;
+C0121;Vitor Barros Teixeira;000.000.121-06;vitor.barros.teixeira.121@example.com;(11) 90000-0121;Campinas;Sudeste;26/05/2024;
+C0122;Carla Alves Silveira;000.000.122-89;carla.alves.silveira.122@example.com;(11) 90000-0122;Belo Horizonte;Sudeste;18/01/2025;
+C0123;Carla Esteves Vieira;000.000.123-60;carla.esteves.vieira.123@example.com;(62) 90000-0123;Goiânia;Centro-Oeste;30/11/2024;Recebe no trabalho, portaria 2.
+C0124;Elisa Gomes Silveira;000.000.124-40;elisa.gomes.silveira.124@example.com;(11) 90000-0124;Campinas;Sudeste;28/05/2023;
+C0125;Davi Esteves Prado;000.000.125-21;davi.esteves.prado.125@example.com;(81) 90000-0125;Salvador;Nordeste;29/11/2023;
+C0126;Iris Duarte Silveira;000.000.126-02;iris.duarte.silveira.126@example.com;(11) 90000-0126;Campinas;Sudeste;23/12/2024;
+C0127;Tania Duarte Queiroz;000.000.127-93;tania.duarte.queiroz.127@example.com;(11) 90000-0127;São Paulo;Sudeste;22/05/2024;
+C0128;Rita Duarte Moraes;000.000.128-74;rita.duarte.moraes.128@example.com;(11) 90000-0128;Rio de Janeiro;Sudeste;25/05/2025;Recebe no trabalho, portaria 2.
+C0129;Lucio Alves Prado;000.000.129-55;lucio.alves.prado.129@example.com;(62) 90000-0129;Goiânia;Centro-Oeste;01/03/2025;Pediu para falar com Carla antes da entrega.
+C0130;Fabio Hora Vieira;000.000.130-99;fabio.hora.vieira.130@example.com;(11) 90000-0130;Belo Horizonte;Sudeste;30/04/2023;
+C0131;Davi Jardim Vieira;000.000.131-70;davi.jardim.vieira.131@example.com;(91) 90000-0131;Manaus;Norte;21/11/2024;Cliente antigo, comprava na loja da rua.
+C0132;Iris Alves Vieira;000.000.132-50;iris.alves.vieira.132@example.com;(11) 90000-0132;Campinas;Sudeste;20/03/2023;Cliente antigo, comprava na loja da rua.
+C0133;Fabio Jardim Prado;000.000.133-31;fabio.jardim.prado.133@example.com;(81) 90000-0133;Recife;Nordeste;05/12/2024;Recebe no trabalho, portaria 2.
+C0134;Nelson Barros Ramos;000.000.134-12;nelson.barros.ramos.134@example.com;(41) 90000-0134;Joinville;Sul;16/12/2023;
+C0135;Fabio Gomes Prado;000.000.135-01;fabio.gomes.prado.135@example.com;(41) 90000-0135;Porto Alegre;Sul;14/09/2024;
+C0136;Bruno Esteves Vieira;000.000.136-84;bruno.esteves.vieira.136@example.com;(11) 90000-0136;Belo Horizonte;Sudeste;03/05/2024;
+C0137;Lucio Duarte Ramos;000.000.137-65;lucio.duarte.ramos.137@example.com;(62) 90000-0137;Brasília;Centro-Oeste;05/12/2024;
+C0138;Fabio Gomes Moraes;000.000.138-46;fabio.gomes.moraes.138@example.com;(41) 90000-0138;Curitiba;Sul;12/05/2024;
+C0139;Fabio Campos Lima;000.000.139-27;fabio.campos.lima.139@example.com;(11) 90000-0139;S. Paulo;Sudeste;15/12/2023;Recebe no trabalho, portaria 2.
+C0140;Lucio Izidoro Nunes;000.000.140-60;lucio.izidoro.nunes.140@example.com;(41) 90000-0140;Curitiba;Sul;10/07/2024;
+C0141;Carla Barros Ramos;000.000.141-41;carla.barros.ramos.141@example.com;(41) 90000-0141;Porto Alegre;Sul;22/05/2023;
+C0142;Gabriela Esteves Nunes;000.000.142-22;gabriela.esteves.nunes.142@example.com;(91) 90000-0142;Belém;Norte;23/02/2024;
+C0143;Marina Barros Vieira;000.000.143-03;marina.barros.vieira.143@example.com;(41) 90000-0143;Joinville;Sul;10/03/2023;
+C0144;Heitor Jardim Ramos;000.000.144-94;heitor.jardim.ramos.144@example.com;(81) 90000-0144;Fortaleza;Nordeste;16/02/2023;
+C0145;Tania Duarte Lima;000.000.145-75;tania.duarte.lima.145@example.com;(41) 90000-0145;Porto Alegre;Sul;18/01/2024;
+C0146;Elisa Duarte Oliveira;000.000.146-56;elisa.duarte.oliveira.146@example.com;(11) 90000-0146;SAO PAULO;Sudeste;04/12/2023;
+C0147;Karina Barros Ramos;000.000.147-37;karina.barros.ramos.147@example.com;(81) 90000-0147;Fortaleza;Nordeste;22/03/2024;
+C0148;Joao Gomes Prado;000.000.148-18;joao.gomes.prado.148@example.com;(81) 90000-0148;Fortaleza;Nordeste;19/10/2024;
+C0149;Olivia Izidoro Silveira;000.000.149-07;olivia.izidoro.silveira.149@example.com;(81) 90000-0149;Recife;Nordeste;08/06/2025;Recebe no trabalho, portaria 2.
+C0150;Vitor Hora Nunes;000.000.150-32;vitor.hora.nunes.150@example.com;(11) 90000-0150;Rio de Janeiro;Sudeste;18/05/2024;Pediu para falar com Lucio antes da entrega.
+C0151;Carla Hora Teixeira;000.000.151-13;carla.hora.teixeira.151@example.com;(41) 90000-0151;Joinville;Sul;29/08/2023;Pediu para falar com Carla antes da entrega.
+C0152;Karina Izidoro Moraes;000.000.152-02;karina.izidoro.moraes.152@example.com;(91) 90000-0152;Belém;Norte;23/05/2023;
+C0153;Elisa Alves Moraes;000.000.153-85;elisa.alves.moraes.153@example.com;(11) 90000-0153;São Paulo;Sudeste;15/12/2024;Recebe no trabalho, portaria 2.
+C0154;Fabio Duarte Moraes;000.000.154-66;fabio.duarte.moraes.154@example.com;(91) 90000-0154;Manaus;Norte;15/10/2023;
+C0155;Vitor Esteves Silveira;000.000.155-47;vitor.esteves.silveira.155@example.com;(11) 90000-0155;Campinas;Sudeste;14/10/2024;
+C0156;Gabriela Jardim Prado;000.000.156-28;gabriela.jardim.prado.156@example.com;(62) 90000-0156;Goiânia;Centro-Oeste;09/08/2024;
+C0157;Marina Campos Prado;000.000.157-09;marina.campos.prado.157@example.com;(11) 90000-0157;Belo Horizonte;Sudeste;11/06/2024;
+C0158;Davi Izidoro Lima;000.000.158-90;davi.izidoro.lima.158@example.com;(81) 90000-0158;Fortaleza;Nordeste;04/02/2023;
+C0159;Samuel Izidoro Vieira;000.000.159-70;samuel.izidoro.vieira.159@example.com;(62) 90000-0159;Goiânia;Centro-Oeste;16/10/2024;
+C0160;Marina Farias Prado;000.000.160-04;marina.farias.prado.160@example.com;(81) 90000-0160;Salvador;Nordeste;19/06/2024;
+C0161;Carla Hora Oliveira;000.000.161-95;carla.hora.oliveira.161@example.com;(11) 90000-0161;Campinas;Sudeste;10/10/2023;
+C0162;Rita Esteves Prado;000.000.162-76;rita.esteves.prado.162@example.com;(11) 90000-0162;Belo Horizonte;Sudeste;12/06/2023;Prefere contato pela manhã.
+C0163;Vitor Gomes Ramos;000.000.163-57;vitor.gomes.ramos.163@example.com;(11) 90000-0163;Belo Horizonte;Sudeste;14/05/2025;Pediu para falar com Vitor antes da entrega.
+C0164;Ana Alves Lima;000.000.164-38;ana.alves.lima.164@example.com;(81) 90000-0164;Fortaleza;Nordeste;03/07/2024;
+C0165;Samuel Duarte Ramos;000.000.165-19;samuel.duarte.ramos.165@example.com;(41) 90000-0165;Joinville;Sul;27/08/2024;
+C0166;Vitor Hora Nunes;000.000.166-08;vitor.hora.nunes.166@example.com;(11) 90000-0166;Campinas;Sudeste;17/06/2025;
+C0167;Elisa Hora Moraes;000.000.167-80;elisa.hora.moraes.167@example.com;(11) 90000-0167;S. Paulo;Sudeste;17/09/2023;Cliente antigo, comprava na loja da rua.
+C0168;Ana Alves Teixeira;000.000.168-61;ana.alves.teixeira.168@example.com;(81) 90000-0168;Salvador;Nordeste;01/11/2023;
+C0169;Rita Hora Oliveira;000.000.169-42;rita.hora.oliveira.169@example.com;(41) 90000-0169;Curitiba;Sul;01/07/2025;Prefere contato pela manhã.
+C0170;Fabio Alves Moraes;000.000.170-86;fabio.alves.moraes.170@example.com;(11) 90000-0170;São Paulo;Sudeste;13/10/2023;
+C0171;Elisa Gomes Oliveira;000.000.171-67;elisa.gomes.oliveira.171@example.com;(91) 90000-0171;Manaus;Norte;22/03/2023;
+C0172;Carla Esteves Lima;000.000.172-48;carla.esteves.lima.172@example.com;(41) 90000-0172;Joinville;Sul;22/04/2023;
+C0173;Marina Gomes Silveira;000.000.173-29;marina.gomes.silveira.173@example.com;(41) 90000-0173;Curitiba;Sul;03/06/2023;
+C0174;Davi Esteves Oliveira;000.000.174-00;davi.esteves.oliveira.174@example.com;(11) 90000-0174;S. Paulo;Sudeste;25/02/2025;
+C0175;Iris Alves Prado;000.000.175-90;iris.alves.prado.175@example.com;(81) 90000-0175;Fortaleza;Nordeste;12/12/2023;
+C0176;Rita Esteves Prado;000.000.176-71;rita.esteves.prado.176@example.com;(81) 90000-0176;Fortaleza;Nordeste;21/11/2024;Prefere contato pela manhã.
+C0177;Heitor Duarte Nunes;000.000.177-52;heitor.duarte.nunes.177@example.com;(11) 90000-0177;Belo Horizonte;Sudeste;17/12/2024;
+C0178;Heitor Gomes Teixeira;000.000.178-33;heitor.gomes.teixeira.178@example.com;(11) 90000-0178;Rio de Janeiro;Sudeste;05/03/2024;
+C0179;Ana Gomes Oliveira;000.000.179-14;ana.gomes.oliveira.179@example.com;(81) 90000-0179;Fortaleza;Nordeste;20/08/2024;
+C0180;Tania Barros Vieira;000.000.180-58;tania.barros.vieira.180@example.com;(11) 90000-0180;Campinas;Sudeste;03/02/2025;Prefere contato pela manhã.
+C0181;Fabio Farias Nunes;000.000.181-39;fabio.farias.nunes.181@example.com;(81) 90000-0181;Fortaleza;Nordeste;02/06/2025;Pediu para falar com Bruno antes da entrega.
+C0182;Bruno Barros Vieira;000.000.182-10;bruno.barros.vieira.182@example.com;(81) 90000-0182;Salvador;Nordeste;09/12/2024;
+C0183;Carla Gomes Moraes;000.000.183-09;carla.gomes.moraes.183@example.com;(81) 90000-0183;Recife;Nordeste;03/12/2024;
+C0184;Carla Esteves Silveira;000.000.184-81;carla.esteves.silveira.184@example.com;(11) 90000-0184;SAO PAULO;Sudeste;16/02/2025;Pediu para falar com Joao antes da entrega.
+C0185;Nelson Esteves Lima;000.000.185-62;nelson.esteves.lima.185@example.com;(11) 90000-0185;Belo Horizonte;Sudeste;12/10/2024;
+C0186;Lucio Farias Vieira;000.000.186-43;lucio.farias.vieira.186@example.com;(11) 90000-0186;Rio de Janeiro;Sudeste;11/02/2023;
+C0187;Nelson Alves Ramos;000.000.187-24;nelson.alves.ramos.187@example.com;(81) 90000-0187;Fortaleza;Nordeste;02/05/2023;Recebe no trabalho, portaria 2.
+C0188;Gabriela Barros Vieira;000.000.188-05;gabriela.barros.vieira.188@example.com;(41) 90000-0188;Porto Alegre;Sul;08/01/2025;
+C0189;Joao Alves Lima;000.000.189-96;joao.alves.lima.189@example.com;(41) 90000-0189;Porto Alegre;Sul;15/02/2024;Pediu para falar com Paulo antes da entrega.
+C0190;Rita Esteves Vieira;000.000.190-20;rita.esteves.vieira.190@example.com;(41) 90000-0190;Curitiba;Sul;14/09/2024;
+C0191;Heitor Hora Nunes;000.000.191-00;heitor.hora.nunes.191@example.com;(91) 90000-0191;Belém;Norte;19/09/2023;
+C0192;Samuel Barros Queiroz;000.000.192-91;samuel.barros.queiroz.192@example.com;(41) 90000-0192;Porto Alegre;Sul;26/03/2025;
+C0193;Carla Gomes Lima;000.000.193-72;carla.gomes.lima.193@example.com;(11) 90000-0193;Belo Horizonte;Sudeste;02/12/2024;
+C0194;Samuel Izidoro Nunes;000.000.194-53;samuel.izidoro.nunes.194@example.com;(41) 90000-0194;Porto Alegre;Sul;25/09/2023;
+C0195;Samuel Jardim Vieira;000.000.195-34;samuel.jardim.vieira.195@example.com;(41) 90000-0195;Joinville;Sul;28/05/2025;
+C0196;Elisa Hora Teixeira;000.000.196-15;elisa.hora.teixeira.196@example.com;(11) 90000-0196;Belo Horizonte;Sudeste;09/01/2025;
+C0197;Iris Jardim Oliveira;000.000.197-04;iris.jardim.oliveira.197@example.com;(81) 90000-0197;Recife;Nordeste;24/07/2024;
+C0198;Heitor Izidoro Oliveira;000.000.198-87;heitor.izidoro.oliveira.198@example.com;(62) 90000-0198;Brasília;Centro-Oeste;27/08/2024;
+C0199;Vitor Campos Nunes;000.000.199-68;vitor.campos.nunes.199@example.com;(62) 90000-0199;Goiânia;Centro-Oeste;22/06/2023;
+C0200;Fabio Duarte Queiroz;000.000.200-36;fabio.duarte.queiroz.200@example.com;(41) 90000-0200;Curitiba;Sul;10/10/2024;
+C0201;Davi Campos Moraes;000.000.201-17;davi.campos.moraes.201@example.com;(81) 90000-0201;Recife;Nordeste;03/06/2024;
+C0202;Joao Esteves Ramos;000.000.202-06;joao.esteves.ramos.202@example.com;(11) 90000-0202;Belo Horizonte;Sudeste;13/12/2024;Prefere contato pela manhã.
+C0203;Marina Hora Lima;000.000.203-89;marina.hora.lima.203@example.com;(11) 90000-0203;S. Paulo;Sudeste;19/05/2024;
+C0204;Heitor Izidoro Prado;000.000.204-60;heitor.izidoro.prado.204@example.com;(41) 90000-0204;Porto Alegre;Sul;09/06/2025;Recebe no trabalho, portaria 2.
+C0205;Nelson Jardim Vieira;000.000.205-40;nelson.jardim.vieira.205@example.com;(81) 90000-0205;Fortaleza;Nordeste;08/09/2023;
+C0206;Tania Duarte Nunes;000.000.206-21;tania.duarte.nunes.206@example.com;(11) 90000-0206;SAO PAULO;Sudeste;24/03/2024;
+C0207;Davi Gomes Oliveira;000.000.207-02;davi.gomes.oliveira.207@example.com;(11) 90000-0207;Rio de Janeiro;Sudeste;02/07/2023;
+C0208;Nelson Hora Silveira;000.000.208-93;nelson.hora.silveira.208@example.com;(11) 90000-0208;São Paulo;Sudeste;04/10/2023;
+C0209;Fabio Farias Lima;000.000.209-74;fabio.farias.lima.209@example.com;(41) 90000-0209;Porto Alegre;Sul;03/03/2023;
+C0210;Bruno Esteves Teixeira;000.000.210-08;bruno.esteves.teixeira.210@example.com;(91) 90000-0210;Belém;Norte;18/01/2025;
+C0211;Gabriela Izidoro Queiroz;000.000.211-99;gabriela.izidoro.queiroz.211@example.com;(91) 90000-0211;Belém;Norte;15/02/2023;
+C0212;Paulo Izidoro Lima;000.000.212-70;paulo.izidoro.lima.212@example.com;(41) 90000-0212;Joinville;Sul;12/04/2023;
+C0213;Nelson Hora Oliveira;000.000.213-50;nelson.hora.oliveira.213@example.com;(41) 90000-0213;Joinville;Sul;25/12/2024;
+C0214;Davi Jardim Queiroz;000.000.214-31;davi.jardim.queiroz.214@example.com;(81) 90000-0214;Fortaleza;Nordeste;05/05/2025;
+C0215;Bruno Alves Moraes;000.000.215-12;bruno.alves.moraes.215@example.com;(11) 90000-0215;Rio de Janeiro;Sudeste;27/04/2024;
+C0216;Tania Esteves Moraes;000.000.216-01;tania.esteves.moraes.216@example.com;(81) 90000-0216;Recife;Nordeste;25/08/2024;
+C0217;Rita Duarte Ramos;000.000.217-84;rita.duarte.ramos.217@example.com;(91) 90000-0217;Manaus;Norte;26/11/2024;
+C0218;Carla Duarte Silveira;000.000.218-65;carla.duarte.silveira.218@example.com;(91) 90000-0218;Belém;Norte;20/03/2023;
+C0219;Nelson Hora Prado;000.000.219-46;nelson.hora.prado.219@example.com;(11) 90000-0219;Campinas;Sudeste;25/04/2023;
+C0220;Heitor Esteves Ramos;000.000.220-80;heitor.esteves.ramos.220@example.com;(11) 90000-0220;Belo Horizonte;Sudeste;21/04/2024;
+C0221;Iris Farias Oliveira;000.000.221-60;iris.farias.oliveira.221@example.com;(41) 90000-0221;Joinville;Sul;26/08/2024;
+C0222;Vitor Barros Queiroz;000.000.222-41;vitor.barros.queiroz.222@example.com;(41) 90000-0222;Curitiba;Sul;25/08/2024;
+C0223;Tania Farias Nunes;000.000.223-22;tania.farias.nunes.223@example.com;(11) 90000-0223;Belo Horizonte;Sudeste;22/09/2023;
+C0224;Gabriela Barros Prado;000.000.224-03;gabriela.barros.prado.224@example.com;(81) 90000-0224;Salvador;Nordeste;18/10/2023;Pediu para falar com Heitor antes da entrega.
+C0225;Olivia Farias Nunes;000.000.225-94;olivia.farias.nunes.225@example.com;(11) 90000-0225;Campinas;Sudeste;15/05/2024;
+C0226;Vitor Barros Teixeira;000.000.226-75;vitor.barros.teixeira.226@example.com;(11) 90000-0226;Belo Horizonte;Sudeste;11/12/2024;
+C0227;Carla Hora Moraes;000.000.227-56;carla.hora.moraes.227@example.com;(11) 90000-0227;SAO PAULO;Sudeste;04/10/2024;
+C0228;Paulo Hora Teixeira;000.000.228-37;paulo.hora.teixeira.228@example.com;(62) 90000-0228;Goiânia;Centro-Oeste;22/02/2024;
+C0229;Paulo Duarte Silveira;000.000.229-18;paulo.duarte.silveira.229@example.com;(11) 90000-0229;Campinas;Sudeste;27/12/2023;
+C0230;Fabio Farias Silveira;000.000.230-51;fabio.farias.silveira.230@example.com;(81) 90000-0230;Fortaleza;Nordeste;03/12/2023;
+C0231;Olivia Farias Ramos;000.000.231-32;olivia.farias.ramos.231@example.com;(11) 90000-0231;Rio de Janeiro;Sudeste;09/08/2023;Cliente antigo, comprava na loja da rua.
+C0232;Bruno Farias Moraes;000.000.232-13;bruno.farias.moraes.232@example.com;(11) 90000-0232;Rio de Janeiro;Sudeste;21/02/2024;
+C0233;Gabriela Gomes Nunes;000.000.233-02;gabriela.gomes.nunes.233@example.com;(11) 90000-0233;Belo Horizonte;Sudeste;27/03/2025;
+C0234;Paulo Izidoro Teixeira;000.000.234-85;paulo.izidoro.teixeira.234@example.com;(11) 90000-0234;Campinas;Sudeste;14/09/2024;
+C0235;Samuel Alves Prado;000.000.235-66;samuel.alves.prado.235@example.com;(41) 90000-0235;Porto Alegre;Sul;03/07/2024;
+C0236;Rita Esteves Teixeira;000.000.236-47;rita.esteves.teixeira.236@example.com;(11) 90000-0236;Belo Horizonte;Sudeste;05/12/2024;
+C0237;Karina Duarte Queiroz;000.000.237-28;karina.duarte.queiroz.237@example.com;(81) 90000-0237;Fortaleza;Nordeste;29/08/2024;Prefere contato pela manhã.
+C0238;Samuel Gomes Teixeira;000.000.238-09;samuel.gomes.teixeira.238@example.com;(11) 90000-0238;S. Paulo;Sudeste;19/05/2024;
+C0239;Gabriela Hora Vieira;000.000.239-90;gabriela.hora.vieira.239@example.com;(11) 90000-0239;S. Paulo;Sudeste;16/04/2023;
+C0240;Marina Jardim Nunes;000.000.240-23;marina.jardim.nunes.240@example.com;(41) 90000-0240;Joinville;Sul;12/08/2023;
+C0241;Carla Duarte Lima;000.000.241-04;carla.duarte.lima.241@example.com;(41) 90000-0241;Joinville;Sul;22/09/2023;
+C0242;Davi Campos Lima;000.000.242-95;davi.campos.lima.242@example.com;(81) 90000-0242;Salvador;Nordeste;30/04/2023;Prefere contato pela manhã.
+C0243;Elisa Esteves Teixeira;000.000.243-76;elisa.esteves.teixeira.243@example.com;(62) 90000-0243;Brasília;Centro-Oeste;30/01/2023;
+C0244;Karina Alves Ramos;000.000.244-57;karina.alves.ramos.244@example.com;(41) 90000-0244;Joinville;Sul;13/09/2023;
+C0245;Paulo Jardim Teixeira;000.000.245-38;paulo.jardim.teixeira.245@example.com;(62) 90000-0245;Goiânia;Centro-Oeste;10/03/2023;Recebe no trabalho, portaria 2.
+C0246;Marina Hora Moraes;000.000.246-19;marina.hora.moraes.246@example.com;(81) 90000-0246;Recife;Nordeste;05/08/2023;
+C0247;Elisa Hora Ramos;000.000.247-08;elisa.hora.ramos.247@example.com;(41) 90000-0247;Joinville;Sul;19/03/2025;Recebe no trabalho, portaria 2.
+C0248;Ana Gomes Lima;000.000.248-80;ana.gomes.lima.248@example.com;(62) 90000-0248;Goiânia;Centro-Oeste;01/08/2023;
+C0249;Carla Duarte Moraes;000.000.249-61;carla.duarte.moraes.249@example.com;(91) 90000-0249;Belém;Norte;05/03/2024;Pediu para falar com Olivia antes da entrega.
+C0250;Fabio Alves Queiroz;000.000.250-03;fabio.alves.queiroz.250@example.com;(81) 90000-0250;Fortaleza;Nordeste;02/07/2023;
+C0251;Carla Esteves Teixeira;000.000.251-86;carla.esteves.teixeira.251@example.com;(11) 90000-0251;Rio de Janeiro;Sudeste;17/03/2024;
+C0252;Bruno Alves Lima;000.000.252-67;bruno.alves.lima.252@example.com;(62) 90000-0252;Goiânia;Centro-Oeste;16/06/2025;
+C0253;Vitor Barros Ramos;000.000.253-48;vitor.barros.ramos.253@example.com;(81) 90000-0253;Salvador;Nordeste;16/08/2024;
+C0254;Paulo Jardim Lima;000.000.254-29;paulo.jardim.lima.254@example.com;(11) 90000-0254;Belo Horizonte;Sudeste;20/06/2024;
+C0255;Paulo Campos Nunes;000.000.255-00;paulo.campos.nunes.255@example.com;(81) 90000-0255;Recife;Nordeste;25/06/2024;
+C0256;Nelson Hora Ramos;000.000.256-90;nelson.hora.ramos.256@example.com;(11) 90000-0256;Rio de Janeiro;Sudeste;26/09/2024;
+C0257;Joao Esteves Lima;000.000.257-71;joao.esteves.lima.257@example.com;(41) 90000-0257;Joinville;Sul;04/09/2023;
+C0258;Karina Jardim Lima;000.000.258-52;karina.jardim.lima.258@example.com;(62) 90000-0258;Goiânia;Centro-Oeste;25/10/2023;
+C0259;Heitor Gomes Ramos;000.000.259-33;heitor.gomes.ramos.259@example.com;(41) 90000-0259;Joinville;Sul;11/06/2024;
+C0260;Olivia Esteves Lima;000.000.260-77;olivia.esteves.lima.260@example.com;(62) 90000-0260;Brasília;Centro-Oeste;05/10/2024;
+C0261;Bruno Esteves Nunes;000.000.261-58;bruno.esteves.nunes.261@example.com;(11) 90000-0261;Campinas;Sudeste;24/09/2024;
+C0262;Samuel Hora Queiroz;000.000.262-39;samuel.hora.queiroz.262@example.com;(81) 90000-0262;Fortaleza;Nordeste;05/04/2025;
+C0263;Marina Duarte Oliveira;000.000.263-10;marina.duarte.oliveira.263@example.com;(41) 90000-0263;Porto Alegre;Sul;19/10/2023;Recebe no trabalho, portaria 2.
+C0264;Iris Jardim Lima;000.000.264-09;iris.jardim.lima.264@example.com;(81) 90000-0264;Salvador;Nordeste;18/03/2024;
+C0265;Lucio Barros Oliveira;000.000.265-81;lucio.barros.oliveira.265@example.com;(41) 90000-0265;Porto Alegre;Sul;16/11/2023;
+C0266;Rita Farias Silveira;000.000.266-62;rita.farias.silveira.266@example.com;(11) 90000-0266;Campinas;Sudeste;20/12/2024;
+C0267;Joao Farias Vieira;000.000.267-43;joao.farias.vieira.267@example.com;(11) 90000-0267;Belo Horizonte;Sudeste;15/05/2024;
+C0268;Heitor Alves Silveira;000.000.268-24;heitor.alves.silveira.268@example.com;(62) 90000-0268;Brasília;Centro-Oeste;26/01/2023;Recebe no trabalho, portaria 2.
+C0269;Vitor Alves Queiroz;000.000.269-05;vitor.alves.queiroz.269@example.com;(11) 90000-0269;Belo Horizonte;Sudeste;17/01/2024;
+C0270;Gabriela Jardim Silveira;000.000.270-49;gabriela.jardim.silveira.270@example.com;(11) 90000-0270;Campinas;Sudeste;07/10/2024;
+C0271;Davi Hora Vieira;000.000.271-20;davi.hora.vieira.271@example.com;(11) 90000-0271;Campinas;Sudeste;14/10/2024;
+C0272;Fabio Gomes Moraes;000.000.272-00;fabio.gomes.moraes.272@example.com;(11) 90000-0272;São Paulo;Sudeste;10/05/2025;Cliente antigo, comprava na loja da rua.
+C0273;Carla Jardim Ramos;000.000.273-91;carla.jardim.ramos.273@example.com;(41) 90000-0273;Curitiba;Sul;09/07/2023;
+C0274;Tania Duarte Moraes;000.000.274-72;tania.duarte.moraes.274@example.com;(11) 90000-0274;Rio de Janeiro;Sudeste;26/12/2024;
+C0275;Heitor Duarte Nunes;000.000.275-53;heitor.duarte.nunes.275@example.com;(11) 90000-0275;São Paulo;Sudeste;12/10/2024;
+C0276;Samuel Alves Lima;000.000.276-34;samuel.alves.lima.276@example.com;(11) 90000-0276;Belo Horizonte;Sudeste;18/04/2023;
+C0277;Paulo Alves Moraes;000.000.277-15;paulo.alves.moraes.277@example.com;(81) 90000-0277;Recife;Nordeste;10/08/2024;
+C0278;Joao Jardim Vieira;000.000.278-04;joao.jardim.vieira.278@example.com;(91) 90000-0278;Manaus;Norte;17/05/2023;
+C0279;Lucio Esteves Ramos;000.000.279-87;lucio.esteves.ramos.279@example.com;(41) 90000-0279;Curitiba;Sul;13/06/2024;
+C0280;Heitor Campos Lima;000.000.280-10;heitor.campos.lima.280@example.com;(11) 90000-0280;Rio de Janeiro;Sudeste;28/06/2023;
+C0281;Fabio Duarte Moraes;000.000.281-00;fabio.duarte.moraes.281@example.com;(81) 90000-0281;Fortaleza;Nordeste;26/01/2023;
+C0282;Olivia Barros Ramos;000.000.282-82;olivia.barros.ramos.282@example.com;(81) 90000-0282;Recife;Nordeste;27/09/2023;Cliente antigo, comprava na loja da rua.
+C0283;Paulo Barros Queiroz;000.000.283-63;paulo.barros.queiroz.283@example.com;(62) 90000-0283;Goiânia;Centro-Oeste;27/07/2024;
+C0284;Olivia Izidoro Nunes;000.000.284-44;olivia.izidoro.nunes.284@example.com;(11) 90000-0284;Rio de Janeiro;Sudeste;22/01/2023;Recebe no trabalho, portaria 2.
+C0285;Ana Esteves Vieira;000.000.285-25;ana.esteves.vieira.285@example.com;(11) 90000-0285;Belo Horizonte;Sudeste;24/07/2024;
+C0286;Davi Farias Silveira;000.000.286-06;davi.farias.silveira.286@example.com;(11) 90000-0286;Rio de Janeiro;Sudeste;07/03/2025;
+C0287;Gabriela Izidoro Silveira;000.000.287-97;gabriela.izidoro.silveira.287@example.com;(41) 90000-0287;Porto Alegre;Sul;01/03/2025;
+C0288;Lucio Gomes Prado;000.000.288-78;lucio.gomes.prado.288@example.com;(11) 90000-0288;Campinas;Sudeste;31/10/2024;Cliente antigo, comprava na loja da rua.
+C0289;Bruno Esteves Nunes;000.000.289-59;bruno.esteves.nunes.289@example.com;(62) 90000-0289;Goiânia;Centro-Oeste;05/04/2024;
+C0290;Elisa Hora Lima;000.000.290-92;elisa.hora.lima.290@example.com;(11) 90000-0290;Belo Horizonte;Sudeste;23/12/2024;
+C0291;Nelson Duarte Prado;000.000.291-73;nelson.duarte.prado.291@example.com;(11) 90000-0291;Campinas;Sudeste;10/02/2025;
+C0292;Heitor Campos Oliveira;000.000.292-54;heitor.campos.oliveira.292@example.com;(41) 90000-0292;Joinville;Sul;11/04/2025;
+C0293;Paulo Esteves Nunes;000.000.293-35;paulo.esteves.nunes.293@example.com;(62) 90000-0293;Goiânia;Centro-Oeste;11/02/2025;
+C0294;Gabriela Jardim Prado;000.000.294-16;gabriela.jardim.prado.294@example.com;(81) 90000-0294;Recife;Nordeste;21/06/2025;Recebe no trabalho, portaria 2.
+C0295;Lucio Farias Prado;000.000.295-05;lucio.farias.prado.295@example.com;(41) 90000-0295;Joinville;Sul;28/01/2023;
+C0296;Nelson Hora Nunes;000.000.296-88;nelson.hora.nunes.296@example.com;(11) 90000-0296;Belo Horizonte;Sudeste;20/10/2024;
+C0297;Lucio Alves Nunes;000.000.297-69;lucio.alves.nunes.297@example.com;(62) 90000-0297;Brasília;Centro-Oeste;21/11/2023;
+C0298;Rita Hora Teixeira;000.000.298-40;rita.hora.teixeira.298@example.com;(11) 90000-0298;São Paulo;Sudeste;28/02/2025;
+C0299;Karina Gomes Vieira;000.000.299-20;karina.gomes.vieira.299@example.com;(11) 90000-0299;São Paulo;Sudeste;06/09/2024;
+C0300;Paulo Hora Teixeira;000.000.300-07;paulo.hora.teixeira.300@example.com;(91) 90000-0300;Belém;Norte;05/01/2024;
+C0301;Heitor Barros Oliveira;000.000.301-80;heitor.barros.oliveira.301@example.com;(11) 90000-0301;Campinas;Sudeste;11/01/2025;Cliente antigo, comprava na loja da rua.
+C0302;Ana Alves Moraes;000.000.302-60;ana.alves.moraes.302@example.com;(81) 90000-0302;Fortaleza;Nordeste;06/06/2023;
+C0303;Vitor Jardim Silveira;000.000.303-41;vitor.jardim.silveira.303@example.com;(11) 90000-0303;Campinas;Sudeste;13/07/2023;
+C0304;Davi Campos Lima;000.000.304-22;davi.campos.lima.304@example.com;(11) 90000-0304;Belo Horizonte;Sudeste;25/02/2025;
+C0305;Iris Barros Moraes;000.000.305-03;iris.barros.moraes.305@example.com;(41) 90000-0305;Curitiba;Sul;12/05/2024;
+C0306;Heitor Duarte Nunes;000.000.306-94;heitor.duarte.nunes.306@example.com;(41) 90000-0306;Joinville;Sul;23/11/2023;
+C0307;Ana Gomes Ramos;000.000.307-75;ana.gomes.ramos.307@example.com;(11) 90000-0307;S. Paulo;Sudeste;22/05/2024;
+C0308;Lucio Farias Ramos;000.000.308-56;lucio.farias.ramos.308@example.com;(11) 90000-0308;Campinas;Sudeste;24/02/2023;
+C0309;Tania Farias Ramos;000.000.309-37;tania.farias.ramos.309@example.com;(41) 90000-0309;Joinville;Sul;08/05/2025;
+C0310;Lucio Duarte Ramos;000.000.310-70;lucio.duarte.ramos.310@example.com;(11) 90000-0310;São Paulo;Sudeste;23/06/2024;Pediu para falar com Carla antes da entrega.
+C0311;Gabriela Izidoro Lima;000.000.311-51;gabriela.izidoro.lima.311@example.com;(11) 90000-0311;Campinas;Sudeste;09/02/2025;
+C0312;Olivia Alves Lima;000.000.312-32;olivia.alves.lima.312@example.com;(11) 90000-0312;SAO PAULO;Sudeste;27/01/2023;
+C0313;Vitor Esteves Teixeira;000.000.313-13;vitor.esteves.teixeira.313@example.com;(11) 90000-0313;São Paulo;Sudeste;04/10/2023;Prefere contato pela manhã.
+C0314;Heitor Alves Prado;000.000.314-02;heitor.alves.prado.314@example.com;(11) 90000-0314;São Paulo;Sudeste;23/08/2024;
+C0315;Bruno Jardim Teixeira;000.000.315-85;bruno.jardim.teixeira.315@example.com;(11) 90000-0315;Belo Horizonte;Sudeste;06/04/2025;
+C0316;Elisa Hora Moraes;000.000.316-66;elisa.hora.moraes.316@example.com;(41) 90000-0316;Joinville;Sul;17/02/2025;
+C0317;Tania Esteves Prado;000.000.317-47;tania.esteves.prado.317@example.com;(62) 90000-0317;Goiânia;Centro-Oeste;09/06/2023;Cliente antigo, comprava na loja da rua.
+C0318;Tania Duarte Ramos;000.000.318-28;tania.duarte.ramos.318@example.com;(41) 90000-0318;Curitiba;Sul;18/12/2023;
+C0319;Samuel Esteves Vieira;000.000.319-09;samuel.esteves.vieira.319@example.com;(41) 90000-0319;Porto Alegre;Sul;08/03/2024;
+C0320;Karina Duarte Oliveira;000.000.320-42;karina.duarte.oliveira.320@example.com;(11) 90000-0320;Rio de Janeiro;Sudeste;10/11/2023;
+C0321;Fabio Duarte Queiroz;000.000.321-23;fabio.duarte.queiroz.321@example.com;(91) 90000-0321;Manaus;Norte;14/02/2024;
+C0322;Gabriela Esteves Lima;000.000.322-04;gabriela.esteves.lima.322@example.com;(62) 90000-0322;Goiânia;Centro-Oeste;20/01/2025;
+C0323;Lucio Hora Lima;000.000.323-95;lucio.hora.lima.323@example.com;(41) 90000-0323;Joinville;Sul;30/05/2024;
+C0324;Davi Izidoro Oliveira;000.000.324-76;davi.izidoro.oliveira.324@example.com;(11) 90000-0324;Campinas;Sudeste;01/05/2024;
+C0325;Gabriela Jardim Vieira;000.000.325-57;gabriela.jardim.vieira.325@example.com;(11) 90000-0325;Belo Horizonte;Sudeste;14/03/2023;
+C0326;Paulo Esteves Nunes;000.000.326-38;paulo.esteves.nunes.326@example.com;(11) 90000-0326;Rio de Janeiro;Sudeste;22/01/2023;Recebe no trabalho, portaria 2.
+C0327;Paulo Gomes Vieira;000.000.327-19;paulo.gomes.vieira.327@example.com;(41) 90000-0327;Curitiba;Sul;30/04/2024;
+C0328;Vitor Jardim Moraes;000.000.328-08;vitor.jardim.moraes.328@example.com;(11) 90000-0328;Rio de Janeiro;Sudeste;10/02/2023;
+C0329;Lucio Esteves Queiroz;000.000.329-80;lucio.esteves.queiroz.329@example.com;(41) 90000-0329;Porto Alegre;Sul;10/01/2024;
+C0330;Karina Alves Silveira;000.000.330-14;karina.alves.silveira.330@example.com;(11) 90000-0330;Rio de Janeiro;Sudeste;03/04/2024;
+C0331;Elisa Gomes Vieira;000.000.331-03;elisa.gomes.vieira.331@example.com;(41) 90000-0331;Porto Alegre;Sul;14/11/2023;
+C0332;Karina Farias Vieira;000.000.332-86;karina.farias.vieira.332@example.com;(62) 90000-0332;Goiânia;Centro-Oeste;02/08/2024;
+C0333;Ana Alves Lima;000.000.333-67;ana.alves.lima.333@example.com;(41) 90000-0333;Porto Alegre;Sul;01/12/2023;
+C0334;Samuel Esteves Teixeira;000.000.334-48;samuel.esteves.teixeira.334@example.com;(11) 90000-0334;Rio de Janeiro;Sudeste;19/01/2024;
+C0335;Nelson Gomes Silveira;000.000.335-29;nelson.gomes.silveira.335@example.com;(81) 90000-0335;Salvador;Nordeste;21/05/2025;
+C0336;Ana Barros Teixeira;000.000.336-00;ana.barros.teixeira.336@example.com;(11) 90000-0336;Campinas;Sudeste;22/03/2025;
+C0337;Samuel Jardim Nunes;000.000.337-90;samuel.jardim.nunes.337@example.com;(41) 90000-0337;Curitiba;Sul;26/04/2024;
+C0338;Vitor Jardim Queiroz;000.000.338-71;vitor.jardim.queiroz.338@example.com;(41) 90000-0338;Joinville;Sul;06/01/2024;
+C0339;Lucio Farias Queiroz;000.000.339-52;lucio.farias.queiroz.339@example.com;(11) 90000-0339;SAO PAULO;Sudeste;09/03/2023;
+C0340;Joao Farias Teixeira;000.000.340-96;joao.farias.teixeira.340@example.com;(11) 90000-0340;Rio de Janeiro;Sudeste;24/09/2023;
+C0341;Rita Duarte Teixeira;000.000.341-77;rita.duarte.teixeira.341@example.com;(11) 90000-0341;Campinas;Sudeste;05/05/2024;
+C0342;Vitor Barros Queiroz;000.000.342-58;vitor.barros.queiroz.342@example.com;(81) 90000-0342;Fortaleza;Nordeste;24/09/2023;
+C0343;Nelson Alves Lima;000.000.343-39;nelson.alves.lima.343@example.com;(11) 90000-0343;Belo Horizonte;Sudeste;05/07/2023;
+C0344;Joao Gomes Moraes;000.000.344-10;joao.gomes.moraes.344@example.com;(11) 90000-0344;São Paulo;Sudeste;17/08/2023;Pediu para falar com Paulo antes da entrega.
+C0345;Tania Esteves Teixeira;000.000.345-09;tania.esteves.teixeira.345@example.com;(81) 90000-0345;Fortaleza;Nordeste;04/02/2025;
+C0346;Davi Campos Nunes;000.000.346-81;davi.campos.nunes.346@example.com;(11) 90000-0346;São Paulo;Sudeste;02/06/2025;Pediu para falar com Rita antes da entrega.
+C0347;Olivia Jardim Ramos;000.000.347-62;olivia.jardim.ramos.347@example.com;(41) 90000-0347;Curitiba;Sul;05/09/2023;Cliente antigo, comprava na loja da rua.
+C0348;Lucio Esteves Nunes;000.000.348-43;lucio.esteves.nunes.348@example.com;(81) 90000-0348;Recife;Nordeste;01/10/2024;
+C0349;Tania Barros Queiroz;000.000.349-24;tania.barros.queiroz.349@example.com;(62) 90000-0349;Goiânia;Centro-Oeste;28/03/2024;
+C0350;Heitor Gomes Vieira;000.000.350-68;heitor.gomes.vieira.350@example.com;(11) 90000-0350;São Paulo;Sudeste;07/04/2024;Pediu para falar com Heitor antes da entrega.
+C0351;Fabio Jardim Nunes;000.000.351-49;fabio.jardim.nunes.351@example.com;(11) 90000-0351;Belo Horizonte;Sudeste;25/06/2025;
+C0352;Joao Gomes Vieira;000.000.352-20;joao.gomes.vieira.352@example.com;(81) 90000-0352;Salvador;Nordeste;10/02/2024;
+C0353;Marina Jardim Oliveira;000.000.353-00;marina.jardim.oliveira.353@example.com;(11) 90000-0353;Rio de Janeiro;Sudeste;19/08/2024;
+C0354;Ana Duarte Moraes;000.000.354-91;ana.duarte.moraes.354@example.com;(81) 90000-0354;Recife;Nordeste;08/01/2025;
+C0355;Joao Gomes Teixeira;000.000.355-72;joao.gomes.teixeira.355@example.com;(11) 90000-0355;Belo Horizonte;Sudeste;06/03/2025;
+C0356;Karina Gomes Moraes;000.000.356-53;karina.gomes.moraes.356@example.com;(62) 90000-0356;Goiânia;Centro-Oeste;25/04/2024;
+C0357;Heitor Gomes Oliveira;000.000.357-34;heitor.gomes.oliveira.357@example.com;(11) 90000-0357;Rio de Janeiro;Sudeste;14/09/2024;
+C0358;Iris Alves Queiroz;000.000.358-15;iris.alves.queiroz.358@example.com;(41) 90000-0358;Curitiba;Sul;27/10/2024;
+C0359;Iris Izidoro Nunes;000.000.359-04;iris.izidoro.nunes.359@example.com;(11) 90000-0359;Rio de Janeiro;Sudeste;10/03/2024;
+C0360;Fabio Farias Queiroz;000.000.360-30;fabio.farias.queiroz.360@example.com;(81) 90000-0360;Recife;Nordeste;23/06/2023;
+C0361;Tania Duarte Prado;000.000.361-10;tania.duarte.prado.361@example.com;(81) 90000-0361;Salvador;Nordeste;01/02/2024;
+C0362;Elisa Esteves Vieira;000.000.362-00;elisa.esteves.vieira.362@example.com;(62) 90000-0362;Brasília;Centro-Oeste;08/11/2023;
+C0363;Marina Jardim Teixeira;000.000.363-82;marina.jardim.teixeira.363@example.com;(41) 90000-0363;Curitiba;Sul;23/02/2025;
+C0364;Rita Barros Teixeira;000.000.364-63;rita.barros.teixeira.364@example.com;(11) 90000-0364;Belo Horizonte;Sudeste;09/06/2023;
+C0365;Tania Campos Prado;000.000.365-44;tania.campos.prado.365@example.com;(11) 90000-0365;São Paulo;Sudeste;28/05/2024;
+C0366;Heitor Farias Oliveira;000.000.366-25;heitor.farias.oliveira.366@example.com;(81) 90000-0366;Fortaleza;Nordeste;12/03/2025;Cliente antigo, comprava na loja da rua.
+C0367;Gabriela Barros Prado;000.000.367-06;gabriela.barros.prado.367@example.com;(81) 90000-0367;Recife;Nordeste;12/11/2024;
+C0368;Marina Esteves Queiroz;000.000.368-97;marina.esteves.queiroz.368@example.com;(81) 90000-0368;Salvador;Nordeste;18/02/2023;
+C0369;Elisa Esteves Nunes;000.000.369-78;elisa.esteves.nunes.369@example.com;(81) 90000-0369;Recife;Nordeste;21/06/2024;
+C0370;Lucio Gomes Lima;000.000.370-01;lucio.gomes.lima.370@example.com;(81) 90000-0370;Fortaleza;Nordeste;12/07/2023;
+C0371;Marina Farias Moraes;000.000.371-92;marina.farias.moraes.371@example.com;(11) 90000-0371;Campinas;Sudeste;06/09/2024;Pediu para falar com Bruno antes da entrega.
+C0372;Vitor Campos Ramos;000.000.372-73;vitor.campos.ramos.372@example.com;(11) 90000-0372;Campinas;Sudeste;18/05/2023;
+C0373;Bruno Izidoro Prado;000.000.373-54;bruno.izidoro.prado.373@example.com;(11) 90000-0373;Campinas;Sudeste;01/12/2023;
+C0374;Rita Esteves Ramos;000.000.374-35;rita.esteves.ramos.374@example.com;(41) 90000-0374;Joinville;Sul;01/08/2023;
+C0375;Davi Esteves Lima;000.000.375-16;davi.esteves.lima.375@example.com;(91) 90000-0375;Belém;Norte;24/10/2024;
+C0376;Karina Duarte Queiroz;000.000.376-05;karina.duarte.queiroz.376@example.com;(11) 90000-0376;São Paulo;Sudeste;30/04/2024;
+C0377;Vitor Duarte Prado;000.000.377-88;vitor.duarte.prado.377@example.com;(11) 90000-0377;São Paulo;Sudeste;09/07/2024;
+C0378;Karina Izidoro Silveira;000.000.378-69;karina.izidoro.silveira.378@example.com;(41) 90000-0378;Joinville;Sul;07/05/2025;
+C0379;Rita Campos Silveira;000.000.379-40;rita.campos.silveira.379@example.com;(11) 90000-0379;Campinas;Sudeste;18/05/2025;
+C0380;Samuel Esteves Nunes;000.000.380-83;samuel.esteves.nunes.380@example.com;(62) 90000-0380;Goiânia;Centro-Oeste;24/04/2023;
+C0381;Heitor Alves Nunes;000.000.381-64;heitor.alves.nunes.381@example.com;(41) 90000-0381;Porto Alegre;Sul;11/07/2024;
+C0382;Joao Campos Nunes;000.000.382-45;joao.campos.nunes.382@example.com;(11) 90000-0382;Rio de Janeiro;Sudeste;15/08/2023;
+C0383;Ana Izidoro Silveira;000.000.383-26;ana.izidoro.silveira.383@example.com;(81) 90000-0383;Recife;Nordeste;14/09/2023;
+C0384;Elisa Jardim Vieira;000.000.384-07;elisa.jardim.vieira.384@example.com;(11) 90000-0384;Campinas;Sudeste;25/07/2024;
+C0385;Nelson Campos Nunes;000.000.385-98;nelson.campos.nunes.385@example.com;(11) 90000-0385;Rio de Janeiro;Sudeste;23/02/2023;
+C0386;Davi Esteves Lima;000.000.386-79;davi.esteves.lima.386@example.com;(62) 90000-0386;Brasília;Centro-Oeste;19/02/2024;
+C0387;Iris Esteves Oliveira;000.000.387-50;iris.esteves.oliveira.387@example.com;(11) 90000-0387;São Paulo;Sudeste;14/07/2023;
+C0388;Fabio Farias Silveira;000.000.388-30;fabio.farias.silveira.388@example.com;(91) 90000-0388;Manaus;Norte;27/11/2023;
+C0389;Carla Alves Lima;000.000.389-11;carla.alves.lima.389@example.com;(11) 90000-0389;Rio de Janeiro;Sudeste;25/05/2023;
+C0390;Karina Jardim Prado;000.000.390-55;karina.jardim.prado.390@example.com;(81) 90000-0390;Recife;Nordeste;10/09/2023;
+C0391;Gabriela Izidoro Queiroz;000.000.391-36;gabriela.izidoro.queiroz.391@example.com;(41) 90000-0391;Curitiba;Sul;29/06/2024;
+C0392;Vitor Esteves Oliveira;000.000.392-17;vitor.esteves.oliveira.392@example.com;(81) 90000-0392;Recife;Nordeste;10/02/2025;
+C0393;Marina Campos Prado;000.000.393-06;marina.campos.prado.393@example.com;(11) 90000-0393;Belo Horizonte;Sudeste;23/12/2024;
+C0394;Fabio Barros Prado;000.000.394-89;fabio.barros.prado.394@example.com;(41) 90000-0394;Joinville;Sul;09/10/2023;
+C0395;Lucio Farias Oliveira;000.000.395-60;lucio.farias.oliveira.395@example.com;(11) 90000-0395;Belo Horizonte;Sudeste;12/02/2025;
+C0396;Iris Duarte Lima;000.000.396-40;iris.duarte.lima.396@example.com;(11) 90000-0396;São Paulo;Sudeste;14/03/2025;
+C0397;Marina Alves Oliveira;000.000.397-21;marina.alves.oliveira.397@example.com;(81) 90000-0397;Salvador;Nordeste;24/04/2024;
+C0398;Joao Jardim Vieira;000.000.398-02;joao.jardim.vieira.398@example.com;(11) 90000-0398;SAO PAULO;Sudeste;06/02/2025;
+C0399;Olivia Gomes Moraes;000.000.399-93;olivia.gomes.moraes.399@example.com;(11) 90000-0399;São Paulo;Sudeste;11/02/2023;
+C0400;Lucio Alves Lima;000.000.400-61;lucio.alves.lima.400@example.com;(11) 90000-0400;Rio de Janeiro;Sudeste;05/02/2025;
+C0401;Rita Gomes Queiroz;000.000.401-42;rita.gomes.queiroz.401@example.com;(81) 90000-0401;Recife;Nordeste;08/04/2024;Pediu para falar com Fabio antes da entrega.
+C0402;Ana Hora Vieira;000.000.402-23;ana.hora.vieira.402@example.com;(11) 90000-0402;Belo Horizonte;Sudeste;28/11/2023;
+C0403;Karina Izidoro Silveira;000.000.403-04;karina.izidoro.silveira.403@example.com;(11) 90000-0403;Rio de Janeiro;Sudeste;01/01/2024;
+C0404;Marina Jardim Vieira;000.000.404-95;marina.jardim.vieira.404@example.com;(62) 90000-0404;Goiânia;Centro-Oeste;24/03/2023;
+C0405;Karina Jardim Prado;000.000.405-76;karina.jardim.prado.405@example.com;(81) 90000-0405;Fortaleza;Nordeste;25/11/2023;
+C0406;Elisa Esteves Queiroz;000.000.406-57;elisa.esteves.queiroz.406@example.com;(11) 90000-0406;SAO PAULO;Sudeste;14/02/2023;
+C0407;Olivia Barros Nunes;000.000.407-38;olivia.barros.nunes.407@example.com;(81) 90000-0407;Fortaleza;Nordeste;17/11/2023;
+C0408;Nelson Farias Teixeira;000.000.408-19;nelson.farias.teixeira.408@example.com;(41) 90000-0408;Curitiba;Sul;01/12/2023;
+C0409;Heitor Campos Oliveira;000.000.409-08;heitor.campos.oliveira.409@example.com;(11) 90000-0409;São Paulo;Sudeste;17/11/2024;
+C0410;Davi Duarte Teixeira;000.000.410-33;davi.duarte.teixeira.410@example.com;(11) 90000-0410;Belo Horizonte;Sudeste;06/07/2023;
+C0411;Heitor Izidoro Vieira;000.000.411-14;heitor.izidoro.vieira.411@example.com;(41) 90000-0411;Joinville;Sul;08/03/2025;
+C0412;Tania Barros Ramos;000.000.412-03;tania.barros.ramos.412@example.com;(62) 90000-0412;Goiânia;Centro-Oeste;04/04/2023;
+C0413;Samuel Izidoro Moraes;000.000.413-86;samuel.izidoro.moraes.413@example.com;(62) 90000-0413;Goiânia;Centro-Oeste;17/03/2024;
+C0414;Fabio Duarte Vieira;000.000.414-67;fabio.duarte.vieira.414@example.com;(11) 90000-0414;Rio de Janeiro;Sudeste;30/04/2023;Cliente antigo, comprava na loja da rua.
+C0415;Heitor Alves Queiroz;000.000.415-48;heitor.alves.queiroz.415@example.com;(11) 90000-0415;São Paulo;Sudeste;16/06/2025;
+C0416;Olivia Esteves Moraes;000.000.416-29;olivia.esteves.moraes.416@example.com;(91) 90000-0416;Belém;Norte;21/04/2024;
+C0417;Gabriela Jardim Moraes;000.000.417-00;gabriela.jardim.moraes.417@example.com;(11) 90000-0417;Belo Horizonte;Sudeste;10/01/2025;
+C0418;Ana Esteves Moraes;000.000.418-90;ana.esteves.moraes.418@example.com;(62) 90000-0418;Goiânia;Centro-Oeste;15/06/2024;
+C0419;Lucio Hora Lima;000.000.419-71;lucio.hora.lima.419@example.com;(41) 90000-0419;Joinville;Sul;05/07/2024;Cliente antigo, comprava na loja da rua.
+C0420;Heitor Esteves Queiroz;000.000.420-05;heitor.esteves.queiroz.420@example.com;(11) 90000-0420;Campinas;Sudeste;22/07/2023;
+C0421;Tania Hora Moraes;000.000.421-96;tania.hora.moraes.421@example.com;(62) 90000-0421;Goiânia;Centro-Oeste;18/02/2024;Cliente antigo, comprava na loja da rua.
+C0422;Joao Gomes Nunes;000.000.422-77;joao.gomes.nunes.422@example.com;(11) 90000-0422;Belo Horizonte;Sudeste;28/12/2023;
+C0423;Iris Hora Lima;000.000.423-58;iris.hora.lima.423@example.com;(81) 90000-0423;Recife;Nordeste;16/07/2024;
+C0424;Paulo Alves Lima;000.000.424-39;paulo.alves.lima.424@example.com;(41) 90000-0424;Curitiba;Sul;27/12/2024;
+C0425;Vitor Gomes Silveira;000.000.425-10;vitor.gomes.silveira.425@example.com;(81) 90000-0425;Recife;Nordeste;23/07/2023;
+C0426;Vitor Izidoro Moraes;000.000.426-09;vitor.izidoro.moraes.426@example.com;(11) 90000-0426;Belo Horizonte;Sudeste;29/07/2024;
+C0427;Elisa Jardim Vieira;000.000.427-81;elisa.jardim.vieira.427@example.com;(11) 90000-0427;São Paulo;Sudeste;27/11/2024;
+C0428;Olivia Farias Vieira;000.000.428-62;olivia.farias.vieira.428@example.com;(11) 90000-0428;Rio de Janeiro;Sudeste;30/05/2024;
+C0429;Karina Jardim Silveira;000.000.429-43;karina.jardim.silveira.429@example.com;(11) 90000-0429;Belo Horizonte;Sudeste;11/11/2024;Recebe no trabalho, portaria 2.
+C0430;Elisa Campos Prado;000.000.430-87;elisa.campos.prado.430@example.com;(11) 90000-0430;Rio de Janeiro;Sudeste;25/09/2024;Cliente antigo, comprava na loja da rua.
+C0431;Rita Jardim Nunes;000.000.431-68;rita.jardim.nunes.431@example.com;(41) 90000-0431;Joinville;Sul;28/05/2025;
+C0432;Davi Duarte Ramos;000.000.432-49;davi.duarte.ramos.432@example.com;(62) 90000-0432;Goiânia;Centro-Oeste;25/06/2024;
+C0433;Heitor Campos Moraes;000.000.433-20;heitor.campos.moraes.433@example.com;(81) 90000-0433;Salvador;Nordeste;12/05/2023;
+C0434;Heitor Farias Teixeira;000.000.434-00;heitor.farias.teixeira.434@example.com;(11) 90000-0434;Rio de Janeiro;Sudeste;24/07/2024;Cliente antigo, comprava na loja da rua.
+C0435;Paulo Izidoro Queiroz;000.000.435-91;paulo.izidoro.queiroz.435@example.com;(62) 90000-0435;Goiânia;Centro-Oeste;26/03/2023;
+C0436;Elisa Duarte Lima;000.000.436-72;elisa.duarte.lima.436@example.com;(11) 90000-0436;Rio de Janeiro;Sudeste;13/05/2024;
+C0437;Joao Campos Vieira;000.000.437-53;joao.campos.vieira.437@example.com;(41) 90000-0437;Curitiba;Sul;04/02/2025;
+C0438;Tania Izidoro Queiroz;000.000.438-34;tania.izidoro.queiroz.438@example.com;(11) 90000-0438;São Paulo;Sudeste;19/12/2024;
+C0439;Fabio Esteves Vieira;000.000.439-15;fabio.esteves.vieira.439@example.com;(11) 90000-0439;Belo Horizonte;Sudeste;09/03/2024;
+C0440;Nelson Barros Silveira;000.000.440-59;nelson.barros.silveira.440@example.com;(81) 90000-0440;Salvador;Nordeste;03/01/2025;
+C0441;Ana Campos Prado;000.000.441-30;ana.campos.prado.441@example.com;(11) 90000-0441;Campinas;Sudeste;11/07/2023;Prefere contato pela manhã.
+C0442;Vitor Esteves Teixeira;000.000.442-10;vitor.esteves.teixeira.442@example.com;(41) 90000-0442;Joinville;Sul;22/03/2025;
+C0443;Elisa Jardim Lima;000.000.443-00;elisa.jardim.lima.443@example.com;(81) 90000-0443;Recife;Nordeste;17/04/2025;
+C0444;Karina Campos Lima;000.000.444-82;karina.campos.lima.444@example.com;(62) 90000-0444;Goiânia;Centro-Oeste;27/09/2024;
+C0445;Karina Alves Oliveira;000.000.445-63;karina.alves.oliveira.445@example.com;(62) 90000-0445;Brasília;Centro-Oeste;01/08/2024;
+C0446;Paulo Gomes Vieira;000.000.446-44;paulo.gomes.vieira.446@example.com;(11) 90000-0446;Belo Horizonte;Sudeste;04/01/2025;Recebe no trabalho, portaria 2.
+C0447;Vitor Farias Silveira;000.000.447-25;vitor.farias.silveira.447@example.com;(11) 90000-0447;Rio de Janeiro;Sudeste;11/10/2024;
+C0448;Ana Farias Vieira;000.000.448-06;ana.farias.vieira.448@example.com;(62) 90000-0448;Brasília;Centro-Oeste;05/05/2025;
+C0449;Karina Campos Moraes;000.000.449-97;karina.campos.moraes.449@example.com;(81) 90000-0449;Recife;Nordeste;23/01/2025;
+C0450;Carla Farias Queiroz;000.000.450-20;carla.farias.queiroz.450@example.com;(41) 90000-0450;Porto Alegre;Sul;14/07/2024;
+C0451;Samuel Campos Vieira;000.000.451-01;samuel.campos.vieira.451@example.com;(41) 90000-0451;Joinville;Sul;28/07/2024;
+C0452;Paulo Alves Prado;000.000.452-92;paulo.alves.prado.452@example.com;(41) 90000-0452;Joinville;Sul;02/05/2023;
+C0453;Samuel Esteves Queiroz;000.000.453-73;samuel.esteves.queiroz.453@example.com;(81) 90000-0453;Fortaleza;Nordeste;06/01/2024;
+C0454;Ana Izidoro Silveira;000.000.454-54;ana.izidoro.silveira.454@example.com;(11) 90000-0454;São Paulo;Sudeste;30/08/2023;
+C0455;Elisa Duarte Ramos;000.000.455-35;elisa.duarte.ramos.455@example.com;(91) 90000-0455;Belém;Norte;03/06/2025;
+C0456;Samuel Izidoro Oliveira;000.000.456-16;samuel.izidoro.oliveira.456@example.com;(11) 90000-0456;Campinas;Sudeste;09/10/2024;
+C0457;Elisa Campos Nunes;000.000.457-05;elisa.campos.nunes.457@example.com;(11) 90000-0457;S. Paulo;Sudeste;07/07/2024;
+C0458;Paulo Duarte Queiroz;000.000.458-88;paulo.duarte.queiroz.458@example.com;(11) 90000-0458;Rio de Janeiro;Sudeste;17/03/2024;
+C0459;Ana Barros Lima;000.000.459-69;ana.barros.lima.459@example.com;(81) 90000-0459;Recife;Nordeste;28/03/2023;
+C0460;Lucio Alves Oliveira;000.000.460-00;lucio.alves.oliveira.460@example.com;(11) 90000-0460;Rio de Janeiro;Sudeste;08/05/2024;
+C0461;Heitor Alves Prado;000.000.461-83;heitor.alves.prado.461@example.com;(11) 90000-0461;São Paulo;Sudeste;06/10/2024;
+C0462;Lucio Duarte Queiroz;000.000.462-64;lucio.duarte.queiroz.462@example.com;(11) 90000-0462;Rio de Janeiro;Sudeste;12/09/2023;
+C0463;Paulo Duarte Vieira;000.000.463-45;paulo.duarte.vieira.463@example.com;(62) 90000-0463;Goiânia;Centro-Oeste;29/02/2024;
+C0464;Iris Campos Prado;000.000.464-26;iris.campos.prado.464@example.com;(62) 90000-0464;Brasília;Centro-Oeste;02/04/2025;
+C0465;Heitor Campos Queiroz;000.000.465-07;heitor.campos.queiroz.465@example.com;(41) 90000-0465;Joinville;Sul;16/10/2023;
+C0466;Tania Alves Oliveira;000.000.466-98;tania.alves.oliveira.466@example.com;(41) 90000-0466;Joinville;Sul;27/06/2024;Recebe no trabalho, portaria 2.
+C0467;Elisa Esteves Lima;000.000.467-79;elisa.esteves.lima.467@example.com;(41) 90000-0467;Curitiba;Sul;27/01/2025;
+C0468;Joao Campos Teixeira;000.000.468-50;joao.campos.teixeira.468@example.com;(11) 90000-0468;Belo Horizonte;Sudeste;24/03/2025;
+C0469;Marina Barros Ramos;000.000.469-30;marina.barros.ramos.469@example.com;(41) 90000-0469;Porto Alegre;Sul;13/09/2023;
+C0470;Karina Alves Vieira;000.000.470-74;karina.alves.vieira.470@example.com;(81) 90000-0470;Recife;Nordeste;07/12/2024;
+C0471;Bruno Campos Teixeira;000.000.471-55;bruno.campos.teixeira.471@example.com;(81) 90000-0471;Fortaleza;Nordeste;06/11/2024;
+C0472;Ana Alves Queiroz;000.000.472-36;ana.alves.queiroz.472@example.com;(81) 90000-0472;Recife;Nordeste;14/01/2023;Recebe no trabalho, portaria 2.
+C0473;Ana Campos Oliveira;000.000.473-17;ana.campos.oliveira.473@example.com;(41) 90000-0473;Joinville;Sul;26/12/2023;Prefere contato pela manhã.
+C0474;Paulo Barros Queiroz;000.000.474-06;paulo.barros.queiroz.474@example.com;(11) 90000-0474;Campinas;Sudeste;09/02/2023;
+C0475;Carla Esteves Nunes;000.000.475-89;carla.esteves.nunes.475@example.com;(62) 90000-0475;Goiânia;Centro-Oeste;04/10/2024;
+C0476;Gabriela Izidoro Lima;000.000.476-60;gabriela.izidoro.lima.476@example.com;(91) 90000-0476;Manaus;Norte;15/04/2023;
+C0477;Ana Farias Lima;000.000.477-40;ana.farias.lima.477@example.com;(11) 90000-0477;Rio de Janeiro;Sudeste;22/12/2023;
+C0478;Nelson Esteves Ramos;000.000.478-21;nelson.esteves.ramos.478@example.com;(11) 90000-0478;Rio de Janeiro;Sudeste;10/08/2024;
+C0479;Elisa Gomes Ramos;000.000.479-02;elisa.gomes.ramos.479@example.com;(11) 90000-0479;Rio de Janeiro;Sudeste;31/03/2023;Prefere contato pela manhã.
+C0480;Iris Jardim Ramos;000.000.480-46;iris.jardim.ramos.480@example.com;(41) 90000-0480;Curitiba;Sul;09/03/2023;
+C0481;Vitor Alves Lima;000.000.481-27;vitor.alves.lima.481@example.com;(11) 90000-0481;Rio de Janeiro;Sudeste;22/07/2023;
+C0482;Olivia Izidoro Queiroz;000.000.482-08;olivia.izidoro.queiroz.482@example.com;(81) 90000-0482;Salvador;Nordeste;18/11/2023;Recebe no trabalho, portaria 2.
+C0483;Samuel Gomes Oliveira;000.000.483-99;samuel.gomes.oliveira.483@example.com;(11) 90000-0483;Rio de Janeiro;Sudeste;03/07/2024;
+C0484;Rita Esteves Vieira;000.000.484-70;rita.esteves.vieira.484@example.com;(11) 90000-0484;Belo Horizonte;Sudeste;19/04/2025;
+C0485;Heitor Jardim Prado;000.000.485-50;heitor.jardim.prado.485@example.com;(41) 90000-0485;Porto Alegre;Sul;21/02/2023;
+C0486;Rita Jardim Silveira;000.000.486-31;rita.jardim.silveira.486@example.com;(81) 90000-0486;Fortaleza;Nordeste;17/11/2024;
+C0487;Rita Farias Teixeira;000.000.487-12;rita.farias.teixeira.487@example.com;(11) 90000-0487;Campinas;Sudeste;08/01/2024;
+C0488;Fabio Campos Silveira;000.000.488-01;fabio.campos.silveira.488@example.com;(11) 90000-0488;Campinas;Sudeste;15/09/2023;
+C0489;Bruno Farias Ramos;000.000.489-84;bruno.farias.ramos.489@example.com;(62) 90000-0489;Brasília;Centro-Oeste;02/03/2023;
+C0490;Nelson Campos Prado;000.000.490-18;nelson.campos.prado.490@example.com;(41) 90000-0490;Porto Alegre;Sul;18/03/2025;
+C0491;Rita Izidoro Prado;000.000.491-07;rita.izidoro.prado.491@example.com;(81) 90000-0491;Salvador;Nordeste;23/08/2023;Recebe no trabalho, portaria 2.
+C0492;Davi Hora Silveira;000.000.492-80;davi.hora.silveira.492@example.com;(91) 90000-0492;Belém;Norte;16/05/2023;
+C0493;Elisa Farias Silveira;000.000.493-60;elisa.farias.silveira.493@example.com;(11) 90000-0493;Campinas;Sudeste;03/10/2023;
+C0494;Marina Esteves Lima;000.000.494-41;marina.esteves.lima.494@example.com;(11) 90000-0494;Campinas;Sudeste;01/07/2025;
+C0495;Fabio Esteves Teixeira;000.000.495-22;fabio.esteves.teixeira.495@example.com;(11) 90000-0495;Belo Horizonte;Sudeste;04/08/2024;
+C0496;Olivia Barros Teixeira;000.000.496-03;olivia.barros.teixeira.496@example.com;(11) 90000-0496;Rio de Janeiro;Sudeste;03/02/2023;Pediu para falar com Nelson antes da entrega.
+C0497;Joao Jardim Queiroz;000.000.497-94;joao.jardim.queiroz.497@example.com;(91) 90000-0497;Belém;Norte;28/06/2023;
+C0498;Joao Gomes Ramos;000.000.498-75;joao.gomes.ramos.498@example.com;(11) 90000-0498;Belo Horizonte;Sudeste;06/07/2024;
+C0499;Elisa Jardim Oliveira;000.000.499-56;elisa.jardim.oliveira.499@example.com;(62) 90000-0499;Brasília;Centro-Oeste;28/04/2025;
+C0500;Carla Barros Silveira;000.000.500-24;carla.barros.silveira.500@example.com;(11) 90000-0500;Rio de Janeiro;Sudeste;25/05/2024;
+C0501;Ana Barros Vieira;000.000.501-05;ana.barros.vieira.501@example.com;(41) 90000-0501;Joinville;Sul;15/03/2024;
+C0502;Nelson Gomes Silveira;000.000.502-96;nelson.gomes.silveira.502@example.com;(81) 90000-0502;Recife;Nordeste;26/04/2025;
+C0503;Rita Alves Oliveira;000.000.503-77;rita.alves.oliveira.503@example.com;(41) 90000-0503;Joinville;Sul;08/12/2024;
+C0504;Joao Izidoro Queiroz;000.000.504-58;joao.izidoro.queiroz.504@example.com;(11) 90000-0504;Rio de Janeiro;Sudeste;05/05/2023;
+C0505;Carla Jardim Lima;000.000.505-39;carla.jardim.lima.505@example.com;(11) 90000-0505;SAO PAULO;Sudeste;09/02/2024;Pediu para falar com Tania antes da entrega.
+C0506;Gabriela Farias Silveira;000.000.506-10;gabriela.farias.silveira.506@example.com;(41) 90000-0506;Curitiba;Sul;16/12/2023;
+C0507;Tania Campos Ramos;000.000.507-09;tania.campos.ramos.507@example.com;(11) 90000-0507;São Paulo;Sudeste;21/01/2023;
+C0508;Gabriela Izidoro Lima;000.000.508-81;gabriela.izidoro.lima.508@example.com;(11) 90000-0508;Campinas;Sudeste;28/12/2023;
+C0509;Karina Gomes Prado;000.000.509-62;karina.gomes.prado.509@example.com;(11) 90000-0509;Belo Horizonte;Sudeste;10/12/2023;
+C0510;Bruno Esteves Prado;000.000.510-04;bruno.esteves.prado.510@example.com;(62) 90000-0510;Goiânia;Centro-Oeste;26/01/2023;
+C0511;Samuel Esteves Prado;000.000.511-87;samuel.esteves.prado.511@example.com;(41) 90000-0511;Curitiba;Sul;17/02/2025;Cliente antigo, comprava na loja da rua.
+C0512;Tania Campos Queiroz;000.000.512-68;tania.campos.queiroz.512@example.com;(81) 90000-0512;Salvador;Nordeste;08/12/2024;
+C0513;Bruno Farias Lima;000.000.513-49;bruno.farias.lima.513@example.com;(81) 90000-0513;Fortaleza;Nordeste;23/04/2025;
+C0514;Karina Alves Prado;000.000.514-20;karina.alves.prado.514@example.com;(41) 90000-0514;Curitiba;Sul;08/04/2023;
+C0515;Gabriela Jardim Vieira;000.000.515-00;gabriela.jardim.vieira.515@example.com;(11) 90000-0515;Rio de Janeiro;Sudeste;12/05/2024;
+C0516;Gabriela Alves Nunes;000.000.516-91;gabriela.alves.nunes.516@example.com;(41) 90000-0516;Porto Alegre;Sul;04/02/2023;
+C0517;Carla Jardim Silveira;000.000.517-72;carla.jardim.silveira.517@example.com;(11) 90000-0517;Campinas;Sudeste;17/06/2025;
+C0518;Fabio Hora Oliveira;000.000.518-53;fabio.hora.oliveira.518@example.com;(41) 90000-0518;Joinville;Sul;25/06/2023;
+C0519;Gabriela Izidoro Nunes;000.000.519-34;gabriela.izidoro.nunes.519@example.com;(11) 90000-0519;Campinas;Sudeste;27/04/2023;
+C0520;Davi Hora Moraes;000.000.520-78;davi.hora.moraes.520@example.com;(11) 90000-0520;Campinas;Sudeste;20/04/2023;Prefere contato pela manhã.
+C0521;Iris Hora Ramos;000.000.521-59;iris.hora.ramos.521@example.com;(11) 90000-0521;Campinas;Sudeste;24/01/2023;Pediu para falar com Bruno antes da entrega.
+C0522;Olivia Esteves Oliveira;000.000.522-30;olivia.esteves.oliveira.522@example.com;(11) 90000-0522;Belo Horizonte;Sudeste;09/07/2023;
+C0523;Iris Farias Teixeira;000.000.523-10;iris.farias.teixeira.523@example.com;(11) 90000-0523;Campinas;Sudeste;27/01/2025;
+C0524;Heitor Gomes Lima;000.000.524-00;heitor.gomes.lima.524@example.com;(81) 90000-0524;Salvador;Nordeste;07/06/2024;
+C0525;Samuel Barros Oliveira;000.000.525-82;samuel.barros.oliveira.525@example.com;(11) 90000-0525;Rio de Janeiro;Sudeste;30/01/2025;
+C0526;Marina Barros Lima;000.000.526-63;marina.barros.lima.526@example.com;(41) 90000-0526;Porto Alegre;Sul;26/02/2025;
+C0527;Rita Izidoro Moraes;000.000.527-44;rita.izidoro.moraes.527@example.com;(11) 90000-0527;Belo Horizonte;Sudeste;16/02/2024;
+C0528;Paulo Barros Oliveira;000.000.528-25;paulo.barros.oliveira.528@example.com;(81) 90000-0528;Salvador;Nordeste;18/09/2024;
+C0529;Samuel Barros Oliveira;000.000.529-06;samuel.barros.oliveira.529@example.com;(41) 90000-0529;Curitiba;Sul;07/03/2024;
+C0530;Heitor Jardim Prado;000.000.530-40;heitor.jardim.prado.530@example.com;(62) 90000-0530;Goiânia;Centro-Oeste;15/11/2023;
+C0531;Lucio Duarte Nunes;000.000.531-20;lucio.duarte.nunes.531@example.com;(91) 90000-0531;Manaus;Norte;11/05/2025;
+C0532;Paulo Duarte Queiroz;000.000.532-01;paulo.duarte.queiroz.532@example.com;(11) 90000-0532;Belo Horizonte;Sudeste;30/12/2024;Cliente antigo, comprava na loja da rua.
+C0533;Olivia Barros Teixeira;000.000.533-92;olivia.barros.teixeira.533@example.com;(81) 90000-0533;Recife;Nordeste;17/04/2023;
+C0534;Bruno Alves Lima;000.000.534-73;bruno.alves.lima.534@example.com;(11) 90000-0534;São Paulo;Sudeste;05/05/2024;
+C0535;Tania Farias Moraes;000.000.535-54;tania.farias.moraes.535@example.com;(11) 90000-0535;Belo Horizonte;Sudeste;17/06/2023;
+C0536;Fabio Barros Queiroz;000.000.536-35;fabio.barros.queiroz.536@example.com;(11) 90000-0536;S. Paulo;Sudeste;20/02/2023;
+C0537;Joao Campos Prado;000.000.537-16;joao.campos.prado.537@example.com;(62) 90000-0537;Goiânia;Centro-Oeste;14/03/2025;
+C0538;Paulo Esteves Teixeira;000.000.538-05;paulo.esteves.teixeira.538@example.com;(11) 90000-0538;São Paulo;Sudeste;03/08/2024;
+C0539;Samuel Alves Teixeira;000.000.539-88;samuel.alves.teixeira.539@example.com;(11) 90000-0539;Belo Horizonte;Sudeste;21/06/2024;
+C0540;Samuel Duarte Nunes;000.000.540-11;samuel.duarte.nunes.540@example.com;(11) 90000-0540;Campinas;Sudeste;18/06/2023;
+C0541;Davi Alves Moraes;000.000.541-00;davi.alves.moraes.541@example.com;(41) 90000-0541;Curitiba;Sul;17/02/2024;
+C0542;Gabriela Duarte Moraes;000.000.542-83;gabriela.duarte.moraes.542@example.com;(81) 90000-0542;Recife;Nordeste;25/01/2025;
+C0543;Nelson Gomes Vieira;000.000.543-64;nelson.gomes.vieira.543@example.com;(91) 90000-0543;Belém;Norte;06/09/2024;
+C0544;Tania Duarte Oliveira;000.000.544-45;tania.duarte.oliveira.544@example.com;(11) 90000-0544;Campinas;Sudeste;31/10/2023;
+C0545;Bruno Duarte Moraes;000.000.545-26;bruno.duarte.moraes.545@example.com;(41) 90000-0545;Joinville;Sul;21/07/2024;
+C0546;Vitor Campos Prado;000.000.546-07;vitor.campos.prado.546@example.com;(11) 90000-0546;Belo Horizonte;Sudeste;06/04/2025;
+C0547;Fabio Alves Queiroz;000.000.547-98;fabio.alves.queiroz.547@example.com;(41) 90000-0547;Porto Alegre;Sul;18/04/2023;
+C0548;Heitor Campos Teixeira;000.000.548-79;heitor.campos.teixeira.548@example.com;(11) 90000-0548;Campinas;Sudeste;28/01/2025;
+C0549;Gabriela Duarte Oliveira;000.000.549-50;gabriela.duarte.oliveira.549@example.com;(81) 90000-0549;Fortaleza;Nordeste;27/07/2024;
+C0550;Ana Hora Lima;000.000.550-93;ana.hora.lima.550@example.com;(11) 90000-0550;Rio de Janeiro;Sudeste;10/01/2024;
+C0551;Vitor Barros Oliveira;000.000.551-74;vitor.barros.oliveira.551@example.com;(62) 90000-0551;Goiânia;Centro-Oeste;16/02/2023;
+C0552;Lucio Jardim Nunes;000.000.552-55;lucio.jardim.nunes.552@example.com;(11) 90000-0552;Rio de Janeiro;Sudeste;13/08/2023;
+C0553;Iris Esteves Lima;000.000.553-36;iris.esteves.lima.553@example.com;(41) 90000-0553;Joinville;Sul;11/03/2024;
+C0554;Tania Campos Ramos;000.000.554-17;tania.campos.ramos.554@example.com;(81) 90000-0554;Salvador;Nordeste;10/03/2023;
+C0555;Rita Esteves Vieira;000.000.555-06;rita.esteves.vieira.555@example.com;(91) 90000-0555;Belém;Norte;23/04/2025;
+C0556;Iris Duarte Oliveira;000.000.556-89;iris.duarte.oliveira.556@example.com;(81) 90000-0556;Recife;Nordeste;08/11/2023;
+C0557;Paulo Jardim Lima;000.000.557-60;paulo.jardim.lima.557@example.com;(11) 90000-0557;Rio de Janeiro;Sudeste;22/08/2023;
+C0558;Karina Gomes Ramos;000.000.558-40;karina.gomes.ramos.558@example.com;(81) 90000-0558;Recife;Nordeste;10/11/2024;
+C0559;Karina Jardim Ramos;000.000.559-21;karina.jardim.ramos.559@example.com;(62) 90000-0559;Brasília;Centro-Oeste;27/06/2025;
+C0560;Davi Hora Ramos;000.000.560-65;davi.hora.ramos.560@example.com;(41) 90000-0560;Porto Alegre;Sul;21/10/2023;
+C0561;Samuel Duarte Moraes;000.000.561-46;samuel.duarte.moraes.561@example.com;(11) 90000-0561;Belo Horizonte;Sudeste;24/05/2024;
+C0562;Joao Farias Moraes;000.000.562-27;joao.farias.moraes.562@example.com;(41) 90000-0562;Porto Alegre;Sul;22/12/2024;
+C0563;Samuel Duarte Moraes;000.000.563-08;samuel.duarte.moraes.563@example.com;(41) 90000-0563;Curitiba;Sul;02/08/2023;
+C0564;Fabio Gomes Prado;000.000.564-99;fabio.gomes.prado.564@example.com;(11) 90000-0564;Belo Horizonte;Sudeste;28/01/2025;
+C0565;Vitor Gomes Prado;000.000.565-70;vitor.gomes.prado.565@example.com;(11) 90000-0565;Rio de Janeiro;Sudeste;09/08/2024;
+C0566;Vitor Duarte Nunes;000.000.566-50;vitor.duarte.nunes.566@example.com;(41) 90000-0566;Porto Alegre;Sul;09/01/2024;Pediu para falar com Davi antes da entrega.
+C0567;Olivia Jardim Prado;000.000.567-31;olivia.jardim.prado.567@example.com;(91) 90000-0567;Manaus;Norte;09/08/2023;Recebe no trabalho, portaria 2.
+C0568;Iris Gomes Moraes;000.000.568-12;iris.gomes.moraes.568@example.com;(91) 90000-0568;Manaus;Norte;03/04/2024;
+C0569;Joao Gomes Teixeira;000.000.569-01;joao.gomes.teixeira.569@example.com;(11) 90000-0569;São Paulo;Sudeste;31/08/2023;
+C0570;Ana Alves Moraes;000.000.570-37;ana.alves.moraes.570@example.com;(11) 90000-0570;Rio de Janeiro;Sudeste;30/03/2024;
+C0571;Elisa Jardim Silveira;000.000.571-18;elisa.jardim.silveira.571@example.com;(41) 90000-0571;Curitiba;Sul;02/08/2024;
+C0572;Iris Campos Oliveira;000.000.572-07;iris.campos.oliveira.572@example.com;(11) 90000-0572;São Paulo;Sudeste;26/05/2024;
+C0573;Iris Duarte Prado;000.000.573-80;iris.duarte.prado.573@example.com;(41) 90000-0573;Joinville;Sul;05/06/2025;
+C0574;Carla Gomes Silveira;000.000.574-60;carla.gomes.silveira.574@example.com;(91) 90000-0574;Manaus;Norte;25/07/2023;
+C0575;Tania Hora Lima;000.000.575-41;tania.hora.lima.575@example.com;(11) 90000-0575;Belo Horizonte;Sudeste;08/02/2025;
+C0576;Bruno Campos Prado;000.000.576-22;bruno.campos.prado.576@example.com;(81) 90000-0576;Fortaleza;Nordeste;15/01/2024;
+C0577;Bruno Jardim Prado;000.000.577-03;bruno.jardim.prado.577@example.com;(11) 90000-0577;Rio de Janeiro;Sudeste;28/04/2023;
+C0578;Fabio Esteves Prado;000.000.578-94;fabio.esteves.prado.578@example.com;(91) 90000-0578;Manaus;Norte;11/12/2024;
+C0579;Marina Barros Prado;000.000.579-75;marina.barros.prado.579@example.com;(91) 90000-0579;Manaus;Norte;24/05/2024;
+C0580;Paulo Esteves Moraes;000.000.580-09;paulo.esteves.moraes.580@example.com;(81) 90000-0580;Recife;Nordeste;03/10/2023;
+C0581;Fabio Farias Lima;000.000.581-90;fabio.farias.lima.581@example.com;(62) 90000-0581;Goiânia;Centro-Oeste;19/09/2024;
+C0582;Samuel Gomes Moraes;000.000.582-70;samuel.gomes.moraes.582@example.com;(41) 90000-0582;Porto Alegre;Sul;26/05/2024;
+C0583;Rita Esteves Moraes;000.000.583-51;rita.esteves.moraes.583@example.com;(62) 90000-0583;Brasília;Centro-Oeste;28/03/2024;
+C0584;Tania Esteves Queiroz;000.000.584-32;tania.esteves.queiroz.584@example.com;(11) 90000-0584;Belo Horizonte;Sudeste;03/10/2024;
+C0585;Samuel Barros Vieira;000.000.585-13;samuel.barros.vieira.585@example.com;(62) 90000-0585;Brasília;Centro-Oeste;28/02/2023;
+C0586;Joao Campos Nunes;000.000.586-02;joao.campos.nunes.586@example.com;(11) 90000-0586;S. Paulo;Sudeste;30/04/2023;
+C0587;Karina Gomes Ramos;000.000.587-85;karina.gomes.ramos.587@example.com;(62) 90000-0587;Brasília;Centro-Oeste;29/03/2023;
+C0588;Elisa Izidoro Teixeira;000.000.588-66;elisa.izidoro.teixeira.588@example.com;(62) 90000-0588;Brasília;Centro-Oeste;16/08/2023;
+C0589;Gabriela Farias Moraes;000.000.589-47;gabriela.farias.moraes.589@example.com;(11) 90000-0589;Rio de Janeiro;Sudeste;24/04/2025;
+C0590;Heitor Jardim Ramos;000.000.590-80;heitor.jardim.ramos.590@example.com;(62) 90000-0590;Brasília;Centro-Oeste;24/11/2024;
+C0591;Elisa Campos Oliveira;000.000.591-61;elisa.campos.oliveira.591@example.com;(11) 90000-0591;Campinas;Sudeste;05/02/2024;Cliente antigo, comprava na loja da rua.
+C0592;Marina Esteves Nunes;000.000.592-42;marina.esteves.nunes.592@example.com;(81) 90000-0592;Fortaleza;Nordeste;11/07/2023;
+C0593;Iris Barros Vieira;000.000.593-23;iris.barros.vieira.593@example.com;(11) 90000-0593;Belo Horizonte;Sudeste;18/10/2023;
+C0594;Davi Farias Vieira;000.000.594-04;davi.farias.vieira.594@example.com;(11) 90000-0594;São Paulo;Sudeste;28/06/2024;Prefere contato pela manhã.
+C0595;Karina Duarte Lima;000.000.595-95;karina.duarte.lima.595@example.com;(62) 90000-0595;Brasília;Centro-Oeste;26/09/2023;
+C0596;Rita Alves Silveira;000.000.596-76;rita.alves.silveira.596@example.com;(41) 90000-0596;Joinville;Sul;11/12/2023;
+C0597;Samuel Hora Moraes;000.000.597-57;samuel.hora.moraes.597@example.com;(11) 90000-0597;Rio de Janeiro;Sudeste;14/11/2024;
+C0598;Karina Izidoro Vieira;000.000.598-38;karina.izidoro.vieira.598@example.com;(91) 90000-0598;Belém;Norte;20/11/2024;
+C0599;Joao Jardim Teixeira;000.000.599-19;joao.jardim.teixeira.599@example.com;(62) 90000-0599;Goiânia;Centro-Oeste;15/11/2024;
+C0600;Rita Esteves Ramos;000.000.600-97;rita.esteves.ramos.600@example.com;(11) 90000-0600;Belo Horizonte;Sudeste;28/04/2025;
+C0601;Carla Jardim Moraes;000.000.601-78;carla.jardim.moraes.601@example.com;(11) 90000-0601;Rio de Janeiro;Sudeste;28/05/2024;
+C0602;Heitor Alves Queiroz;000.000.602-59;heitor.alves.queiroz.602@example.com;(41) 90000-0602;Joinville;Sul;29/07/2024;
+C0603;Paulo Jardim Nunes;000.000.603-30;paulo.jardim.nunes.603@example.com;(11) 90000-0603;Rio de Janeiro;Sudeste;24/03/2024;
+C0604;Vitor Hora Oliveira;000.000.604-10;vitor.hora.oliveira.604@example.com;(62) 90000-0604;Brasília;Centro-Oeste;10/10/2023;
+C0605;Joao Duarte Moraes;000.000.605-00;joao.duarte.moraes.605@example.com;(11) 90000-0605;SAO PAULO;Sudeste;08/04/2024;
+C0606;Gabriela Esteves Oliveira;000.000.606-82;gabriela.esteves.oliveira.606@example.com;(81) 90000-0606;Fortaleza;Nordeste;20/05/2023;
+C0607;Ana Jardim Lima;000.000.607-63;ana.jardim.lima.607@example.com;(91) 90000-0607;Belém;Norte;04/07/2024;
+C0608;Samuel Esteves Teixeira;000.000.608-44;samuel.esteves.teixeira.608@example.com;(11) 90000-0608;Belo Horizonte;Sudeste;28/09/2023;
+C0609;Lucio Esteves Moraes;000.000.609-25;lucio.esteves.moraes.609@example.com;(81) 90000-0609;Recife;Nordeste;05/06/2023;
+C0610;Ana Hora Moraes;000.000.610-69;ana.hora.moraes.610@example.com;(11) 90000-0610;Belo Horizonte;Sudeste;14/03/2025;
+C0611;Paulo Hora Moraes;000.000.611-40;paulo.hora.moraes.611@example.com;(11) 90000-0611;Belo Horizonte;Sudeste;10/04/2023;
+C0612;Elisa Barros Teixeira;000.000.612-20;elisa.barros.teixeira.612@example.com;(62) 90000-0612;Brasília;Centro-Oeste;28/01/2024;
+C0613;Ana Duarte Prado;000.000.613-01;ana.duarte.prado.613@example.com;(11) 90000-0613;Rio de Janeiro;Sudeste;30/04/2023;
+C0614;Nelson Campos Nunes;000.000.614-92;nelson.campos.nunes.614@example.com;(11) 90000-0614;São Paulo;Sudeste;10/03/2025;
+C0615;Marina Alves Lima;000.000.615-73;marina.alves.lima.615@example.com;(41) 90000-0615;Curitiba;Sul;14/03/2024;
+C0616;Tania Izidoro Moraes;000.000.616-54;tania.izidoro.moraes.616@example.com;(11) 90000-0616;Belo Horizonte;Sudeste;20/07/2024;
+C0617;Paulo Duarte Lima;000.000.617-35;paulo.duarte.lima.617@example.com;(62) 90000-0617;Goiânia;Centro-Oeste;04/12/2024;
+C0618;Davi Barros Vieira;000.000.618-16;davi.barros.vieira.618@example.com;(11) 90000-0618;Campinas;Sudeste;09/12/2024;
+C0619;Olivia Barros Vieira;000.000.619-05;olivia.barros.vieira.619@example.com;(41) 90000-0619;Joinville;Sul;26/06/2023;Recebe no trabalho, portaria 2.
+C0620;Heitor Hora Silveira;000.000.620-30;heitor.hora.silveira.620@example.com;(11) 90000-0620;Campinas;Sudeste;02/03/2025;
+C0621;Carla Duarte Oliveira;000.000.621-11;carla.duarte.oliveira.621@example.com;(41) 90000-0621;Curitiba;Sul;26/05/2024;
+C0622;Heitor Alves Oliveira;000.000.622-00;heitor.alves.oliveira.622@example.com;(81) 90000-0622;Recife;Nordeste;09/12/2024;
+C0623;Bruno Gomes Oliveira;000.000.623-83;bruno.gomes.oliveira.623@example.com;(11) 90000-0623;Campinas;Sudeste;30/04/2023;
+C0624;Tania Gomes Prado;000.000.624-64;tania.gomes.prado.624@example.com;(91) 90000-0624;Belém;Norte;25/01/2025;
+C0625;Davi Barros Nunes;000.000.625-45;davi.barros.nunes.625@example.com;(41) 90000-0625;Curitiba;Sul;28/03/2023;
+C0626;Karina Barros Teixeira;000.000.626-26;karina.barros.teixeira.626@example.com;(41) 90000-0626;Porto Alegre;Sul;13/01/2023;Prefere contato pela manhã.
+C0627;Carla Izidoro Teixeira;000.000.627-07;carla.izidoro.teixeira.627@example.com;(81) 90000-0627;Fortaleza;Nordeste;13/10/2023;
+C0628;Carla Alves Teixeira;000.000.628-98;carla.alves.teixeira.628@example.com;(81) 90000-0628;Fortaleza;Nordeste;07/09/2024;
+C0629;Samuel Duarte Lima;000.000.629-79;samuel.duarte.lima.629@example.com;(81) 90000-0629;Recife;Nordeste;05/03/2023;
+C0630;Gabriela Barros Oliveira;000.000.630-02;gabriela.barros.oliveira.630@example.com;(62) 90000-0630;Brasília;Centro-Oeste;10/03/2025;
+C0631;Rita Farias Moraes;000.000.631-93;rita.farias.moraes.631@example.com;(11) 90000-0631;S. Paulo;Sudeste;15/06/2023;
+C0632;Davi Barros Queiroz;000.000.632-74;davi.barros.queiroz.632@example.com;(62) 90000-0632;Brasília;Centro-Oeste;26/08/2024;
+C0633;Paulo Jardim Vieira;000.000.633-55;paulo.jardim.vieira.633@example.com;(11) 90000-0633;Belo Horizonte;Sudeste;06/05/2023;
+C0634;Bruno Barros Vieira;000.000.634-36;bruno.barros.vieira.634@example.com;(11) 90000-0634;Campinas;Sudeste;16/01/2024;
+C0635;Vitor Jardim Oliveira;000.000.635-17;vitor.jardim.oliveira.635@example.com;(91) 90000-0635;Belém;Norte;09/06/2025;
+C0636;Ana Campos Ramos;000.000.636-06;ana.campos.ramos.636@example.com;(81) 90000-0636;Recife;Nordeste;29/12/2024;
+C0637;Iris Campos Prado;000.000.637-89;iris.campos.prado.637@example.com;(11) 90000-0637;Belo Horizonte;Sudeste;16/02/2023;
+C0638;Davi Campos Silveira;000.000.638-60;davi.campos.silveira.638@example.com;(11) 90000-0638;Campinas;Sudeste;01/09/2023;
+C0639;Vitor Farias Prado;000.000.639-40;vitor.farias.prado.639@example.com;(41) 90000-0639;Curitiba;Sul;18/06/2025;
+C0640;Heitor Izidoro Queiroz;000.000.640-84;heitor.izidoro.queiroz.640@example.com;(11) 90000-0640;Belo Horizonte;Sudeste;30/06/2025;
+C0641;Karina Barros Teixeira;000.000.641-65;karina.barros.teixeira.641@example.com;(81) 90000-0641;Recife;Nordeste;16/03/2025;Cliente antigo, comprava na loja da rua.
+C0642;Lucio Barros Teixeira;000.000.642-46;lucio.barros.teixeira.642@example.com;(81) 90000-0642;Recife;Nordeste;19/03/2024;
+C0643;Samuel Duarte Ramos;000.000.643-27;samuel.duarte.ramos.643@example.com;(41) 90000-0643;Joinville;Sul;26/07/2023;
+C0644;Gabriela Duarte Prado;000.000.644-08;gabriela.duarte.prado.644@example.com;(81) 90000-0644;Recife;Nordeste;01/07/2023;
+C0645;Fabio Jardim Silveira;000.000.645-99;fabio.jardim.silveira.645@example.com;(81) 90000-0645;Fortaleza;Nordeste;29/07/2023;
+C0646;Joao Gomes Oliveira;000.000.646-70;joao.gomes.oliveira.646@example.com;(91) 90000-0646;Manaus;Norte;11/10/2024;
+C0647;Gabriela Esteves Vieira;000.000.647-50;gabriela.esteves.vieira.647@example.com;(11) 90000-0647;Campinas;Sudeste;30/08/2023;Prefere contato pela manhã.
+C0648;Carla Barros Teixeira;000.000.648-31;carla.barros.teixeira.648@example.com;(11) 90000-0648;São Paulo;Sudeste;17/04/2025;
+C0649;Davi Hora Teixeira;000.000.649-12;davi.hora.teixeira.649@example.com;(11) 90000-0649;Belo Horizonte;Sudeste;06/05/2023;
+C0650;Iris Esteves Ramos;000.000.650-56;iris.esteves.ramos.650@example.com;(62) 90000-0650;Brasília;Centro-Oeste;19/07/2023;
+C0651;Davi Hora Queiroz;000.000.651-37;davi.hora.queiroz.651@example.com;(41) 90000-0651;Porto Alegre;Sul;02/03/2023;
+C0652;Heitor Barros Oliveira;000.000.652-18;heitor.barros.oliveira.652@example.com;(11) 90000-0652;Belo Horizonte;Sudeste;15/08/2023;
+C0653;Gabriela Barros Moraes;000.000.653-07;gabriela.barros.moraes.653@example.com;(81) 90000-0653;Recife;Nordeste;22/04/2023;
+C0654;Iris Campos Lima;000.000.654-80;iris.campos.lima.654@example.com;(41) 90000-0654;Curitiba;Sul;25/02/2024;Prefere contato pela manhã.
+C0655;Carla Jardim Vieira;000.000.655-60;carla.jardim.vieira.655@example.com;(11) 90000-0655;Campinas;Sudeste;29/04/2025;Prefere contato pela manhã.
+C0656;Elisa Farias Queiroz;000.000.656-41;elisa.farias.queiroz.656@example.com;(62) 90000-0656;Goiânia;Centro-Oeste;10/02/2025;
+C0657;Lucio Farias Nunes;000.000.657-22;lucio.farias.nunes.657@example.com;(81) 90000-0657;Fortaleza;Nordeste;22/08/2023;Pediu para falar com Fabio antes da entrega.
+C0658;Marina Alves Oliveira;000.000.658-03;marina.alves.oliveira.658@example.com;(11) 90000-0658;Campinas;Sudeste;19/11/2024;
+C0659;Heitor Hora Prado;000.000.659-94;heitor.hora.prado.659@example.com;(62) 90000-0659;Goiânia;Centro-Oeste;11/05/2025;Recebe no trabalho, portaria 2.
+C0660;Ana Hora Silveira;000.000.660-28;ana.hora.silveira.660@example.com;(11) 90000-0660;Rio de Janeiro;Sudeste;05/03/2025;Recebe no trabalho, portaria 2.
+C0661;Paulo Hora Nunes;000.000.661-09;paulo.hora.nunes.661@example.com;(11) 90000-0661;Campinas;Sudeste;21/04/2024;
+C0662;Carla Esteves Queiroz;000.000.662-90;carla.esteves.queiroz.662@example.com;(11) 90000-0662;Rio de Janeiro;Sudeste;08/03/2024;
+C0663;Bruno Barros Teixeira;000.000.663-70;bruno.barros.teixeira.663@example.com;(11) 90000-0663;Campinas;Sudeste;22/02/2024;
+C0664;Marina Barros Lima;000.000.664-51;marina.barros.lima.664@example.com;(41) 90000-0664;Porto Alegre;Sul;11/01/2024;Pediu para falar com Rita antes da entrega.
+C0665;Gabriela Barros Moraes;000.000.665-32;gabriela.barros.moraes.665@example.com;(62) 90000-0665;Brasília;Centro-Oeste;03/10/2024;
+C0666;Elisa Barros Silveira;000.000.666-13;elisa.barros.silveira.666@example.com;(91) 90000-0666;Manaus;Norte;23/03/2025;
+C0667;Lucio Barros Moraes;000.000.667-02;lucio.barros.moraes.667@example.com;(81) 90000-0667;Fortaleza;Nordeste;02/03/2024;
+C0668;Ana Izidoro Lima;000.000.668-85;ana.izidoro.lima.668@example.com;(11) 90000-0668;Rio de Janeiro;Sudeste;29/07/2023;
+C0669;Heitor Hora Vieira;000.000.669-66;heitor.hora.vieira.669@example.com;(41) 90000-0669;Curitiba;Sul;04/09/2023;
+C0670;Karina Alves Queiroz;000.000.670-08;karina.alves.queiroz.670@example.com;(11) 90000-0670;Campinas;Sudeste;16/07/2023;
+C0671;Carla Hora Oliveira;000.000.671-80;carla.hora.oliveira.671@example.com;(41) 90000-0671;Curitiba;Sul;12/09/2024;
+C0672;Gabriela Esteves Queiroz;000.000.672-61;gabriela.esteves.queiroz.672@example.com;(11) 90000-0672;Campinas;Sudeste;25/04/2025;
+C0673;Ana Farias Silveira;000.000.673-42;ana.farias.silveira.673@example.com;(81) 90000-0673;Recife;Nordeste;25/04/2025;
+C0674;Paulo Duarte Vieira;000.000.674-23;paulo.duarte.vieira.674@example.com;(41) 90000-0674;Curitiba;Sul;16/12/2024;
+C0675;Olivia Esteves Oliveira;000.000.675-04;olivia.esteves.oliveira.675@example.com;(11) 90000-0675;Belo Horizonte;Sudeste;30/05/2025;
+C0676;Ana Jardim Queiroz;000.000.676-95;ana.jardim.queiroz.676@example.com;(11) 90000-0676;Campinas;Sudeste;30/10/2024;
+C0677;Vitor Esteves Vieira;000.000.677-76;vitor.esteves.vieira.677@example.com;(11) 90000-0677;Rio de Janeiro;Sudeste;02/03/2024;
+C0678;Elisa Esteves Oliveira;000.000.678-57;elisa.esteves.oliveira.678@example.com;(81) 90000-0678;Fortaleza;Nordeste;28/02/2025;
+C0679;Elisa Izidoro Nunes;000.000.679-38;elisa.izidoro.nunes.679@example.com;(11) 90000-0679;Belo Horizonte;Sudeste;22/05/2023;Pediu para falar com Nelson antes da entrega.
+C0680;Tania Hora Ramos;000.000.680-71;tania.hora.ramos.680@example.com;(11) 90000-0680;Belo Horizonte;Sudeste;26/11/2023;
+C0681;Iris Gomes Moraes;000.000.681-52;iris.gomes.moraes.681@example.com;(62) 90000-0681;Goiânia;Centro-Oeste;11/04/2024;
+C0682;Ana Esteves Moraes;000.000.682-33;ana.esteves.moraes.682@example.com;(11) 90000-0682;Belo Horizonte;Sudeste;22/05/2023;
+C0683;Nelson Barros Teixeira;000.000.683-14;nelson.barros.teixeira.683@example.com;(62) 90000-0683;Brasília;Centro-Oeste;13/02/2023;
+C0684;Rita Jardim Moraes;000.000.684-03;rita.jardim.moraes.684@example.com;(81) 90000-0684;Salvador;Nordeste;25/10/2024;
+C0685;Lucio Izidoro Teixeira;000.000.685-86;lucio.izidoro.teixeira.685@example.com;(41) 90000-0685;Curitiba;Sul;11/04/2024;Cliente antigo, comprava na loja da rua.
+C0686;Iris Duarte Ramos;000.000.686-67;iris.duarte.ramos.686@example.com;(11) 90000-0686;Belo Horizonte;Sudeste;12/01/2024;
+C0687;Bruno Jardim Silveira;000.000.687-48;bruno.jardim.silveira.687@example.com;(62) 90000-0687;Goiânia;Centro-Oeste;13/08/2023;
+C0688;Olivia Hora Queiroz;000.000.688-29;olivia.hora.queiroz.688@example.com;(91) 90000-0688;Belém;Norte;12/03/2024;
+C0689;Heitor Gomes Moraes;000.000.689-00;heitor.gomes.moraes.689@example.com;(81) 90000-0689;Recife;Nordeste;24/12/2023;
+C0690;Heitor Farias Queiroz;000.000.690-43;heitor.farias.queiroz.690@example.com;(91) 90000-0690;Manaus;Norte;22/08/2023;
+C0691;Heitor Duarte Prado;000.000.691-24;heitor.duarte.prado.691@example.com;(11) 90000-0691;São Paulo;Sudeste;26/05/2025;
+C0692;Vitor Gomes Moraes;000.000.692-05;vitor.gomes.moraes.692@example.com;(62) 90000-0692;Brasília;Centro-Oeste;13/11/2023;
+C0693;Samuel Farias Queiroz;000.000.693-96;samuel.farias.queiroz.693@example.com;(11) 90000-0693;Rio de Janeiro;Sudeste;13/08/2024;
+C0694;Ana Campos Ramos;000.000.694-77;ana.campos.ramos.694@example.com;(41) 90000-0694;Porto Alegre;Sul;04/03/2025;
+C0695;Samuel Duarte Oliveira;000.000.695-58;samuel.duarte.oliveira.695@example.com;(81) 90000-0695;Fortaleza;Nordeste;03/11/2023;
+C0696;Joao Esteves Nunes;000.000.696-39;joao.esteves.nunes.696@example.com;(11) 90000-0696;São Paulo;Sudeste;25/10/2023;
+C0697;Tania Alves Oliveira;000.000.697-10;tania.alves.oliveira.697@example.com;(81) 90000-0697;Recife;Nordeste;31/10/2023;
+C0698;Iris Alves Moraes;000.000.698-09;iris.alves.moraes.698@example.com;(81) 90000-0698;Recife;Nordeste;25/02/2023;
+C0699;Ana Campos Oliveira;000.000.699-81;ana.campos.oliveira.699@example.com;(81) 90000-0699;Recife;Nordeste;03/10/2024;
+C0700;Heitor Alves Lima;000.000.700-50;heitor.alves.lima.700@example.com;(81) 90000-0700;Recife;Nordeste;08/04/2025;
+C0701;Elisa Hora Queiroz;000.000.701-30;elisa.hora.queiroz.701@example.com;(91) 90000-0701;Belém;Norte;14/01/2024;
+C0702;Paulo Esteves Queiroz;000.000.702-11;paulo.esteves.queiroz.702@example.com;(11) 90000-0702;São Paulo;Sudeste;07/04/2025;
+C0703;Carla Jardim Lima;000.000.703-00;carla.jardim.lima.703@example.com;(11) 90000-0703;Belo Horizonte;Sudeste;17/02/2025;
+C0704;Karina Izidoro Silveira;000.000.704-83;karina.izidoro.silveira.704@example.com;(81) 90000-0704;Recife;Nordeste;21/12/2024;
+C0705;Bruno Campos Ramos;000.000.705-64;bruno.campos.ramos.705@example.com;(91) 90000-0705;Manaus;Norte;02/09/2024;
+C0706;Carla Hora Moraes;000.000.706-45;carla.hora.moraes.706@example.com;(11) 90000-0706;SAO PAULO;Sudeste;09/11/2023;
+C0707;Olivia Hora Oliveira;000.000.707-26;olivia.hora.oliveira.707@example.com;(81) 90000-0707;Fortaleza;Nordeste;28/03/2025;
+C0708;Nelson Campos Lima;000.000.708-07;nelson.campos.lima.708@example.com;(41) 90000-0708;Curitiba;Sul;13/11/2023;
+C0709;Olivia Duarte Prado;000.000.709-98;olivia.duarte.prado.709@example.com;(62) 90000-0709;Brasília;Centro-Oeste;14/01/2024;
+C0710;Ana Duarte Lima;000.000.710-21;ana.duarte.lima.710@example.com;(81) 90000-0710;Recife;Nordeste;23/01/2024;
+C0711;Olivia Jardim Oliveira;000.000.711-02;olivia.jardim.oliveira.711@example.com;(81) 90000-0711;Recife;Nordeste;04/12/2024;
+C0712;Iris Campos Nunes;000.000.712-93;iris.campos.nunes.712@example.com;(91) 90000-0712;Belém;Norte;12/11/2024;
+C0713;Joao Gomes Queiroz;000.000.713-74;joao.gomes.queiroz.713@example.com;(11) 90000-0713;Belo Horizonte;Sudeste;06/05/2025;
+C0714;Joao Alves Queiroz;000.000.714-55;joao.alves.queiroz.714@example.com;(11) 90000-0714;Campinas;Sudeste;28/01/2025;
+C0715;Heitor Hora Lima;000.000.715-36;heitor.hora.lima.715@example.com;(81) 90000-0715;Recife;Nordeste;07/08/2024;Cliente antigo, comprava na loja da rua.
+C0716;Carla Barros Moraes;000.000.716-17;carla.barros.moraes.716@example.com;(41) 90000-0716;Joinville;Sul;31/05/2024;
+C0717;Rita Duarte Silveira;000.000.717-06;rita.duarte.silveira.717@example.com;(11) 90000-0717;Belo Horizonte;Sudeste;10/02/2023;
+C0718;Lucio Izidoro Silveira;000.000.718-89;lucio.izidoro.silveira.718@example.com;(81) 90000-0718;Fortaleza;Nordeste;13/08/2024;
+C0719;Olivia Barros Prado;000.000.719-60;olivia.barros.prado.719@example.com;(11) 90000-0719;Campinas;Sudeste;24/05/2025;
+C0720;Samuel Campos Moraes;000.000.720-01;samuel.campos.moraes.720@example.com;(91) 90000-0720;Manaus;Norte;01/08/2023;
+C0721;Carla Farias Ramos;000.000.721-84;carla.farias.ramos.721@example.com;(11) 90000-0721;São Paulo;Sudeste;03/02/2025;
+C0722;Bruno Alves Prado;000.000.722-65;bruno.alves.prado.722@example.com;(11) 90000-0722;Campinas;Sudeste;06/01/2024;Prefere contato pela manhã.
+C0723;Samuel Jardim Ramos;000.000.723-46;samuel.jardim.ramos.723@example.com;(11) 90000-0723;Campinas;Sudeste;29/10/2024;
+C0724;Nelson Farias Queiroz;000.000.724-27;nelson.farias.queiroz.724@example.com;(81) 90000-0724;Recife;Nordeste;26/10/2024;
+C0725;Carla Esteves Ramos;000.000.725-08;carla.esteves.ramos.725@example.com;(41) 90000-0725;Porto Alegre;Sul;12/11/2024;
+C0726;Joao Hora Ramos;000.000.726-99;joao.hora.ramos.726@example.com;(41) 90000-0726;Joinville;Sul;07/12/2024;
+C0727;Gabriela Hora Moraes;000.000.727-70;gabriela.hora.moraes.727@example.com;(11) 90000-0727;Belo Horizonte;Sudeste;02/04/2023;
+C0728;Paulo Campos Vieira;000.000.728-50;paulo.campos.vieira.728@example.com;(11) 90000-0728;Belo Horizonte;Sudeste;15/08/2024;
+C0729;Karina Duarte Ramos;000.000.729-31;karina.duarte.ramos.729@example.com;(81) 90000-0729;Recife;Nordeste;13/03/2023;Pediu para falar com Tania antes da entrega.
+C0730;Iris Jardim Lima;000.000.730-75;iris.jardim.lima.730@example.com;(11) 90000-0730;São Paulo;Sudeste;01/08/2024;
+C0731;Iris Farias Prado;000.000.731-56;iris.farias.prado.731@example.com;(11) 90000-0731;Belo Horizonte;Sudeste;08/10/2023;
+C0732;Davi Duarte Lima;000.000.732-37;davi.duarte.lima.732@example.com;(11) 90000-0732;Rio de Janeiro;Sudeste;19/05/2023;
+C0733;Heitor Alves Nunes;000.000.733-18;heitor.alves.nunes.733@example.com;(62) 90000-0733;Goiânia;Centro-Oeste;22/03/2023;
+C0734;Karina Gomes Ramos;000.000.734-07;karina.gomes.ramos.734@example.com;(41) 90000-0734;Porto Alegre;Sul;15/02/2025;
+C0735;Bruno Farias Nunes;000.000.735-80;bruno.farias.nunes.735@example.com;(81) 90000-0735;Salvador;Nordeste;14/01/2023;
+C0736;Samuel Alves Teixeira;000.000.736-60;samuel.alves.teixeira.736@example.com;(62) 90000-0736;Brasília;Centro-Oeste;19/07/2024;
+C0737;Gabriela Farias Queiroz;000.000.737-41;gabriela.farias.queiroz.737@example.com;(41) 90000-0737;Curitiba;Sul;27/04/2025;Cliente antigo, comprava na loja da rua.
+C0738;Ana Duarte Queiroz;000.000.738-22;ana.duarte.queiroz.738@example.com;(62) 90000-0738;Goiânia;Centro-Oeste;11/10/2023;Prefere contato pela manhã.
+C0739;Marina Esteves Silveira;000.000.739-03;marina.esteves.silveira.739@example.com;(62) 90000-0739;Brasília;Centro-Oeste;18/08/2024;
+C0740;Tania Hora Queiroz;000.000.740-47;tania.hora.queiroz.740@example.com;(62) 90000-0740;Brasília;Centro-Oeste;11/06/2023;
+C0741;Lucio Jardim Moraes;000.000.741-28;lucio.jardim.moraes.741@example.com;(81) 90000-0741;Fortaleza;Nordeste;08/11/2023;
+C0742;Carla Hora Silveira;000.000.742-09;carla.hora.silveira.742@example.com;(62) 90000-0742;Brasília;Centro-Oeste;19/06/2025;
+C0743;Gabriela Duarte Queiroz;000.000.743-90;gabriela.duarte.queiroz.743@example.com;(81) 90000-0743;Fortaleza;Nordeste;25/06/2024;
+C0744;Davi Jardim Lima;000.000.744-70;davi.jardim.lima.744@example.com;(81) 90000-0744;Salvador;Nordeste;04/11/2023;
+C0745;Elisa Gomes Moraes;000.000.745-51;elisa.gomes.moraes.745@example.com;(11) 90000-0745;Campinas;Sudeste;12/01/2024;
+C0746;Lucio Barros Oliveira;000.000.746-32;lucio.barros.oliveira.746@example.com;(41) 90000-0746;Joinville;Sul;22/10/2023;
+C0747;Nelson Campos Ramos;000.000.747-13;nelson.campos.ramos.747@example.com;(11) 90000-0747;São Paulo;Sudeste;01/05/2024;
+C0748;Karina Izidoro Nunes;000.000.748-02;karina.izidoro.nunes.748@example.com;(11) 90000-0748;Rio de Janeiro;Sudeste;20/12/2023;
+C0749;Elisa Jardim Ramos;000.000.749-85;elisa.jardim.ramos.749@example.com;(11) 90000-0749;Campinas;Sudeste;26/12/2024;Prefere contato pela manhã.
+C0750;Bruno Duarte Teixeira;000.000.750-19;bruno.duarte.teixeira.750@example.com;(11) 90000-0750;São Paulo;Sudeste;03/02/2024;
+C0751;Gabriela Izidoro Silveira;000.000.751-08;gabriela.izidoro.silveira.751@example.com;(81) 90000-0751;Recife;Nordeste;06/12/2023;
+C0752;Olivia Alves Ramos;000.000.752-80;olivia.alves.ramos.752@example.com;(11) 90000-0752;Campinas;Sudeste;24/10/2023;
+C0753;Heitor Gomes Oliveira;000.000.753-61;heitor.gomes.oliveira.753@example.com;(41) 90000-0753;Joinville;Sul;27/09/2023;
+C0754;Ana Farias Nunes;000.000.754-42;ana.farias.nunes.754@example.com;(11) 90000-0754;Campinas;Sudeste;28/12/2023;
+C0755;Fabio Duarte Vieira;000.000.755-23;fabio.duarte.vieira.755@example.com;(41) 90000-0755;Curitiba;Sul;20/01/2023;
+C0756;Davi Hora Vieira;000.000.756-04;davi.hora.vieira.756@example.com;(41) 90000-0756;Joinville;Sul;22/11/2024;
+C0757;Rita Alves Silveira;000.000.757-95;rita.alves.silveira.757@example.com;(62) 90000-0757;Goiânia;Centro-Oeste;04/04/2024;
+C0758;Samuel Gomes Nunes;000.000.758-76;samuel.gomes.nunes.758@example.com;(62) 90000-0758;Brasília;Centro-Oeste;17/03/2024;
+C0759;Samuel Farias Ramos;000.000.759-57;samuel.farias.ramos.759@example.com;(11) 90000-0759;Campinas;Sudeste;10/12/2024;
+C0760;Lucio Jardim Ramos;000.000.760-90;lucio.jardim.ramos.760@example.com;(62) 90000-0760;Brasília;Centro-Oeste;18/08/2024;
+C0761;Carla Campos Oliveira;000.000.761-71;carla.campos.oliveira.761@example.com;(11) 90000-0761;Belo Horizonte;Sudeste;24/02/2025;
+C0762;Paulo Hora Vieira;000.000.762-52;paulo.hora.vieira.762@example.com;(11) 90000-0762;Rio de Janeiro;Sudeste;04/03/2024;
+C0763;Gabriela Hora Vieira;000.000.763-33;gabriela.hora.vieira.763@example.com;(41) 90000-0763;Joinville;Sul;03/02/2025;
+C0764;Lucio Gomes Moraes;000.000.764-14;lucio.gomes.moraes.764@example.com;(11) 90000-0764;Rio de Janeiro;Sudeste;21/03/2025;
+C0765;Lucio Gomes Nunes;000.000.765-03;lucio.gomes.nunes.765@example.com;(41) 90000-0765;Porto Alegre;Sul;28/01/2023;
+C0766;Bruno Hora Queiroz;000.000.766-86;bruno.hora.queiroz.766@example.com;(41) 90000-0766;Joinville;Sul;25/09/2023;
+C0767;Nelson Jardim Prado;000.000.767-67;nelson.jardim.prado.767@example.com;(81) 90000-0767;Recife;Nordeste;12/12/2023;
+C0768;Ana Campos Queiroz;000.000.768-48;ana.campos.queiroz.768@example.com;(81) 90000-0768;Fortaleza;Nordeste;10/02/2023;
+C0769;Tania Duarte Queiroz;000.000.769-29;tania.duarte.queiroz.769@example.com;(11) 90000-0769;Campinas;Sudeste;17/12/2023;
+C0770;Joao Barros Nunes;000.000.770-62;joao.barros.nunes.770@example.com;(81) 90000-0770;Recife;Nordeste;09/10/2023;
+C0771;Paulo Esteves Queiroz;000.000.771-43;paulo.esteves.queiroz.771@example.com;(41) 90000-0771;Joinville;Sul;11/06/2025;
+C0772;Karina Hora Moraes;000.000.772-24;karina.hora.moraes.772@example.com;(41) 90000-0772;Porto Alegre;Sul;14/10/2024;
+C0773;Iris Alves Queiroz;000.000.773-05;iris.alves.queiroz.773@example.com;(41) 90000-0773;Porto Alegre;Sul;24/04/2025;
+C0774;Samuel Alves Prado;000.000.774-96;samuel.alves.prado.774@example.com;(62) 90000-0774;Brasília;Centro-Oeste;10/09/2024;
+C0775;Marina Alves Moraes;000.000.775-77;marina.alves.moraes.775@example.com;(11) 90000-0775;Campinas;Sudeste;29/11/2024;Pediu para falar com Elisa antes da entrega.
+C0776;Heitor Alves Ramos;000.000.776-58;heitor.alves.ramos.776@example.com;(11) 90000-0776;Belo Horizonte;Sudeste;27/02/2025;
+C0777;Davi Campos Teixeira;000.000.777-39;davi.campos.teixeira.777@example.com;(81) 90000-0777;Fortaleza;Nordeste;01/04/2025;
+C0778;Gabriela Alves Silveira;000.000.778-10;gabriela.alves.silveira.778@example.com;(11) 90000-0778;Rio de Janeiro;Sudeste;25/04/2024;Pediu para falar com Vitor antes da entrega.
+C0779;Joao Alves Moraes;000.000.779-09;joao.alves.moraes.779@example.com;(11) 90000-0779;São Paulo;Sudeste;18/01/2025;Prefere contato pela manhã.
+C0780;Fabio Barros Silveira;000.000.780-34;fabio.barros.silveira.780@example.com;(81) 90000-0780;Recife;Nordeste;14/03/2025;
+C0781;Gabriela Farias Moraes;000.000.781-15;gabriela.farias.moraes.781@example.com;(41) 90000-0781;Porto Alegre;Sul;02/08/2024;
+C0782;Heitor Hora Lima;000.000.782-04;heitor.hora.lima.782@example.com;(11) 90000-0782;Campinas;Sudeste;13/01/2025;
+C0783;Lucio Alves Silveira;000.000.783-87;lucio.alves.silveira.783@example.com;(11) 90000-0783;SAO PAULO;Sudeste;22/04/2023;
+C0784;Tania Alves Silveira;000.000.784-68;tania.alves.silveira.784@example.com;(81) 90000-0784;Salvador;Nordeste;08/06/2025;
+C0785;Marina Izidoro Nunes;000.000.785-49;marina.izidoro.nunes.785@example.com;(11) 90000-0785;São Paulo;Sudeste;18/04/2023;
+C0786;Fabio Gomes Nunes;000.000.786-20;fabio.gomes.nunes.786@example.com;(11) 90000-0786;São Paulo;Sudeste;05/02/2024;
+C0787;Rita Alves Queiroz;000.000.787-00;rita.alves.queiroz.787@example.com;(81) 90000-0787;Salvador;Nordeste;10/07/2023;
+C0788;Nelson Farias Silveira;000.000.788-91;nelson.farias.silveira.788@example.com;(41) 90000-0788;Joinville;Sul;11/10/2023;
+C0789;Gabriela Esteves Oliveira;000.000.789-72;gabriela.esteves.oliveira.789@example.com;(62) 90000-0789;Goiânia;Centro-Oeste;16/11/2023;
+C0790;Samuel Esteves Vieira;000.000.790-06;samuel.esteves.vieira.790@example.com;(11) 90000-0790;Belo Horizonte;Sudeste;20/01/2025;
+C0791;Iris Barros Silveira;000.000.791-97;iris.barros.silveira.791@example.com;(41) 90000-0791;Curitiba;Sul;30/01/2025;
+C0792;Nelson Esteves Vieira;000.000.792-78;nelson.esteves.vieira.792@example.com;(11) 90000-0792;Rio de Janeiro;Sudeste;11/07/2023;
+C0793;Elisa Barros Ramos;000.000.793-59;elisa.barros.ramos.793@example.com;(11) 90000-0793;Belo Horizonte;Sudeste;16/01/2023;Recebe no trabalho, portaria 2.
+C0794;Iris Barros Silveira;000.000.794-30;iris.barros.silveira.794@example.com;(62) 90000-0794;Brasília;Centro-Oeste;24/03/2025;Cliente antigo, comprava na loja da rua.
+C0795;Iris Esteves Queiroz;000.000.795-10;iris.esteves.queiroz.795@example.com;(11) 90000-0795;Campinas;Sudeste;28/01/2024;
+C0796;Nelson Jardim Prado;000.000.796-00;nelson.jardim.prado.796@example.com;(91) 90000-0796;Manaus;Norte;12/09/2023;
+C0797;Paulo Barros Lima;000.000.797-82;paulo.barros.lima.797@example.com;(11) 90000-0797;Campinas;Sudeste;24/03/2023;
+C0798;Samuel Campos Queiroz;000.000.798-63;samuel.campos.queiroz.798@example.com;(11) 90000-0798;Rio de Janeiro;Sudeste;04/02/2023;
+C0799;Bruno Hora Silveira;000.000.799-44;bruno.hora.silveira.799@example.com;(81) 90000-0799;Recife;Nordeste;04/04/2025;Prefere contato pela manhã.
+C0800;Paulo Barros Prado;000.000.800-12;paulo.barros.prado.800@example.com;(41) 90000-0800;Porto Alegre;Sul;22/02/2023;
+C0801;Elisa Barros Nunes;000.000.801-01;elisa.barros.nunes.801@example.com;(11) 90000-0801;Belo Horizonte;Sudeste;22/07/2024;
+C0802;Heitor Hora Oliveira;000.000.802-84;heitor.hora.oliveira.802@example.com;(62) 90000-0802;Brasília;Centro-Oeste;09/10/2024;
+C0803;Vitor Esteves Moraes;000.000.803-65;vitor.esteves.moraes.803@example.com;(11) 90000-0803;Rio de Janeiro;Sudeste;03/01/2024;
+C0804;Gabriela Barros Ramos;000.000.804-46;gabriela.barros.ramos.804@example.com;(91) 90000-0804;Manaus;Norte;30/03/2023;
+C0805;Marina Duarte Silveira;000.000.805-27;marina.duarte.silveira.805@example.com;(11) 90000-0805;Rio de Janeiro;Sudeste;12/03/2023;
+C0806;Iris Campos Teixeira;000.000.806-08;iris.campos.teixeira.806@example.com;(11) 90000-0806;São Paulo;Sudeste;12/12/2023;
+C0807;Elisa Hora Silveira;000.000.807-99;elisa.hora.silveira.807@example.com;(62) 90000-0807;Brasília;Centro-Oeste;30/09/2024;
+C0808;Paulo Jardim Queiroz;000.000.808-70;paulo.jardim.queiroz.808@example.com;(11) 90000-0808;Campinas;Sudeste;15/07/2024;
+C0809;Davi Campos Silveira;000.000.809-50;davi.campos.silveira.809@example.com;(11) 90000-0809;Belo Horizonte;Sudeste;28/07/2024;
+C0810;Karina Alves Queiroz;000.000.810-94;karina.alves.queiroz.810@example.com;(41) 90000-0810;Curitiba;Sul;19/03/2024;Cliente antigo, comprava na loja da rua.
+C0811;Tania Farias Silveira;000.000.811-75;tania.farias.silveira.811@example.com;(81) 90000-0811;Fortaleza;Nordeste;11/12/2024;
+C0812;Fabio Farias Oliveira;000.000.812-56;fabio.farias.oliveira.812@example.com;(62) 90000-0812;Goiânia;Centro-Oeste;28/08/2024;
+C0813;Tania Barros Ramos;000.000.813-37;tania.barros.ramos.813@example.com;(81) 90000-0813;Recife;Nordeste;29/11/2024;
+C0814;Rita Barros Oliveira;000.000.814-18;rita.barros.oliveira.814@example.com;(11) 90000-0814;São Paulo;Sudeste;01/08/2023;
+C0815;Gabriela Jardim Lima;000.000.815-07;gabriela.jardim.lima.815@example.com;(11) 90000-0815;Belo Horizonte;Sudeste;12/05/2025;
+C0816;Iris Farias Vieira;000.000.816-80;iris.farias.vieira.816@example.com;(11) 90000-0816;São Paulo;Sudeste;21/01/2024;
+C0817;Tania Izidoro Nunes;000.000.817-60;tania.izidoro.nunes.817@example.com;(62) 90000-0817;Goiânia;Centro-Oeste;23/11/2023;
+C0818;Heitor Barros Oliveira;000.000.818-41;heitor.barros.oliveira.818@example.com;(11) 90000-0818;SAO PAULO;Sudeste;01/10/2024;
+C0819;Karina Gomes Ramos;000.000.819-22;karina.gomes.ramos.819@example.com;(81) 90000-0819;Fortaleza;Nordeste;04/06/2025;Recebe no trabalho, portaria 2.
+C0820;Iris Izidoro Nunes;000.000.820-66;iris.izidoro.nunes.820@example.com;(62) 90000-0820;Brasília;Centro-Oeste;24/06/2024;
+C0821;Ana Alves Ramos;000.000.821-47;ana.alves.ramos.821@example.com;(11) 90000-0821;Rio de Janeiro;Sudeste;18/01/2025;
+C0822;Elisa Farias Queiroz;000.000.822-28;elisa.farias.queiroz.822@example.com;(11) 90000-0822;Belo Horizonte;Sudeste;23/12/2023;Pediu para falar com Elisa antes da entrega.
+C0823;Tania Barros Nunes;000.000.823-09;tania.barros.nunes.823@example.com;(11) 90000-0823;Belo Horizonte;Sudeste;03/02/2024;
+C0824;Paulo Gomes Silveira;000.000.824-90;paulo.gomes.silveira.824@example.com;(11) 90000-0824;São Paulo;Sudeste;18/06/2023;Recebe no trabalho, portaria 2.
+C0825;Ana Duarte Queiroz;000.000.825-70;ana.duarte.queiroz.825@example.com;(11) 90000-0825;Campinas;Sudeste;01/05/2023;Recebe no trabalho, portaria 2.
+C0826;Karina Hora Lima;000.000.826-51;karina.hora.lima.826@example.com;(11) 90000-0826;Campinas;Sudeste;15/08/2023;
+C0827;Rita Duarte Lima;000.000.827-32;rita.duarte.lima.827@example.com;(11) 90000-0827;Campinas;Sudeste;11/12/2024;Prefere contato pela manhã.
+C0828;Karina Barros Ramos;000.000.828-13;karina.barros.ramos.828@example.com;(81) 90000-0828;Salvador;Nordeste;17/04/2025;
+C0829;Heitor Campos Nunes;000.000.829-02;heitor.campos.nunes.829@example.com;(91) 90000-0829;Manaus;Norte;15/04/2024;
+C0830;Rita Gomes Nunes;000.000.830-38;rita.gomes.nunes.830@example.com;(62) 90000-0830;Goiânia;Centro-Oeste;08/02/2024;Pediu para falar com Bruno antes da entrega.
+C0831;Bruno Farias Lima;000.000.831-19;bruno.farias.lima.831@example.com;(11) 90000-0831;São Paulo;Sudeste;15/01/2024;
+C0832;Rita Gomes Nunes;000.000.832-08;rita.gomes.nunes.832@example.com;(81) 90000-0832;Recife;Nordeste;16/08/2023;
+C0833;Olivia Barros Oliveira;000.000.833-80;olivia.barros.oliveira.833@example.com;(11) 90000-0833;Rio de Janeiro;Sudeste;28/06/2025;
+C0834;Davi Duarte Ramos;000.000.834-61;davi.duarte.ramos.834@example.com;(81) 90000-0834;Recife;Nordeste;30/12/2023;
+C0835;Karina Duarte Prado;000.000.835-42;karina.duarte.prado.835@example.com;(91) 90000-0835;Manaus;Norte;16/11/2024;Recebe no trabalho, portaria 2.
+C0836;Carla Barros Lima;000.000.836-23;carla.barros.lima.836@example.com;(11) 90000-0836;Campinas;Sudeste;05/10/2024;
+C0837;Rita Hora Prado;000.000.837-04;rita.hora.prado.837@example.com;(11) 90000-0837;Campinas;Sudeste;22/03/2025;
+C0838;Olivia Esteves Moraes;000.000.838-95;olivia.esteves.moraes.838@example.com;(41) 90000-0838;Joinville;Sul;20/03/2023;
+C0839;Carla Hora Ramos;000.000.839-76;carla.hora.ramos.839@example.com;(11) 90000-0839;Campinas;Sudeste;26/08/2023;
+C0840;Tania Alves Moraes;000.000.840-00;tania.alves.moraes.840@example.com;(81) 90000-0840;Recife;Nordeste;02/04/2023;
+C0841;Tania Esteves Queiroz;000.000.841-90;tania.esteves.queiroz.841@example.com;(11) 90000-0841;Campinas;Sudeste;20/07/2023;
+C0842;Iris Campos Silveira;000.000.842-71;iris.campos.silveira.842@example.com;(11) 90000-0842;Rio de Janeiro;Sudeste;30/12/2024;Prefere contato pela manhã.
+C0843;Heitor Campos Prado;000.000.843-52;heitor.campos.prado.843@example.com;(81) 90000-0843;Fortaleza;Nordeste;04/03/2025;Recebe no trabalho, portaria 2.
+C0844;Ana Campos Lima;000.000.844-33;ana.campos.lima.844@example.com;(81) 90000-0844;Salvador;Nordeste;06/04/2025;
+C0845;Karina Izidoro Vieira;000.000.845-14;karina.izidoro.vieira.845@example.com;(91) 90000-0845;Manaus;Norte;11/09/2023;
+C0846;Samuel Duarte Prado;000.000.846-03;samuel.duarte.prado.846@example.com;(62) 90000-0846;Goiânia;Centro-Oeste;23/02/2024;
+C0847;Lucio Izidoro Teixeira;000.000.847-86;lucio.izidoro.teixeira.847@example.com;(11) 90000-0847;Campinas;Sudeste;06/10/2023;
+C0848;Rita Alves Ramos;000.000.848-67;rita.alves.ramos.848@example.com;(41) 90000-0848;Porto Alegre;Sul;21/08/2023;
+C0849;Joao Esteves Moraes;000.000.849-48;joao.esteves.moraes.849@example.com;(11) 90000-0849;Rio de Janeiro;Sudeste;24/04/2023;
+C0850;Rita Izidoro Ramos;000.000.850-81;rita.izidoro.ramos.850@example.com;(41) 90000-0850;Joinville;Sul;07/09/2024;
+C0851;Bruno Esteves Silveira;000.000.851-62;bruno.esteves.silveira.851@example.com;(62) 90000-0851;Brasília;Centro-Oeste;14/06/2023;
+C0852;Lucio Esteves Silveira;000.000.852-43;lucio.esteves.silveira.852@example.com;(81) 90000-0852;Salvador;Nordeste;04/04/2025;
+C0853;Gabriela Duarte Ramos;000.000.853-24;gabriela.duarte.ramos.853@example.com;(81) 90000-0853;Fortaleza;Nordeste;10/06/2023;
+C0854;Ana Esteves Teixeira;000.000.854-05;ana.esteves.teixeira.854@example.com;(81) 90000-0854;Recife;Nordeste;17/07/2024;
+C0855;Vitor Izidoro Prado;000.000.855-96;vitor.izidoro.prado.855@example.com;(11) 90000-0855;Campinas;Sudeste;18/07/2024;
+C0856;Fabio Hora Moraes;000.000.856-77;fabio.hora.moraes.856@example.com;(11) 90000-0856;Belo Horizonte;Sudeste;12/12/2024;
+C0857;Elisa Farias Ramos;000.000.857-58;elisa.farias.ramos.857@example.com;(41) 90000-0857;Porto Alegre;Sul;09/09/2024;
+C0858;Fabio Campos Queiroz;000.000.858-39;fabio.campos.queiroz.858@example.com;(11) 90000-0858;Belo Horizonte;Sudeste;30/04/2025;
+C0859;Karina Alves Nunes;000.000.859-10;karina.alves.nunes.859@example.com;(62) 90000-0859;Goiânia;Centro-Oeste;20/04/2024;
+C0860;Lucio Izidoro Moraes;000.000.860-53;lucio.izidoro.moraes.860@example.com;(11) 90000-0860;São Paulo;Sudeste;26/09/2024;
+C0861;Vitor Esteves Lima;000.000.861-34;vitor.esteves.lima.861@example.com;(11) 90000-0861;Rio de Janeiro;Sudeste;28/05/2024;
+C0862;Lucio Barros Queiroz;000.000.862-15;lucio.barros.queiroz.862@example.com;(81) 90000-0862;Salvador;Nordeste;22/02/2025;
+C0863;Gabriela Duarte Lima;000.000.863-04;gabriela.duarte.lima.863@example.com;(81) 90000-0863;Fortaleza;Nordeste;11/08/2023;
+C0864;Davi Duarte Oliveira;000.000.864-87;davi.duarte.oliveira.864@example.com;(11) 90000-0864;Campinas;Sudeste;06/03/2024;
+C0865;Karina Barros Lima;000.000.865-68;karina.barros.lima.865@example.com;(41) 90000-0865;Joinville;Sul;02/08/2024;
+C0866;Carla Izidoro Silveira;000.000.866-49;carla.izidoro.silveira.866@example.com;(62) 90000-0866;Goiânia;Centro-Oeste;31/10/2024;
+C0867;Nelson Farias Lima;000.000.867-20;nelson.farias.lima.867@example.com;(11) 90000-0867;Campinas;Sudeste;05/03/2025;
+C0868;Nelson Duarte Queiroz;000.000.868-00;nelson.duarte.queiroz.868@example.com;(11) 90000-0868;Campinas;Sudeste;10/06/2024;
+C0869;Samuel Esteves Prado;000.000.869-91;samuel.esteves.prado.869@example.com;(41) 90000-0869;Porto Alegre;Sul;29/04/2023;
+C0870;Ana Alves Ramos;000.000.870-25;ana.alves.ramos.870@example.com;(41) 90000-0870;Porto Alegre;Sul;10/11/2024;
+C0871;Vitor Hora Teixeira;000.000.871-06;vitor.hora.teixeira.871@example.com;(11) 90000-0871;Rio de Janeiro;Sudeste;19/01/2025;
+C0872;Iris Hora Moraes;000.000.872-97;iris.hora.moraes.872@example.com;(11) 90000-0872;Belo Horizonte;Sudeste;16/03/2024;
+C0873;Carla Barros Moraes;000.000.873-78;carla.barros.moraes.873@example.com;(81) 90000-0873;Recife;Nordeste;19/06/2024;Recebe no trabalho, portaria 2.
+C0874;Lucio Izidoro Queiroz;000.000.874-59;lucio.izidoro.queiroz.874@example.com;(41) 90000-0874;Joinville;Sul;09/01/2025;Recebe no trabalho, portaria 2.
+C0875;Samuel Duarte Oliveira;000.000.875-30;samuel.duarte.oliveira.875@example.com;(11) 90000-0875;Rio de Janeiro;Sudeste;30/06/2024;
+C0876;Samuel Jardim Prado;000.000.876-10;samuel.jardim.prado.876@example.com;(41) 90000-0876;Porto Alegre;Sul;14/05/2023;Cliente antigo, comprava na loja da rua.
+C0877;Samuel Farias Nunes;000.000.877-00;samuel.farias.nunes.877@example.com;(11) 90000-0877;Belo Horizonte;Sudeste;11/08/2023;
+C0878;Nelson Alves Queiroz;000.000.878-82;nelson.alves.queiroz.878@example.com;(11) 90000-0878;Campinas;Sudeste;16/05/2024;Pediu para falar com Samuel antes da entrega.
+C0879;Marina Esteves Oliveira;000.000.879-63;marina.esteves.oliveira.879@example.com;(41) 90000-0879;Curitiba;Sul;15/04/2023;
+C0880;Lucio Alves Lima;000.000.880-05;lucio.alves.lima.880@example.com;(11) 90000-0880;Rio de Janeiro;Sudeste;19/11/2024;
+C0881;Marina Alves Silveira;000.000.881-88;marina.alves.silveira.881@example.com;(11) 90000-0881;Rio de Janeiro;Sudeste;03/04/2023;
+C0882;Fabio Campos Prado;000.000.882-69;fabio.campos.prado.882@example.com;(11) 90000-0882;Campinas;Sudeste;14/07/2023;
+C0883;Rita Farias Prado;000.000.883-40;rita.farias.prado.883@example.com;(11) 90000-0883;Campinas;Sudeste;29/06/2023;
+C0884;Elisa Esteves Prado;000.000.884-20;elisa.esteves.prado.884@example.com;(41) 90000-0884;Porto Alegre;Sul;07/08/2023;
+C0885;Tania Duarte Silveira;000.000.885-01;tania.duarte.silveira.885@example.com;(91) 90000-0885;Manaus;Norte;29/11/2023;Cliente antigo, comprava na loja da rua.
+C0886;Fabio Alves Moraes;000.000.886-92;fabio.alves.moraes.886@example.com;(41) 90000-0886;Curitiba;Sul;14/10/2023;
+C0887;Rita Campos Prado;000.000.887-73;rita.campos.prado.887@example.com;(41) 90000-0887;Curitiba;Sul;01/01/2025;
+C0888;Ana Alves Vieira;000.000.888-54;ana.alves.vieira.888@example.com;(91) 90000-0888;Belém;Norte;07/04/2024;Recebe no trabalho, portaria 2.
+C0889;Fabio Duarte Queiroz;000.000.889-35;fabio.duarte.queiroz.889@example.com;(11) 90000-0889;Belo Horizonte;Sudeste;23/10/2023;Cliente antigo, comprava na loja da rua.
+C0890;Carla Alves Vieira;000.000.890-79;carla.alves.vieira.890@example.com;(11) 90000-0890;São Paulo;Sudeste;11/05/2025;
+C0891;Iris Esteves Moraes;000.000.891-50;iris.esteves.moraes.891@example.com;(11) 90000-0891;Campinas;Sudeste;07/04/2024;
+C0892;Samuel Alves Lima;000.000.892-30;samuel.alves.lima.892@example.com;(91) 90000-0892;Manaus;Norte;10/11/2024;
+C0893;Samuel Hora Vieira;000.000.893-11;samuel.hora.vieira.893@example.com;(91) 90000-0893;Belém;Norte;05/06/2024;
+C0894;Olivia Duarte Oliveira;000.000.894-00;olivia.duarte.oliveira.894@example.com;(41) 90000-0894;Porto Alegre;Sul;27/09/2024;
+C0895;Heitor Campos Prado;000.000.895-83;heitor.campos.prado.895@example.com;(62) 90000-0895;Brasília;Centro-Oeste;16/05/2025;
+C0896;Lucio Hora Teixeira;000.000.896-64;lucio.hora.teixeira.896@example.com;(11) 90000-0896;Belo Horizonte;Sudeste;04/02/2024;
+C0897;Lucio Gomes Oliveira;000.000.897-45;lucio.gomes.oliveira.897@example.com;(81) 90000-0897;Recife;Nordeste;11/07/2024;
+C0898;Marina Campos Teixeira;000.000.898-26;marina.campos.teixeira.898@example.com;(62) 90000-0898;Goiânia;Centro-Oeste;22/04/2024;
+C0899;Rita Duarte Oliveira;000.000.899-07;rita.duarte.oliveira.899@example.com;(41) 90000-0899;Joinville;Sul;23/06/2023;
+C0900;Davi Esteves Prado;000.000.900-85;davi.esteves.prado.900@example.com;(41) 90000-0900;Porto Alegre;Sul;20/09/2023;Cliente antigo, comprava na loja da rua.
+C0901;Gabriela Farias Ramos;000.000.901-66;gabriela.farias.ramos.901@example.com;(41) 90000-0901;Curitiba;Sul;20/01/2023;
+C0902;Elisa Izidoro Teixeira;000.000.902-47;elisa.izidoro.teixeira.902@example.com;(11) 90000-0902;Campinas;Sudeste;15/07/2023;
+C0903;Davi Gomes Silveira;000.000.903-28;davi.gomes.silveira.903@example.com;(11) 90000-0903;Rio de Janeiro;Sudeste;28/02/2023;
+C0904;Gabriela Barros Nunes;000.000.904-09;gabriela.barros.nunes.904@example.com;(91) 90000-0904;Manaus;Norte;06/01/2025;
+C0905;Heitor Gomes Ramos;000.000.905-90;heitor.gomes.ramos.905@example.com;(11) 90000-0905;Belo Horizonte;Sudeste;30/01/2025;Pediu para falar com Fabio antes da entrega.
+C0906;Samuel Duarte Silveira;000.000.906-70;samuel.duarte.silveira.906@example.com;(41) 90000-0906;Joinville;Sul;02/02/2024;
+C0907;Gabriela Hora Lima;000.000.907-51;gabriela.hora.lima.907@example.com;(11) 90000-0907;São Paulo;Sudeste;29/12/2023;
+C0908;Joao Jardim Oliveira;000.000.908-32;joao.jardim.oliveira.908@example.com;(62) 90000-0908;Goiânia;Centro-Oeste;07/09/2023;
+C0909;Carla Campos Prado;000.000.909-13;carla.campos.prado.909@example.com;(11) 90000-0909;Campinas;Sudeste;16/10/2024;
+C0910;Davi Alves Vieira;000.000.910-57;davi.alves.vieira.910@example.com;(81) 90000-0910;Recife;Nordeste;11/12/2024;
+C0911;Iris Barros Prado;000.000.911-38;iris.barros.prado.911@example.com;(11) 90000-0911;Rio de Janeiro;Sudeste;27/12/2024;
+C0912;Olivia Duarte Queiroz;000.000.912-19;olivia.duarte.queiroz.912@example.com;(11) 90000-0912;Campinas;Sudeste;16/04/2023;
+C0913;Heitor Alves Moraes;000.000.913-08;heitor.alves.moraes.913@example.com;(11) 90000-0913;Belo Horizonte;Sudeste;26/05/2023;Recebe no trabalho, portaria 2.
+C0914;Gabriela Farias Lima;000.000.914-80;gabriela.farias.lima.914@example.com;(91) 90000-0914;Manaus;Norte;18/05/2023;
+C0915;Samuel Gomes Oliveira;000.000.915-61;samuel.gomes.oliveira.915@example.com;(81) 90000-0915;Salvador;Nordeste;30/04/2024;Recebe no trabalho, portaria 2.
+C0916;Rita Hora Prado;000.000.916-42;rita.hora.prado.916@example.com;(41) 90000-0916;Curitiba;Sul;07/03/2023;
+C0917;Nelson Duarte Lima;000.000.917-23;nelson.duarte.lima.917@example.com;(62) 90000-0917;Goiânia;Centro-Oeste;16/03/2024;
+C0918;Samuel Izidoro Moraes;000.000.918-04;samuel.izidoro.moraes.918@example.com;(62) 90000-0918;Goiânia;Centro-Oeste;31/07/2023;
+C0919;Ana Alves Prado;000.000.919-95;ana.alves.prado.919@example.com;(62) 90000-0919;Brasília;Centro-Oeste;23/09/2023;
+C0920;Elisa Esteves Ramos;000.000.920-29;elisa.esteves.ramos.920@example.com;(11) 90000-0920;Campinas;Sudeste;05/02/2025;
+C0921;Joao Alves Ramos;000.000.921-00;joao.alves.ramos.921@example.com;(81) 90000-0921;Salvador;Nordeste;25/06/2023;
+C0922;Karina Barros Nunes;000.000.922-90;karina.barros.nunes.922@example.com;(41) 90000-0922;Curitiba;Sul;15/08/2023;Prefere contato pela manhã.
+C0923;Samuel Campos Moraes;000.000.923-71;samuel.campos.moraes.923@example.com;(11) 90000-0923;SAO PAULO;Sudeste;14/06/2023;
+C0924;Joao Alves Queiroz;000.000.924-52;joao.alves.queiroz.924@example.com;(91) 90000-0924;Belém;Norte;10/10/2023;
+C0925;Nelson Barros Moraes;000.000.925-33;nelson.barros.moraes.925@example.com;(41) 90000-0925;Joinville;Sul;13/03/2024;
+C0926;Marina Barros Ramos;000.000.926-14;marina.barros.ramos.926@example.com;(91) 90000-0926;Belém;Norte;07/06/2024;
+C0927;Marina Gomes Teixeira;000.000.927-03;marina.gomes.teixeira.927@example.com;(11) 90000-0927;Belo Horizonte;Sudeste;28/02/2023;Prefere contato pela manhã.
+C0928;Gabriela Campos Silveira;000.000.928-86;gabriela.campos.silveira.928@example.com;(11) 90000-0928;Rio de Janeiro;Sudeste;12/05/2023;
+C0929;Vitor Izidoro Nunes;000.000.929-67;vitor.izidoro.nunes.929@example.com;(11) 90000-0929;Rio de Janeiro;Sudeste;30/01/2025;
+C0930;Heitor Barros Teixeira;000.000.930-09;heitor.barros.teixeira.930@example.com;(62) 90000-0930;Goiânia;Centro-Oeste;01/05/2024;Recebe no trabalho, portaria 2.
+C0931;Olivia Barros Moraes;000.000.931-81;olivia.barros.moraes.931@example.com;(62) 90000-0931;Goiânia;Centro-Oeste;13/05/2024;
+C0932;Ana Gomes Queiroz;000.000.932-62;ana.gomes.queiroz.932@example.com;(81) 90000-0932;Recife;Nordeste;06/04/2023;
+C0933;Elisa Izidoro Oliveira;000.000.933-43;elisa.izidoro.oliveira.933@example.com;(11) 90000-0933;S. Paulo;Sudeste;20/03/2023;Pediu para falar com Vitor antes da entrega.
+C0934;Elisa Esteves Ramos;000.000.934-24;elisa.esteves.ramos.934@example.com;(41) 90000-0934;Porto Alegre;Sul;17/10/2024;
+C0935;Bruno Jardim Moraes;000.000.935-05;bruno.jardim.moraes.935@example.com;(11) 90000-0935;Rio de Janeiro;Sudeste;23/08/2024;
+C0936;Davi Gomes Moraes;000.000.936-96;davi.gomes.moraes.936@example.com;(62) 90000-0936;Goiânia;Centro-Oeste;08/11/2023;
+C0937;Paulo Esteves Nunes;000.000.937-77;paulo.esteves.nunes.937@example.com;(62) 90000-0937;Brasília;Centro-Oeste;10/06/2025;
+C0938;Joao Izidoro Prado;000.000.938-58;joao.izidoro.prado.938@example.com;(41) 90000-0938;Joinville;Sul;13/09/2023;
+C0939;Rita Hora Queiroz;000.000.939-39;rita.hora.queiroz.939@example.com;(11) 90000-0939;Campinas;Sudeste;19/06/2024;Cliente antigo, comprava na loja da rua.
+C0940;Nelson Izidoro Prado;000.000.940-72;nelson.izidoro.prado.940@example.com;(11) 90000-0940;Campinas;Sudeste;13/04/2024;
+C0941;Vitor Duarte Nunes;000.000.941-53;vitor.duarte.nunes.941@example.com;(11) 90000-0941;Campinas;Sudeste;25/03/2023;
+C0942;Iris Campos Queiroz;000.000.942-34;iris.campos.queiroz.942@example.com;(11) 90000-0942;Belo Horizonte;Sudeste;26/07/2023;
+C0943;Olivia Campos Moraes;000.000.943-15;olivia.campos.moraes.943@example.com;(11) 90000-0943;Belo Horizonte;Sudeste;25/08/2023;
+C0944;Rita Gomes Lima;000.000.944-04;rita.gomes.lima.944@example.com;(11) 90000-0944;Campinas;Sudeste;26/05/2024;
+C0945;Lucio Izidoro Prado;000.000.945-87;lucio.izidoro.prado.945@example.com;(41) 90000-0945;Porto Alegre;Sul;27/08/2023;
+C0946;Gabriela Gomes Nunes;000.000.946-68;gabriela.gomes.nunes.946@example.com;(41) 90000-0946;Joinville;Sul;27/04/2023;
+C0947;Bruno Barros Oliveira;000.000.947-49;bruno.barros.oliveira.947@example.com;(41) 90000-0947;Joinville;Sul;02/06/2023;Pediu para falar com Lucio antes da entrega.
+C0948;Iris Hora Silveira;000.000.948-20;iris.hora.silveira.948@example.com;(62) 90000-0948;Brasília;Centro-Oeste;16/08/2024;
+C0949;Fabio Izidoro Nunes;000.000.949-00;fabio.izidoro.nunes.949@example.com;(91) 90000-0949;Belém;Norte;02/04/2025;
+C0950;Gabriela Hora Queiroz;000.000.950-44;gabriela.hora.queiroz.950@example.com;(41) 90000-0950;Curitiba;Sul;11/01/2024;
+C0951;Heitor Farias Prado;000.000.951-25;heitor.farias.prado.951@example.com;(81) 90000-0951;Salvador;Nordeste;08/04/2025;
+C0952;Ana Gomes Oliveira;000.000.952-06;ana.gomes.oliveira.952@example.com;(11) 90000-0952;Rio de Janeiro;Sudeste;11/03/2024;Recebe no trabalho, portaria 2.
+C0953;Heitor Gomes Prado;000.000.953-97;heitor.gomes.prado.953@example.com;(11) 90000-0953;Campinas;Sudeste;07/06/2025;
+C0954;Nelson Jardim Teixeira;000.000.954-78;nelson.jardim.teixeira.954@example.com;(41) 90000-0954;Curitiba;Sul;22/10/2024;
+C0955;Bruno Farias Vieira;000.000.955-59;bruno.farias.vieira.955@example.com;(11) 90000-0955;São Paulo;Sudeste;19/02/2023;Prefere contato pela manhã.
+C0956;Paulo Izidoro Nunes;000.000.956-30;paulo.izidoro.nunes.956@example.com;(81) 90000-0956;Salvador;Nordeste;24/01/2025;
+C0957;Lucio Gomes Nunes;000.000.957-10;lucio.gomes.nunes.957@example.com;(41) 90000-0957;Curitiba;Sul;31/03/2025;
+C0958;Karina Jardim Ramos;000.000.958-00;karina.jardim.ramos.958@example.com;(41) 90000-0958;Curitiba;Sul;23/03/2023;
+C0959;Bruno Izidoro Queiroz;000.000.959-82;bruno.izidoro.queiroz.959@example.com;(81) 90000-0959;Fortaleza;Nordeste;19/03/2025;Cliente antigo, comprava na loja da rua.
+C0960;Nelson Izidoro Silveira;000.000.960-16;nelson.izidoro.silveira.960@example.com;(81) 90000-0960;Salvador;Nordeste;16/03/2024;
+C0961;Davi Jardim Nunes;000.000.961-05;davi.jardim.nunes.961@example.com;(41) 90000-0961;Curitiba;Sul;20/10/2024;
+C0962;Elisa Duarte Nunes;000.000.962-88;elisa.duarte.nunes.962@example.com;(81) 90000-0962;Recife;Nordeste;13/02/2024;
+C0963;Karina Hora Silveira;000.000.963-69;karina.hora.silveira.963@example.com;(11) 90000-0963;SAO PAULO;Sudeste;24/09/2023;
+C0964;Bruno Campos Silveira;000.000.964-40;bruno.campos.silveira.964@example.com;(81) 90000-0964;Recife;Nordeste;24/04/2025;
+C0965;Paulo Gomes Teixeira;000.000.965-20;paulo.gomes.teixeira.965@example.com;(11) 90000-0965;SAO PAULO;Sudeste;04/05/2024;
+C0966;Bruno Jardim Ramos;000.000.966-01;bruno.jardim.ramos.966@example.com;(11) 90000-0966;Campinas;Sudeste;19/07/2024;
+C0967;Marina Alves Teixeira;000.000.967-92;marina.alves.teixeira.967@example.com;(41) 90000-0967;Curitiba;Sul;05/08/2024;Recebe no trabalho, portaria 2.
+C0968;Ana Alves Moraes;000.000.968-73;ana.alves.moraes.968@example.com;(11) 90000-0968;São Paulo;Sudeste;09/02/2023;
+C0969;Paulo Farias Moraes;000.000.969-54;paulo.farias.moraes.969@example.com;(62) 90000-0969;Brasília;Centro-Oeste;15/11/2023;
+C0970;Iris Gomes Vieira;000.000.970-98;iris.gomes.vieira.970@example.com;(91) 90000-0970;Belém;Norte;06/02/2024;
+C0971;Paulo Barros Ramos;000.000.971-79;paulo.barros.ramos.971@example.com;(11) 90000-0971;S. Paulo;Sudeste;08/02/2024;
+C0972;Vitor Alves Moraes;000.000.972-50;vitor.alves.moraes.972@example.com;(81) 90000-0972;Fortaleza;Nordeste;27/10/2023;
+C0973;Joao Alves Vieira;000.000.973-30;joao.alves.vieira.973@example.com;(81) 90000-0973;Salvador;Nordeste;21/08/2023;
+C0974;Ana Hora Oliveira;000.000.974-11;ana.hora.oliveira.974@example.com;(81) 90000-0974;Salvador;Nordeste;19/11/2023;
+C0975;Vitor Jardim Lima;000.000.975-00;vitor.jardim.lima.975@example.com;(11) 90000-0975;Belo Horizonte;Sudeste;21/08/2024;
+C0976;Tania Gomes Vieira;000.000.976-83;tania.gomes.vieira.976@example.com;(91) 90000-0976;Belém;Norte;17/04/2024;
+C0977;Tania Campos Vieira;000.000.977-64;tania.campos.vieira.977@example.com;(41) 90000-0977;Joinville;Sul;28/02/2024;
+C0978;Bruno Esteves Lima;000.000.978-45;bruno.esteves.lima.978@example.com;(62) 90000-0978;Goiânia;Centro-Oeste;07/08/2024;
+C0979;Heitor Alves Nunes;000.000.979-26;heitor.alves.nunes.979@example.com;(81) 90000-0979;Salvador;Nordeste;31/10/2024;
+C0980;Rita Jardim Queiroz;000.000.980-60;rita.jardim.queiroz.980@example.com;(62) 90000-0980;Goiânia;Centro-Oeste;30/03/2023;
+C0981;Heitor Hora Teixeira;000.000.981-40;heitor.hora.teixeira.981@example.com;(91) 90000-0981;Manaus;Norte;12/07/2024;
+C0982;Samuel Esteves Queiroz;000.000.982-21;samuel.esteves.queiroz.982@example.com;(41) 90000-0982;Curitiba;Sul;08/01/2024;
+C0983;Davi Campos Lima;000.000.983-02;davi.campos.lima.983@example.com;(41) 90000-0983;Porto Alegre;Sul;27/02/2023;
+C0984;Carla Farias Queiroz;000.000.984-93;carla.farias.queiroz.984@example.com;(91) 90000-0984;Belém;Norte;23/01/2025;
+C0985;Samuel Alves Vieira;000.000.985-74;samuel.alves.vieira.985@example.com;(91) 90000-0985;Belém;Norte;09/02/2023;
+C0986;Elisa Hora Moraes;000.000.986-55;elisa.hora.moraes.986@example.com;(41) 90000-0986;Curitiba;Sul;25/01/2025;
+C0987;Ana Alves Prado;000.000.987-36;ana.alves.prado.987@example.com;(11) 90000-0987;São Paulo;Sudeste;09/05/2023;
+C0988;Rita Farias Nunes;000.000.988-17;rita.farias.nunes.988@example.com;(41) 90000-0988;Curitiba;Sul;14/08/2024;
+C0989;Elisa Jardim Silveira;000.000.989-06;elisa.jardim.silveira.989@example.com;(11) 90000-0989;Belo Horizonte;Sudeste;29/03/2023;
+C0990;Elisa Jardim Queiroz;000.000.990-31;elisa.jardim.queiroz.990@example.com;(41) 90000-0990;Curitiba;Sul;26/10/2024;
+C0991;Davi Duarte Prado;000.000.991-12;davi.duarte.prado.991@example.com;(11) 90000-0991;SAO PAULO;Sudeste;22/08/2024;
+C0992;Olivia Izidoro Nunes;000.000.992-01;olivia.izidoro.nunes.992@example.com;(81) 90000-0992;Salvador;Nordeste;14/03/2025;Recebe no trabalho, portaria 2.
+C0993;Carla Alves Moraes;000.000.993-84;carla.alves.moraes.993@example.com;(11) 90000-0993;Rio de Janeiro;Sudeste;07/04/2025;Recebe no trabalho, portaria 2.
+C0994;Nelson Hora Moraes;000.000.994-65;nelson.hora.moraes.994@example.com;(62) 90000-0994;Goiânia;Centro-Oeste;21/05/2024;
+C0995;Nelson Farias Silveira;000.000.995-46;nelson.farias.silveira.995@example.com;(11) 90000-0995;Belo Horizonte;Sudeste;16/07/2023;
+C0996;Carla Esteves Ramos;000.000.996-27;carla.esteves.ramos.996@example.com;(62) 90000-0996;Brasília;Centro-Oeste;06/09/2024;
+C0997;Karina Hora Prado;000.000.997-08;karina.hora.prado.997@example.com;(11) 90000-0997;Campinas;Sudeste;29/01/2023;
+C0998;Joao Gomes Vieira;000.000.998-99;joao.gomes.vieira.998@example.com;(81) 90000-0998;Recife;Nordeste;02/03/2025;
+C0999;Nelson Esteves Silveira;000.000.999-70;nelson.esteves.silveira.999@example.com;(41) 90000-0999;Porto Alegre;Sul;23/05/2024;Pediu para falar com Rita antes da entrega.
+C1000;Ana Hora Ramos;000.001.000-64;ana.hora.ramos.1000@example.com;(41) 90000-1000;Porto Alegre;Sul;11/06/2024;
+C1001;Carla Gomes Nunes;000.001.001-45;carla.gomes.nunes.1001@example.com;(41) 90000-1001;Porto Alegre;Sul;07/05/2024;
+C1002;Olivia Hora Prado;000.001.002-26;olivia.hora.prado.1002@example.com;(11) 90000-1002;Rio de Janeiro;Sudeste;14/10/2023;
+C1003;Iris Izidoro Lima;000.001.003-07;iris.izidoro.lima.1003@example.com;(11) 90000-1003;Rio de Janeiro;Sudeste;06/07/2023;
+C1004;Samuel Hora Queiroz;000.001.004-98;samuel.hora.queiroz.1004@example.com;(11) 90000-1004;Campinas;Sudeste;20/04/2024;
+C1005;Nelson Duarte Moraes;000.001.005-79;nelson.duarte.moraes.1005@example.com;(41) 90000-1005;Curitiba;Sul;18/09/2023;
+C1006;Marina Duarte Ramos;000.001.006-50;marina.duarte.ramos.1006@example.com;(11) 90000-1006;Belo Horizonte;Sudeste;19/11/2023;
+C1007;Olivia Gomes Queiroz;000.001.007-30;olivia.gomes.queiroz.1007@example.com;(81) 90000-1007;Salvador;Nordeste;13/03/2025;
+C1008;Davi Jardim Silveira;000.001.008-11;davi.jardim.silveira.1008@example.com;(11) 90000-1008;Rio de Janeiro;Sudeste;24/08/2023;
+C1009;Fabio Duarte Vieira;000.001.009-00;fabio.duarte.vieira.1009@example.com;(11) 90000-1009;Rio de Janeiro;Sudeste;29/07/2024;
+C1010;Paulo Hora Lima;000.001.010-36;paulo.hora.lima.1010@example.com;(11) 90000-1010;Rio de Janeiro;Sudeste;03/12/2023;
+C1011;Fabio Alves Queiroz;000.001.011-17;fabio.alves.queiroz.1011@example.com;(81) 90000-1011;Salvador;Nordeste;22/04/2023;Pediu para falar com Heitor antes da entrega.
+C1012;Joao Hora Teixeira;000.001.012-06;joao.hora.teixeira.1012@example.com;(41) 90000-1012;Porto Alegre;Sul;03/01/2024;Prefere contato pela manhã.
+C1013;Carla Gomes Nunes;000.001.013-89;carla.gomes.nunes.1013@example.com;(81) 90000-1013;Fortaleza;Nordeste;15/03/2023;
+C1014;Elisa Izidoro Queiroz;000.001.014-60;elisa.izidoro.queiroz.1014@example.com;(11) 90000-1014;Rio de Janeiro;Sudeste;14/11/2024;Prefere contato pela manhã.
+C1015;Marina Esteves Queiroz;000.001.015-40;marina.esteves.queiroz.1015@example.com;(11) 90000-1015;Rio de Janeiro;Sudeste;05/11/2024;
+C1016;Fabio Hora Queiroz;000.001.016-21;fabio.hora.queiroz.1016@example.com;(41) 90000-1016;Curitiba;Sul;30/10/2023;
+C1017;Samuel Barros Oliveira;000.001.017-02;samuel.barros.oliveira.1017@example.com;(81) 90000-1017;Salvador;Nordeste;25/06/2024;
+C1018;Davi Izidoro Queiroz;000.001.018-93;davi.izidoro.queiroz.1018@example.com;(41) 90000-1018;Porto Alegre;Sul;07/11/2024;
+C1019;Ana Hora Ramos;000.001.019-74;ana.hora.ramos.1019@example.com;(11) 90000-1019;Belo Horizonte;Sudeste;27/08/2024;
+C1020;Heitor Esteves Oliveira;000.001.020-08;heitor.esteves.oliveira.1020@example.com;(41) 90000-1020;Joinville;Sul;22/09/2023;
+C1021;Tania Farias Ramos;000.001.021-99;tania.farias.ramos.1021@example.com;(81) 90000-1021;Recife;Nordeste;27/01/2023;Prefere contato pela manhã.
+C1022;Marina Farias Silveira;000.001.022-70;marina.farias.silveira.1022@example.com;(41) 90000-1022;Curitiba;Sul;12/04/2024;
+C1023;Gabriela Hora Lima;000.001.023-50;gabriela.hora.lima.1023@example.com;(41) 90000-1023;Porto Alegre;Sul;04/05/2023;
+C1024;Ana Esteves Prado;000.001.024-31;ana.esteves.prado.1024@example.com;(11) 90000-1024;Campinas;Sudeste;19/09/2023;
+C1025;Vitor Duarte Prado;000.001.025-12;vitor.duarte.prado.1025@example.com;(81) 90000-1025;Fortaleza;Nordeste;14/02/2024;
+C1026;Gabriela Esteves Ramos;000.001.026-01;gabriela.esteves.ramos.1026@example.com;(81) 90000-1026;Salvador;Nordeste;09/06/2025;Cliente antigo, comprava na loja da rua.
+C1027;Fabio Gomes Prado;000.001.027-84;fabio.gomes.prado.1027@example.com;(41) 90000-1027;Curitiba;Sul;14/06/2024;
+C1028;Davi Esteves Prado;000.001.028-65;davi.esteves.prado.1028@example.com;(11) 90000-1028;Rio de Janeiro;Sudeste;28/09/2024;
+C1029;Joao Izidoro Queiroz;000.001.029-46;joao.izidoro.queiroz.1029@example.com;(41) 90000-1029;Porto Alegre;Sul;27/08/2023;
+C1030;Ana Duarte Queiroz;000.001.030-80;ana.duarte.queiroz.1030@example.com;(91) 90000-1030;Belém;Norte;07/08/2024;
+C1031;Iris Farias Lima;000.001.031-60;iris.farias.lima.1031@example.com;(81) 90000-1031;Fortaleza;Nordeste;27/02/2023;
+C1032;Rita Esteves Nunes;000.001.032-41;rita.esteves.nunes.1032@example.com;(11) 90000-1032;Campinas;Sudeste;22/06/2024;Cliente antigo, comprava na loja da rua.
+C1033;Fabio Gomes Prado;000.001.033-22;fabio.gomes.prado.1033@example.com;(11) 90000-1033;SAO PAULO;Sudeste;17/11/2023;
+C1034;Lucio Izidoro Teixeira;000.001.034-03;lucio.izidoro.teixeira.1034@example.com;(41) 90000-1034;Joinville;Sul;19/05/2025;
+C1035;Iris Izidoro Nunes;000.001.035-94;iris.izidoro.nunes.1035@example.com;(62) 90000-1035;Brasília;Centro-Oeste;07/02/2024;
+C1036;Iris Jardim Moraes;000.001.036-75;iris.jardim.moraes.1036@example.com;(11) 90000-1036;Campinas;Sudeste;21/10/2024;
+C1037;Rita Duarte Nunes;000.001.037-56;rita.duarte.nunes.1037@example.com;(11) 90000-1037;Rio de Janeiro;Sudeste;08/07/2024;
+C1038;Bruno Duarte Oliveira;000.001.038-37;bruno.duarte.oliveira.1038@example.com;(11) 90000-1038;Rio de Janeiro;Sudeste;18/01/2024;
+C1039;Karina Alves Moraes;000.001.039-18;karina.alves.moraes.1039@example.com;(11) 90000-1039;Belo Horizonte;Sudeste;09/07/2024;Pediu para falar com Rita antes da entrega.
+C1040;Fabio Barros Teixeira;000.001.040-51;fabio.barros.teixeira.1040@example.com;(41) 90000-1040;Joinville;Sul;30/01/2025;
+C1041;Gabriela Jardim Queiroz;000.001.041-32;gabriela.jardim.queiroz.1041@example.com;(11) 90000-1041;Rio de Janeiro;Sudeste;12/04/2025;
+C1042;Marina Duarte Queiroz;000.001.042-13;marina.duarte.queiroz.1042@example.com;(11) 90000-1042;São Paulo;Sudeste;14/02/2024;
+C1043;Samuel Izidoro Moraes;000.001.043-02;samuel.izidoro.moraes.1043@example.com;(11) 90000-1043;Rio de Janeiro;Sudeste;01/05/2023;
+C1044;Davi Farias Nunes;000.001.044-85;davi.farias.nunes.1044@example.com;(11) 90000-1044;São Paulo;Sudeste;18/12/2024;
+C1045;Karina Farias Moraes;000.001.045-66;karina.farias.moraes.1045@example.com;(81) 90000-1045;Salvador;Nordeste;17/03/2025;
+C1046;Marina Hora Silveira;000.001.046-47;marina.hora.silveira.1046@example.com;(11) 90000-1046;Belo Horizonte;Sudeste;23/03/2023;
+C1047;Ana Duarte Silveira;000.001.047-28;ana.duarte.silveira.1047@example.com;(81) 90000-1047;Recife;Nordeste;11/04/2025;
+C1048;Tania Gomes Oliveira;000.001.048-09;tania.gomes.oliveira.1048@example.com;(11) 90000-1048;São Paulo;Sudeste;16/08/2023;Prefere contato pela manhã.
+C1049;Rita Hora Silveira;000.001.049-90;rita.hora.silveira.1049@example.com;(11) 90000-1049;Belo Horizonte;Sudeste;23/09/2024;
+C1050;Tania Esteves Teixeira;000.001.050-23;tania.esteves.teixeira.1050@example.com;(11) 90000-1050;São Paulo;Sudeste;27/09/2024;Pediu para falar com Gabriela antes da entrega.
+C1051;Ana Jardim Prado;000.001.051-04;ana.jardim.prado.1051@example.com;(11) 90000-1051;Campinas;Sudeste;19/02/2024;
+C1052;Ana Gomes Ramos;000.001.052-95;ana.gomes.ramos.1052@example.com;(91) 90000-1052;Belém;Norte;30/01/2024;
+C1053;Tania Alves Ramos;000.001.053-76;tania.alves.ramos.1053@example.com;(11) 90000-1053;Campinas;Sudeste;13/02/2024;
+C1054;Rita Gomes Nunes;000.001.054-57;rita.gomes.nunes.1054@example.com;(11) 90000-1054;Rio de Janeiro;Sudeste;20/09/2024;
+C1055;Olivia Farias Vieira;000.001.055-38;olivia.farias.vieira.1055@example.com;(11) 90000-1055;SAO PAULO;Sudeste;11/02/2023;
+C1056;Rita Duarte Nunes;000.001.056-19;rita.duarte.nunes.1056@example.com;(41) 90000-1056;Curitiba;Sul;29/03/2025;
+C1057;Davi Alves Ramos;000.001.057-08;davi.alves.ramos.1057@example.com;(11) 90000-1057;Campinas;Sudeste;27/05/2025;Recebe no trabalho, portaria 2.
+C1058;Gabriela Gomes Prado;000.001.058-80;gabriela.gomes.prado.1058@example.com;(62) 90000-1058;Goiânia;Centro-Oeste;05/02/2025;
+C1059;Paulo Campos Lima;000.001.059-61;paulo.campos.lima.1059@example.com;(41) 90000-1059;Porto Alegre;Sul;11/12/2023;
+C1060;Davi Duarte Silveira;000.001.060-03;davi.duarte.silveira.1060@example.com;(81) 90000-1060;Recife;Nordeste;03/03/2025;
+C1061;Rita Izidoro Vieira;000.001.061-86;rita.izidoro.vieira.1061@example.com;(81) 90000-1061;Fortaleza;Nordeste;31/01/2025;
+C1062;Iris Jardim Lima;000.001.062-67;iris.jardim.lima.1062@example.com;(81) 90000-1062;Salvador;Nordeste;18/11/2023;
+C1063;Elisa Farias Ramos;000.001.063-48;elisa.farias.ramos.1063@example.com;(41) 90000-1063;Joinville;Sul;26/04/2024;Pediu para falar com Samuel antes da entrega.
+C1064;Rita Gomes Nunes;000.001.064-29;rita.gomes.nunes.1064@example.com;(41) 90000-1064;Porto Alegre;Sul;07/10/2024;
+C1065;Carla Hora Lima;000.001.065-00;carla.hora.lima.1065@example.com;(91) 90000-1065;Manaus;Norte;24/06/2023;Recebe no trabalho, portaria 2.
+C1066;Davi Farias Lima;000.001.066-90;davi.farias.lima.1066@example.com;(11) 90000-1066;Campinas;Sudeste;01/12/2023;Prefere contato pela manhã.
+C1067;Karina Alves Oliveira;000.001.067-71;karina.alves.oliveira.1067@example.com;(62) 90000-1067;Goiânia;Centro-Oeste;29/03/2024;
+C1068;Paulo Hora Ramos;000.001.068-52;paulo.hora.ramos.1068@example.com;(81) 90000-1068;Recife;Nordeste;04/11/2024;
+C1069;Lucio Barros Queiroz;000.001.069-33;lucio.barros.queiroz.1069@example.com;(81) 90000-1069;Fortaleza;Nordeste;17/03/2023;
+C1070;Olivia Campos Lima;000.001.070-77;olivia.campos.lima.1070@example.com;(81) 90000-1070;Salvador;Nordeste;13/06/2023;
+C1071;Olivia Jardim Silveira;000.001.071-58;olivia.jardim.silveira.1071@example.com;(81) 90000-1071;Fortaleza;Nordeste;18/02/2025;Prefere contato pela manhã.
+C1072;Rita Barros Vieira;000.001.072-39;rita.barros.vieira.1072@example.com;(11) 90000-1072;Campinas;Sudeste;07/04/2024;
+C1073;Karina Barros Silveira;000.001.073-10;karina.barros.silveira.1073@example.com;(41) 90000-1073;Joinville;Sul;22/03/2023;
+C1074;Rita Farias Moraes;000.001.074-09;rita.farias.moraes.1074@example.com;(81) 90000-1074;Salvador;Nordeste;21/01/2023;
+C1075;Nelson Jardim Nunes;000.001.075-81;nelson.jardim.nunes.1075@example.com;(11) 90000-1075;Belo Horizonte;Sudeste;19/02/2023;Prefere contato pela manhã.
+C1076;Fabio Esteves Teixeira;000.001.076-62;fabio.esteves.teixeira.1076@example.com;(41) 90000-1076;Joinville;Sul;30/01/2025;
+C1077;Iris Jardim Prado;000.001.077-43;iris.jardim.prado.1077@example.com;(41) 90000-1077;Porto Alegre;Sul;22/04/2023;
+C1078;Olivia Duarte Vieira;000.001.078-24;olivia.duarte.vieira.1078@example.com;(11) 90000-1078;Campinas;Sudeste;08/11/2023;
+C1079;Gabriela Farias Nunes;000.001.079-05;gabriela.farias.nunes.1079@example.com;(11) 90000-1079;Rio de Janeiro;Sudeste;16/03/2023;
+C1080;Paulo Gomes Nunes;000.001.080-49;paulo.gomes.nunes.1080@example.com;(11) 90000-1080;Belo Horizonte;Sudeste;13/05/2025;
+C1081;Iris Campos Teixeira;000.001.081-20;iris.campos.teixeira.1081@example.com;(91) 90000-1081;Manaus;Norte;03/08/2023;
+C1082;Elisa Campos Queiroz;000.001.082-00;elisa.campos.queiroz.1082@example.com;(91) 90000-1082;Manaus;Norte;23/01/2024;
+C1083;Fabio Farias Teixeira;000.001.083-91;fabio.farias.teixeira.1083@example.com;(11) 90000-1083;Belo Horizonte;Sudeste;29/06/2025;
+C1084;Fabio Barros Prado;000.001.084-72;fabio.barros.prado.1084@example.com;(81) 90000-1084;Recife;Nordeste;27/11/2024;Cliente antigo, comprava na loja da rua.
+C1085;Vitor Duarte Prado;000.001.085-53;vitor.duarte.prado.1085@example.com;(41) 90000-1085;Porto Alegre;Sul;17/04/2023;
+C1086;Bruno Jardim Moraes;000.001.086-34;bruno.jardim.moraes.1086@example.com;(81) 90000-1086;Fortaleza;Nordeste;17/05/2025;Cliente antigo, comprava na loja da rua.
+C1087;Tania Gomes Oliveira;000.001.087-15;tania.gomes.oliveira.1087@example.com;(11) 90000-1087;Campinas;Sudeste;17/02/2024;
+C1088;Karina Hora Lima;000.001.088-04;karina.hora.lima.1088@example.com;(81) 90000-1088;Salvador;Nordeste;12/10/2024;
+C1089;Marina Farias Teixeira;000.001.089-87;marina.farias.teixeira.1089@example.com;(81) 90000-1089;Salvador;Nordeste;06/07/2023;Pediu para falar com Vitor antes da entrega.
+C1090;Karina Esteves Prado;000.001.090-10;karina.esteves.prado.1090@example.com;(81) 90000-1090;Salvador;Nordeste;16/10/2023;Prefere contato pela manhã.
+C1091;Lucio Jardim Nunes;000.001.091-00;lucio.jardim.nunes.1091@example.com;(41) 90000-1091;Joinville;Sul;11/04/2024;
+C1092;Fabio Izidoro Teixeira;000.001.092-82;fabio.izidoro.teixeira.1092@example.com;(11) 90000-1092;Belo Horizonte;Sudeste;30/12/2024;
+C1093;Samuel Campos Lima;000.001.093-63;samuel.campos.lima.1093@example.com;(62) 90000-1093;Goiânia;Centro-Oeste;20/06/2024;
+C1094;Samuel Gomes Vieira;000.001.094-44;samuel.gomes.vieira.1094@example.com;(41) 90000-1094;Porto Alegre;Sul;13/01/2025;Prefere contato pela manhã.
+C1095;Elisa Alves Vieira;000.001.095-25;elisa.alves.vieira.1095@example.com;(81) 90000-1095;Recife;Nordeste;23/04/2023;
+C1096;Davi Izidoro Nunes;000.001.096-06;davi.izidoro.nunes.1096@example.com;(11) 90000-1096;Rio de Janeiro;Sudeste;06/09/2023;
+C1097;Karina Campos Nunes;000.001.097-97;karina.campos.nunes.1097@example.com;(81) 90000-1097;Salvador;Nordeste;14/01/2025;
+C1098;Joao Gomes Nunes;000.001.098-78;joao.gomes.nunes.1098@example.com;(11) 90000-1098;Belo Horizonte;Sudeste;14/12/2023;
+C1099;Carla Izidoro Queiroz;000.001.099-59;carla.izidoro.queiroz.1099@example.com;(11) 90000-1099;Rio de Janeiro;Sudeste;28/01/2023;
+C1100;Samuel Izidoro Vieira;000.001.100-27;samuel.izidoro.vieira.1100@example.com;(11) 90000-1100;S. Paulo;Sudeste;28/11/2023;
+C1101;Karina Farias Ramos;000.001.101-08;karina.farias.ramos.1101@example.com;(11) 90000-1101;São Paulo;Sudeste;28/12/2023;Pediu para falar com Nelson antes da entrega.
+C1102;Iris Farias Lima;000.001.102-99;iris.farias.lima.1102@example.com;(81) 90000-1102;Recife;Nordeste;27/05/2023;
+C1103;Lucio Farias Queiroz;000.001.103-70;lucio.farias.queiroz.1103@example.com;(81) 90000-1103;Fortaleza;Nordeste;25/01/2025;
+C1104;Bruno Farias Prado;000.001.104-50;bruno.farias.prado.1104@example.com;(41) 90000-1104;Porto Alegre;Sul;06/07/2023;
+C1105;Bruno Farias Teixeira;000.001.105-31;bruno.farias.teixeira.1105@example.com;(81) 90000-1105;Salvador;Nordeste;01/08/2023;
+C1106;Samuel Jardim Queiroz;000.001.106-12;samuel.jardim.queiroz.1106@example.com;(81) 90000-1106;Salvador;Nordeste;24/09/2024;Prefere contato pela manhã.
+C1107;Gabriela Gomes Lima;000.001.107-01;gabriela.gomes.lima.1107@example.com;(81) 90000-1107;Recife;Nordeste;25/03/2023;
+C1108;Samuel Campos Ramos;000.001.108-84;samuel.campos.ramos.1108@example.com;(11) 90000-1108;São Paulo;Sudeste;15/02/2025;
+C1109;Elisa Hora Vieira;000.001.109-65;elisa.hora.vieira.1109@example.com;(11) 90000-1109;São Paulo;Sudeste;31/10/2024;Prefere contato pela manhã.
+C1110;Elisa Gomes Teixeira;000.001.110-07;elisa.gomes.teixeira.1110@example.com;(81) 90000-1110;Recife;Nordeste;22/01/2025;
+C1111;Tania Gomes Silveira;000.001.111-80;tania.gomes.silveira.1111@example.com;(62) 90000-1111;Brasília;Centro-Oeste;27/06/2025;
+C1112;Karina Esteves Teixeira;000.001.112-60;karina.esteves.teixeira.1112@example.com;(81) 90000-1112;Fortaleza;Nordeste;21/04/2023;
+C1113;Lucio Gomes Nunes;000.001.113-41;lucio.gomes.nunes.1113@example.com;(81) 90000-1113;Fortaleza;Nordeste;02/10/2023;
+C1114;Rita Farias Lima;000.001.114-22;rita.farias.lima.1114@example.com;(41) 90000-1114;Joinville;Sul;01/07/2023;
+C1115;Samuel Campos Lima;000.001.115-03;samuel.campos.lima.1115@example.com;(41) 90000-1115;Porto Alegre;Sul;28/02/2024;
+C1116;Lucio Jardim Lima;000.001.116-94;lucio.jardim.lima.1116@example.com;(62) 90000-1116;Brasília;Centro-Oeste;16/05/2025;
+C1117;Carla Jardim Ramos;000.001.117-75;carla.jardim.ramos.1117@example.com;(41) 90000-1117;Porto Alegre;Sul;05/11/2024;
+C1118;Carla Hora Teixeira;000.001.118-56;carla.hora.teixeira.1118@example.com;(41) 90000-1118;Joinville;Sul;02/04/2024;
+C1119;Samuel Farias Silveira;000.001.119-37;samuel.farias.silveira.1119@example.com;(41) 90000-1119;Joinville;Sul;21/11/2024;
+C1120;Davi Izidoro Queiroz;000.001.120-70;davi.izidoro.queiroz.1120@example.com;(11) 90000-1120;Campinas;Sudeste;24/12/2023;
+C1121;Gabriela Duarte Oliveira;000.001.121-51;gabriela.duarte.oliveira.1121@example.com;(91) 90000-1121;Belém;Norte;16/11/2024;
+C1122;Joao Alves Lima;000.001.122-32;joao.alves.lima.1122@example.com;(11) 90000-1122;Rio de Janeiro;Sudeste;28/08/2024;
+C1123;Marina Jardim Prado;000.001.123-13;marina.jardim.prado.1123@example.com;(81) 90000-1123;Fortaleza;Nordeste;22/11/2023;
+C1124;Paulo Hora Silveira;000.001.124-02;paulo.hora.silveira.1124@example.com;(81) 90000-1124;Salvador;Nordeste;17/05/2024;Recebe no trabalho, portaria 2.
+C1125;Rita Alves Silveira;000.001.125-85;rita.alves.silveira.1125@example.com;(11) 90000-1125;Campinas;Sudeste;07/11/2024;
+C1126;Vitor Barros Queiroz;000.001.126-66;vitor.barros.queiroz.1126@example.com;(81) 90000-1126;Recife;Nordeste;14/11/2023;
+C1127;Vitor Barros Queiroz;000.001.127-47;vitor.barros.queiroz.1127@example.com;(11) 90000-1127;Belo Horizonte;Sudeste;28/06/2023;
+C1128;Fabio Alves Vieira;000.001.128-28;fabio.alves.vieira.1128@example.com;(11) 90000-1128;São Paulo;Sudeste;16/03/2024;
+C1129;Heitor Izidoro Moraes;000.001.129-09;heitor.izidoro.moraes.1129@example.com;(81) 90000-1129;Recife;Nordeste;14/06/2024;
+C1130;Iris Farias Prado;000.001.130-42;iris.farias.prado.1130@example.com;(11) 90000-1130;São Paulo;Sudeste;16/04/2025;
+C1131;Samuel Farias Moraes;000.001.131-23;samuel.farias.moraes.1131@example.com;(11) 90000-1131;Rio de Janeiro;Sudeste;15/01/2023;
+C1132;Ana Farias Ramos;000.001.132-04;ana.farias.ramos.1132@example.com;(62) 90000-1132;Goiânia;Centro-Oeste;02/09/2024;
+C1133;Tania Alves Oliveira;000.001.133-95;tania.alves.oliveira.1133@example.com;(11) 90000-1133;Rio de Janeiro;Sudeste;26/03/2025;
+C1134;Samuel Esteves Queiroz;000.001.134-76;samuel.esteves.queiroz.1134@example.com;(11) 90000-1134;São Paulo;Sudeste;04/02/2025;
+C1135;Olivia Hora Oliveira;000.001.135-57;olivia.hora.oliveira.1135@example.com;(81) 90000-1135;Recife;Nordeste;30/06/2023;
+C1136;Rita Farias Silveira;000.001.136-38;rita.farias.silveira.1136@example.com;(11) 90000-1136;Belo Horizonte;Sudeste;09/05/2024;
+C1137;Gabriela Barros Lima;000.001.137-19;gabriela.barros.lima.1137@example.com;(41) 90000-1137;Joinville;Sul;30/12/2023;
+C1138;Olivia Farias Nunes;000.001.138-08;olivia.farias.nunes.1138@example.com;(11) 90000-1138;Rio de Janeiro;Sudeste;06/05/2024;
+C1139;Gabriela Alves Moraes;000.001.139-80;gabriela.alves.moraes.1139@example.com;(11) 90000-1139;Campinas;Sudeste;20/02/2025;
+C1140;Fabio Alves Lima;000.001.140-14;fabio.alves.lima.1140@example.com;(81) 90000-1140;Fortaleza;Nordeste;16/02/2023;
+C1141;Nelson Esteves Oliveira;000.001.141-03;nelson.esteves.oliveira.1141@example.com;(11) 90000-1141;Campinas;Sudeste;07/11/2023;Recebe no trabalho, portaria 2.
+C1142;Heitor Barros Oliveira;000.001.142-86;heitor.barros.oliveira.1142@example.com;(91) 90000-1142;Belém;Norte;22/03/2025;
+C1143;Karina Gomes Queiroz;000.001.143-67;karina.gomes.queiroz.1143@example.com;(91) 90000-1143;Manaus;Norte;16/01/2025;
+C1144;Fabio Farias Ramos;000.001.144-48;fabio.farias.ramos.1144@example.com;(41) 90000-1144;Porto Alegre;Sul;25/12/2024;
+C1145;Davi Hora Teixeira;000.001.145-29;davi.hora.teixeira.1145@example.com;(81) 90000-1145;Salvador;Nordeste;16/03/2025;Pediu para falar com Lucio antes da entrega.
+C1146;Carla Jardim Ramos;000.001.146-00;carla.jardim.ramos.1146@example.com;(62) 90000-1146;Brasília;Centro-Oeste;05/03/2024;
+C1147;Nelson Hora Nunes;000.001.147-90;nelson.hora.nunes.1147@example.com;(11) 90000-1147;Rio de Janeiro;Sudeste;10/09/2024;
+C1148;Samuel Campos Queiroz;000.001.148-71;samuel.campos.queiroz.1148@example.com;(62) 90000-1148;Brasília;Centro-Oeste;15/11/2024;
+C1149;Heitor Duarte Silveira;000.001.149-52;heitor.duarte.silveira.1149@example.com;(81) 90000-1149;Fortaleza;Nordeste;17/03/2023;
+C1150;Paulo Gomes Teixeira;000.001.150-96;paulo.gomes.teixeira.1150@example.com;(11) 90000-1150;Campinas;Sudeste;05/12/2024;
+C1151;Karina Barros Moraes;000.001.151-77;karina.barros.moraes.1151@example.com;(62) 90000-1151;Brasília;Centro-Oeste;03/03/2025;
+C1152;Olivia Alves Ramos;000.001.152-58;olivia.alves.ramos.1152@example.com;(81) 90000-1152;Recife;Nordeste;16/11/2023;Recebe no trabalho, portaria 2.
+C1153;Rita Campos Oliveira;000.001.153-39;rita.campos.oliveira.1153@example.com;(11) 90000-1153;Belo Horizonte;Sudeste;04/05/2024;
+C1154;Vitor Duarte Teixeira;000.001.154-10;vitor.duarte.teixeira.1154@example.com;(11) 90000-1154;Belo Horizonte;Sudeste;07/12/2024;
+C1155;Heitor Farias Teixeira;000.001.155-09;heitor.farias.teixeira.1155@example.com;(11) 90000-1155;São Paulo;Sudeste;25/05/2025;
+C1156;Davi Alves Ramos;000.001.156-81;davi.alves.ramos.1156@example.com;(11) 90000-1156;Rio de Janeiro;Sudeste;29/05/2023;
+C1157;Ana Jardim Silveira;000.001.157-62;ana.jardim.silveira.1157@example.com;(91) 90000-1157;Belém;Norte;08/11/2023;Recebe no trabalho, portaria 2.
+C1158;Samuel Hora Lima;000.001.158-43;samuel.hora.lima.1158@example.com;(41) 90000-1158;Porto Alegre;Sul;18/07/2024;
+C1159;Carla Hora Lima;000.001.159-24;carla.hora.lima.1159@example.com;(11) 90000-1159;Rio de Janeiro;Sudeste;05/02/2023;Recebe no trabalho, portaria 2.
+C1160;Davi Esteves Lima;000.001.160-68;davi.esteves.lima.1160@example.com;(81) 90000-1160;Salvador;Nordeste;28/03/2025;
+C1161;Rita Duarte Ramos;000.001.161-49;rita.duarte.ramos.1161@example.com;(41) 90000-1161;Curitiba;Sul;28/02/2025;
+C1162;Rita Gomes Vieira;000.001.162-20;rita.gomes.vieira.1162@example.com;(41) 90000-1162;Joinville;Sul;13/01/2025;
+C1163;Ana Barros Nunes;000.001.163-00;ana.barros.nunes.1163@example.com;(81) 90000-1163;Recife;Nordeste;12/11/2024;
+C1164;Marina Alves Queiroz;000.001.164-91;marina.alves.queiroz.1164@example.com;(91) 90000-1164;Manaus;Norte;20/08/2023;Recebe no trabalho, portaria 2.
+C1165;Rita Alves Oliveira;000.001.165-72;rita.alves.oliveira.1165@example.com;(81) 90000-1165;Salvador;Nordeste;04/05/2024;
+C1166;Heitor Esteves Lima;000.001.166-53;heitor.esteves.lima.1166@example.com;(41) 90000-1166;Porto Alegre;Sul;08/06/2023;
+C1167;Tania Gomes Moraes;000.001.167-34;tania.gomes.moraes.1167@example.com;(11) 90000-1167;S. Paulo;Sudeste;24/03/2025;Prefere contato pela manhã.
+C1168;Carla Jardim Lima;000.001.168-15;carla.jardim.lima.1168@example.com;(11) 90000-1168;Campinas;Sudeste;25/05/2025;
+C1169;Vitor Izidoro Oliveira;000.001.169-04;vitor.izidoro.oliveira.1169@example.com;(62) 90000-1169;Brasília;Centro-Oeste;23/05/2024;
+C1170;Karina Hora Nunes;000.001.170-30;karina.hora.nunes.1170@example.com;(11) 90000-1170;Rio de Janeiro;Sudeste;04/10/2024;
+C1171;Joao Duarte Teixeira;000.001.171-10;joao.duarte.teixeira.1171@example.com;(41) 90000-1171;Curitiba;Sul;24/02/2024;
+C1172;Tania Jardim Teixeira;000.001.172-00;tania.jardim.teixeira.1172@example.com;(62) 90000-1172;Brasília;Centro-Oeste;05/09/2023;Pediu para falar com Carla antes da entrega.
+C1173;Heitor Campos Lima;000.001.173-82;heitor.campos.lima.1173@example.com;(11) 90000-1173;Campinas;Sudeste;11/02/2024;
+C1174;Lucio Gomes Oliveira;000.001.174-63;lucio.gomes.oliveira.1174@example.com;(41) 90000-1174;Porto Alegre;Sul;29/06/2025;
+C1175;Karina Campos Ramos;000.001.175-44;karina.campos.ramos.1175@example.com;(81) 90000-1175;Salvador;Nordeste;28/06/2024;
+C1176;Rita Esteves Vieira;000.001.176-25;rita.esteves.vieira.1176@example.com;(11) 90000-1176;Rio de Janeiro;Sudeste;23/08/2023;Pediu para falar com Carla antes da entrega.
+C1177;Olivia Duarte Silveira;000.001.177-06;olivia.duarte.silveira.1177@example.com;(62) 90000-1177;Goiânia;Centro-Oeste;26/02/2025;
+C1178;Davi Alves Queiroz;000.001.178-97;davi.alves.queiroz.1178@example.com;(41) 90000-1178;Curitiba;Sul;07/10/2023;
+C1179;Vitor Jardim Ramos;000.001.179-78;vitor.jardim.ramos.1179@example.com;(11) 90000-1179;São Paulo;Sudeste;28/08/2023;Cliente antigo, comprava na loja da rua.
+C1180;Davi Campos Silveira;000.001.180-01;davi.campos.silveira.1180@example.com;(62) 90000-1180;Brasília;Centro-Oeste;05/03/2025;
+C1181;Marina Esteves Oliveira;000.001.181-92;marina.esteves.oliveira.1181@example.com;(62) 90000-1181;Brasília;Centro-Oeste;13/05/2024;
+C1182;Heitor Esteves Ramos;000.001.182-73;heitor.esteves.ramos.1182@example.com;(81) 90000-1182;Salvador;Nordeste;21/03/2025;
+C1183;Fabio Campos Prado;000.001.183-54;fabio.campos.prado.1183@example.com;(41) 90000-1183;Curitiba;Sul;15/09/2023;
+C1184;Gabriela Hora Teixeira;000.001.184-35;gabriela.hora.teixeira.1184@example.com;(11) 90000-1184;Campinas;Sudeste;02/12/2024;
+C1185;Carla Hora Queiroz;000.001.185-16;carla.hora.queiroz.1185@example.com;(11) 90000-1185;Belo Horizonte;Sudeste;30/08/2023;
+C1186;Carla Jardim Teixeira;000.001.186-05;carla.jardim.teixeira.1186@example.com;(91) 90000-1186;Belém;Norte;04/06/2025;
+C1187;Vitor Barros Moraes;000.001.187-88;vitor.barros.moraes.1187@example.com;(41) 90000-1187;Porto Alegre;Sul;28/10/2024;
+C1188;Karina Farias Ramos;000.001.188-69;karina.farias.ramos.1188@example.com;(41) 90000-1188;Joinville;Sul;24/04/2024;
+C1189;Fabio Izidoro Lima;000.001.189-40;fabio.izidoro.lima.1189@example.com;(91) 90000-1189;Manaus;Norte;15/05/2023;
+C1190;Marina Hora Oliveira;000.001.190-83;marina.hora.oliveira.1190@example.com;(11) 90000-1190;Rio de Janeiro;Sudeste;23/04/2023;
+C1191;Carla Hora Ramos;000.001.191-64;carla.hora.ramos.1191@example.com;(81) 90000-1191;Salvador;Nordeste;09/07/2023;
+C1192;Nelson Esteves Silveira;000.001.192-45;nelson.esteves.silveira.1192@example.com;(11) 90000-1192;São Paulo;Sudeste;31/03/2024;
+C1193;Paulo Campos Teixeira;000.001.193-26;paulo.campos.teixeira.1193@example.com;(41) 90000-1193;Porto Alegre;Sul;30/08/2024;Recebe no trabalho, portaria 2.
+C1194;Fabio Hora Silveira;000.001.194-07;fabio.hora.silveira.1194@example.com;(11) 90000-1194;Belo Horizonte;Sudeste;28/02/2024;
+C1195;Marina Jardim Nunes;000.001.195-98;marina.jardim.nunes.1195@example.com;(41) 90000-1195;Porto Alegre;Sul;13/06/2025;
+C1196;Lucio Esteves Nunes;000.001.196-79;lucio.esteves.nunes.1196@example.com;(11) 90000-1196;Belo Horizonte;Sudeste;26/04/2023;
+C1197;Paulo Jardim Lima;000.001.197-50;paulo.jardim.lima.1197@example.com;(81) 90000-1197;Recife;Nordeste;16/02/2025;
+C1198;Heitor Gomes Queiroz;000.001.198-30;heitor.gomes.queiroz.1198@example.com;(62) 90000-1198;Brasília;Centro-Oeste;18/02/2025;
+C1199;Tania Izidoro Lima;000.001.199-11;tania.izidoro.lima.1199@example.com;(41) 90000-1199;Joinville;Sul;03/11/2023;
+C1200;Karina Alves Nunes;000.001.200-90;karina.alves.nunes.1200@example.com;(62) 90000-1200;Goiânia;Centro-Oeste;31/05/2023;
+C1201;Karina Gomes Ramos;000.000.558-40;karina.gomes.ramos.558@example.com;(81) 90000-0558;Recife;Nordeste;10/11/2024;
+C1202;Samuel Esteves Teixeira;000.000.608-44;samuel.esteves.teixeira.608@example.com;(11) 90000-0608;Belo Horizonte;Sudeste;28/09/2023;
+C1203;Davi Alves Queiroz;000.001.178-97;davi.alves.queiroz.1178@example.com;(41) 90000-1178;Curitiba;Sul;07/10/2023;
+C1204;Fabio Duarte Queiroz;000.000.889-35;fabio.duarte.queiroz.889@example.com;(11) 90000-0889;Belo Horizonte;Sudeste;23/10/2023;Cliente antigo, comprava na loja da rua.
+C1205;Samuel Hora Queiroz;000.001.004-98;samuel.hora.queiroz.1004@example.com;(11) 90000-1004;Campinas;Sudeste;20/04/2024;
+C1206;Joao Jardim Teixeira;000.000.599-19;joao.jardim.teixeira.599@example.com;(62) 90000-0599;Goiânia;Centro-Oeste;15/11/2024;
+C1207;Lucio Gomes Oliveira;000.001.174-63;lucio.gomes.oliveira.1174@example.com;(41) 90000-1174;Porto Alegre;Sul;29/06/2025;
+C1208;Davi Campos Lima;000.000.304-22;davi.campos.lima.304@example.com;(11) 90000-0304;Belo Horizonte;Sudeste;25/02/2025;
+C1209;Samuel Campos Lima;000.001.093-63;samuel.campos.lima.1093@example.com;(62) 90000-1093;Goiânia;Centro-Oeste;20/06/2024;

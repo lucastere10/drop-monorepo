@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from functools import lru_cache
 from typing import Protocol
 
@@ -25,6 +26,22 @@ class InlineQueueBackend:
         except Exception:
             # Never fail the producer request because a follow-up job crashed.
             logger.exception("inline queue job crashed job_id=%s type=%s", job.id, job.job_type)
+
+
+class ThreadQueueBackend(InlineQueueBackend):
+    """For the local server: the request answers at once and the job goes on in the background."""
+
+    def enqueue(self, job: Job) -> None:
+        threading.Thread(target=self._run, args=(job,), daemon=True).start()
+
+    def _run(self, job: Job) -> None:
+        from django.db import connections
+
+        try:
+            super().enqueue(job)
+        finally:
+            # Each thread opens its own connection, and nothing else would close this one.
+            connections.close_all()
 
 
 @lru_cache(maxsize=1)
@@ -67,4 +84,6 @@ class CloudTasksQueueBackend:
 def get_queue() -> QueueBackend:
     if settings.QUEUE_BACKEND == "cloud_tasks":
         return CloudTasksQueueBackend()
+    if settings.QUEUE_BACKEND == "thread":
+        return ThreadQueueBackend()
     return InlineQueueBackend()

@@ -80,6 +80,111 @@ class Analysis(models.Model):
         return timezone.now() + timedelta(hours=hours)
 
 
+class ProtectedUpload(models.Model):
+    """Tables that the browser masked before sending. The original files never get here."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="protected_uploads",
+        null=True,
+        blank=True,
+    )
+    # contracts/protected-upload.schema.json
+    manifest = models.JSONField()
+    size_bytes = models.BigIntegerField()
+    # Never empty: masked data can still point to a person, so it always has an end date.
+    expires_at = models.DateTimeField(db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def is_expired(self) -> bool:
+        return timezone.now() > self.expires_at
+
+    @staticmethod
+    def expiry_for(user):
+        if user is None:
+            return Analysis.anonymous_expiry()
+        return timezone.now() + timedelta(days=settings.PROTECTED_UPLOAD_TTL_DAYS)
+
+
+class ProtectedTable(models.Model):
+    upload = models.ForeignKey(ProtectedUpload, on_delete=models.CASCADE, related_name="tables")
+    table_id = models.CharField(max_length=64)
+    storage_key = models.CharField(max_length=512)
+    n_rows = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["upload", "table_id"], name="uniq_upload_table"),
+        ]
+
+
+class Report(models.Model):
+    """What the person reads. It outlives the masked tables it came from."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="reports",
+        null=True,
+        blank=True,
+    )
+    # Null after the tables are deleted: the report stays, but nobody can ask about the data.
+    upload = models.ForeignKey(
+        ProtectedUpload, on_delete=models.SET_NULL, related_name="reports", null=True, blank=True
+    )
+    title = models.CharField(max_length=200, blank=True)
+    source = models.CharField(max_length=300, blank=True)
+    # contracts/report.schema.json. Empty until the job ends.
+    content = models.JSONField(default=dict, blank=True)
+    # Everything the engine found: {"findings": [...], "quality": [...]}. Never public.
+    candidates = models.JSONField(default=dict, blank=True)
+    # False when the text came from the fixed sentences, because no AI answered.
+    written_by_ai = models.BooleanField(default=False)
+    job_id = models.UUIDField(null=True, blank=True)
+    is_public = models.BooleanField(default=False)
+    share_token = models.CharField(max_length=64, blank=True, db_index=True)
+    # Only for who has no account.
+    expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def is_expired(self) -> bool:
+        return bool(self.expires_at and timezone.now() > self.expires_at)
+
+    @property
+    def has_data(self) -> bool:
+        return self.upload is not None and not self.upload.is_expired
+
+
+class ReportVersion(models.Model):
+    """The content before each change, for the undo."""
+
+    report = models.ForeignKey(Report, on_delete=models.CASCADE, related_name="versions")
+    content = models.JSONField()
+    # The answer of the chat that made the change after this version, when it was the chat.
+    message = models.ForeignKey(
+        "ReportMessage", on_delete=models.SET_NULL, related_name="+", null=True, blank=True
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class ReportMessage(models.Model):
+    class Role(models.TextChoices):
+        USER = "user", "User"
+        ASSISTANT = "assistant", "Assistant"
+
+    report = models.ForeignKey(Report, on_delete=models.CASCADE, related_name="messages")
+    role = models.CharField(max_length=16, choices=Role.choices)
+    content = models.TextField()
+    meta = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class Conversation(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     analysis = models.ForeignKey(Analysis, on_delete=models.CASCADE, related_name="conversations")

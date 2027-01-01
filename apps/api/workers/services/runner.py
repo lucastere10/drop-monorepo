@@ -86,6 +86,8 @@ def _execute(job: Job) -> dict:
         "ai_insights": handle_insights,
         "ai_chat": handle_chat,
         "ai_charts": handle_charts,
+        "ai_report": handle_report,
+        "ai_report_chat": handle_report_chat,
         "cron_renew_credits": handle_cron_renew,
         "cron_cleanup_uploads": handle_cron_cleanup,
     }
@@ -279,6 +281,18 @@ def handle_charts(job: Job) -> dict:
         "spec": chart.spec,
         "dashboard_layout": analysis.dashboard_layout,
     }
+
+
+def handle_report(job: Job) -> dict:
+    from core.services.report.service import generate
+
+    return generate(job)
+
+
+def handle_report_chat(job: Job) -> dict:
+    from core.services.report.service import reply
+
+    return reply(job)
 
 
 def handle_cron_renew(job: Job) -> dict:

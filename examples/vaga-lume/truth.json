@@ -1,0 +1,295 @@
+{
+  "company": "Vaga-lume (empresa fictícia)",
+  "tables": {
+    "clientes": 1209,
+    "pedidos": 4000,
+    "itens": 6955,
+    "pagamentos": 3975,
+    "produtos": 40,
+    "fornecedores": 6
+  },
+  "links": [
+    [
+      "pedidos.id_cliente",
+      "clientes.id_cliente"
+    ],
+    [
+      "itens.id_pedido",
+      "pedidos.id_pedido"
+    ],
+    [
+      "itens.sku",
+      "produtos.sku"
+    ],
+    [
+      "pagamentos.id_pedido",
+      "pedidos.id_pedido"
+    ],
+    [
+      "produtos.id_fornecedor",
+      "fornecedores.id_fornecedor"
+    ]
+  ],
+  "findings": [
+    {
+      "kind": "threshold",
+      "columns": [
+        "pedidos.dias_entrega",
+        "pedidos.nota"
+      ],
+      "expect": {
+        "last_good_day": 10,
+        "mean_until": 4.54,
+        "mean_after": 2.16
+      }
+    },
+    {
+      "kind": "concentration",
+      "columns": [
+        "produtos.sku",
+        "itens.quantidade",
+        "itens.preco_unitario"
+      ],
+      "expect": {
+        "top_items": 8,
+        "of_items": 40,
+        "revenue_share_pct": 57.2
+      }
+    },
+    {
+      "kind": "change_over_time",
+      "columns": [
+        "pedidos.data",
+        "pedidos.canal"
+      ],
+      "expect": {
+        "value": "loja física",
+        "from": "2026-04-01",
+        "orders_per_month_before": 56.89,
+        "orders_per_month_after": 11.89
+      }
+    },
+    {
+      "kind": "category_cross",
+      "columns": [
+        "clientes.regiao",
+        "produtos.categoria"
+      ],
+      "expect": {
+        "pair": [
+          "Nordeste",
+          "Externa"
+        ],
+        "share_pct": 56.3,
+        "share_elsewhere_pct": 24.8
+      }
+    },
+    {
+      "kind": "relation",
+      "columns": [
+        "itens.desconto_pct",
+        "itens.quantidade"
+      ],
+      "expect": {
+        "direction": "positive",
+        "mean_units_no_discount": 1.54,
+        "mean_units_20pct": 4.59
+      }
+    },
+    {
+      "kind": "before_after",
+      "columns": [
+        "pedidos.data",
+        "pedidos.dias_entrega",
+        "clientes.regiao"
+      ],
+      "expect": {
+        "group": "Sul",
+        "from": "2026-06-01",
+        "mean_before": 10.97,
+        "mean_after": 6.0
+      }
+    },
+    {
+      "kind": "group_difference",
+      "columns": [
+        "clientes.regiao",
+        "pedidos.dias_entrega"
+      ],
+      "expect": {
+        "group": "Norte",
+        "mean": 12.03,
+        "mean_elsewhere": 6.81,
+        "other_end": "Sudeste",
+        "mean_other_end": 5.05
+      }
+    }
+  ],
+  "obvious": [
+    {
+      "columns": [
+        "produtos.preco_tabela",
+        "produtos.custo"
+      ],
+      "why": "custo é parte do preço"
+    },
+    {
+      "columns": [
+        "pedidos.data",
+        "pagamentos.data"
+      ],
+      "why": "paga-se logo após pedir"
+    }
+  ],
+  "not_findings": [
+    [
+      "pagamentos.forma",
+      "pedidos.nota"
+    ],
+    [
+      "pagamentos.forma",
+      "pedidos.dias_entrega"
+    ],
+    [
+      "pedidos.canal",
+      "pedidos.nota"
+    ]
+  ],
+  "errors": {
+    "orders_without_payment": [
+      "P00303",
+      "P00346",
+      "P00683",
+      "P00741",
+      "P00806",
+      "P00820",
+      "P00885",
+      "P00898",
+      "P00948",
+      "P01153",
+      "P01184",
+      "P01328",
+      "P01381",
+      "P01457",
+      "P01481",
+      "P01562",
+      "P01570",
+      "P01827",
+      "P01877",
+      "P02160",
+      "P02171",
+      "P02204",
+      "P02235",
+      "P02293",
+      "P02416",
+      "P02577",
+      "P02641",
+      "P02645",
+      "P02804",
+      "P02899",
+      "P02984",
+      "P03220",
+      "P03311",
+      "P03321",
+      "P03454",
+      "P03664",
+      "P03829"
+    ],
+    "orders_paid_twice": [
+      "P00223",
+      "P00445",
+      "P01373",
+      "P01594",
+      "P01792",
+      "P02250",
+      "P02340",
+      "P02864",
+      "P02895",
+      "P02935",
+      "P03024",
+      "P03196"
+    ],
+    "payments_with_wrong_value": [
+      "P00227",
+      "P00582",
+      "P00718",
+      "P00722",
+      "P01044",
+      "P01275",
+      "P01464",
+      "P01495",
+      "P02308",
+      "P02452",
+      "P02624",
+      "P02866",
+      "P03336",
+      "P03383",
+      "P03470",
+      "P03650",
+      "P03698",
+      "P03790"
+    ],
+    "orders_with_unknown_client": [
+      "P00222",
+      "P00249",
+      "P00618",
+      "P01297",
+      "P01515",
+      "P01583",
+      "P01805",
+      "P01902",
+      "P02038",
+      "P02052",
+      "P02068",
+      "P02499",
+      "P02542",
+      "P02593",
+      "P02750",
+      "P02808",
+      "P02838",
+      "P02886",
+      "P02996",
+      "P03036",
+      "P03070",
+      "P03415",
+      "P03637",
+      "P03680",
+      "P03977"
+    ],
+    "clients_registered_twice": [
+      "000.000.304-22",
+      "000.000.558-40",
+      "000.000.599-19",
+      "000.000.608-44",
+      "000.000.889-35",
+      "000.001.004-98",
+      "000.001.093-63",
+      "000.001.174-63",
+      "000.001.178-97"
+    ]
+  },
+  "empty_ratings": 320,
+  "city_spellings": {
+    "São Paulo": [
+      "S. Paulo",
+      "SAO PAULO"
+    ]
+  },
+  "personal_data": {
+    "name": [
+      "clientes.nome"
+    ],
+    "cpf": [
+      "clientes.cpf"
+    ],
+    "email": [
+      "clientes.email"
+    ],
+    "phone": [
+      "clientes.telefone"
+    ],
+    "free_text": [
+      "clientes.observacoes"
+    ]
+  }
+}

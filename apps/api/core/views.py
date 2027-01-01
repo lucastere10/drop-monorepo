@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import status
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -11,9 +12,15 @@ from core.serializers import (
     ChartSpecSerializer,
     ConversationSerializer,
     InsightSerializer,
+    PublicAnalysisSerializer,
 )
 from core.services.claim import ClaimError, claim_anonymous_analysis
-from core.services.limits import RateLimited, check_ai_jobs, check_upload
+from core.services.limits import (
+    RateLimited,
+    anonymous_jobs_today,
+    check_ai_jobs,
+    check_upload,
+)
 from workers.services.dispatch import enqueue_job
 
 
@@ -73,6 +80,8 @@ class AnalysisListCreateView(APIView):
         user = request.user if request.user.is_authenticated else None
         try:
             check_upload(request)
+            if user is None and anonymous_jobs_today() >= settings.ANONYMOUS_AI_JOBS_PER_DAY:
+                raise RateLimited()
         except RateLimited as exc:
             return Response(
                 {"code": exc.code, "message": exc.message, "details": {}},
@@ -106,7 +115,10 @@ class AnalysisDetailView(APIView):
                 {"code": "not_found", "message": "Análise não encontrada.", "details": {}},
                 status=status.HTTP_404_NOT_FOUND,
             )
-        return Response(AnalysisSerializer(obj).data)
+        # An analysis without an owner has no one to compare with: it expires in 24h.
+        is_visitor = obj.user_id is not None and obj.user_id != request.user.id
+        serializer = PublicAnalysisSerializer if is_visitor else AnalysisSerializer
+        return Response(serializer(obj).data)
 
     def patch(self, request, pk):
         if not request.user.is_authenticated:
@@ -302,10 +314,7 @@ class ShareView(APIView):
                 {"code": "not_found", "message": "Compartilhamento não encontrado.", "details": {}},
                 status=404,
             )
-        data = AnalysisSerializer(analysis).data
-        data["insights"] = InsightSerializer(
-            Insight.objects.filter(analysis=analysis), many=True
-        ).data
+        data = PublicAnalysisSerializer(analysis).data
         data["charts"] = ChartSpecSerializer(
             ChartSpec.objects.filter(analysis=analysis), many=True
         ).data

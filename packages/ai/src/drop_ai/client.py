@@ -57,6 +57,8 @@ class LLMClient:
 
             max_tokens = req.get("max_tokens", cfg.max_tokens)
             response_format = req.get("response_format")
+            # Only when asked for, so a provider without tools still works for the rest.
+            extra = {"tools": req["tools"]} if req.get("tools") else {}
             last_exc: Exception | None = None
             for attempt in range(self.max_retries + 1):
                 started = time.monotonic()
@@ -66,6 +68,7 @@ class LLMClient:
                         messages=req["messages"],
                         max_tokens=max_tokens,
                         response_format=response_format,
+                        **extra,
                     )
                     logger.info(
                         "llm complete use=%s provider=%s model=%s fallback=%s",

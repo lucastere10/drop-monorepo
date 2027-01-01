@@ -3,57 +3,68 @@
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
 
-export default function AnalysesPage() {
-  const { data, isLoading } = useQuery({
+import { ReportList } from "@/components/report/report-list"
+import { useReports } from "@/hooks/use-reports"
+import { request } from "@/lib/reports"
+
+type OldAnalysis = { id: string; title: string; n_rows: number; n_cols: number }
+
+export default function ReportsPage() {
+  const reports = useReports()
+  // Made before the reports. They open in their own page, and no new one is created.
+  const old = useQuery({
     queryKey: ["analyses"],
-    queryFn: async () => {
-      const res = await fetch("/api/analyses")
-      if (!res.ok) throw new Error("Falha ao listar")
-      return res.json()
-    },
+    queryFn: () => request<OldAnalysis[]>("/api/analyses"),
   })
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-10">
       <div className="flex items-end justify-between gap-4">
-        <h1 className="font-bebas text-4xl tracking-wide">Análises</h1>
+        <h1 className="font-bebas text-4xl tracking-wide sm:text-5xl">Relatórios</h1>
         <Link
           href="/dashboard"
-          className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
+          className="text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
         >
-          nova
+          Novo
         </Link>
       </div>
-      <div className="mt-8 divide-y divide-border border-y border-border">
-        {isLoading ? (
-          <p className="py-6 font-mono text-xs text-muted-foreground">carregando…</p>
-        ) : null}
-        {(data || []).map(
-          (a: {
-            id: string
-            title: string
-            n_rows: number
-            n_cols: number
-            quality_grade?: string
-          }) => (
-            <Link
-              key={a.id}
-              href={`/analyses/${a.id}`}
-              className="flex items-center justify-between py-4 transition-colors hover:bg-muted/30"
-            >
-              <span className="text-sm">{a.title}</span>
-              <span className="font-mono text-[11px] text-muted-foreground">
-                {a.quality_grade || "—"} · {a.n_rows}×{a.n_cols}
-              </span>
-            </Link>
-          )
-        )}
-        {!isLoading && (!data || data.length === 0) ? (
-          <p className="py-6 font-mono text-xs text-muted-foreground">
-            vazio · envie um arquivo no dashboard
+      <div className="mt-6">
+        {reports.data?.length ? (
+          <ReportList reports={reports.data} />
+        ) : (
+          <p
+            role={reports.isError ? "alert" : undefined}
+            className="border-y border-border py-4 text-sm text-muted-foreground"
+          >
+            {reports.isLoading
+              ? "Carregando…"
+              : reports.isError
+                ? reports.error.message
+                : "Nenhum relatório ainda."}
           </p>
-        ) : null}
+        )}
       </div>
+
+      {old.data?.length ? (
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold">Análises antigas</h2>
+          <ul className="mt-3 divide-y divide-border border-y border-border">
+            {old.data.map((analysis) => (
+              <li key={analysis.id}>
+                <Link
+                  href={`/analyses/${analysis.id}`}
+                  className="flex items-baseline justify-between gap-6 py-3.5 transition-colors hover:bg-muted/30"
+                >
+                  <span className="min-w-0 truncate text-sm">{analysis.title}</span>
+                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                    {analysis.n_rows} × {analysis.n_cols}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   )
 }

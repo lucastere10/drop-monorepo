@@ -37,6 +37,7 @@ _NOT_FOUND_MARKERS = (
     "unknown model",
     "invalid model",
 )
+_KEY_MARKERS = ("api key not valid", "incorrect api key", "invalid api key")
 _OVERLOAD_MARKERS = (
     "overloaded",
     "unavailable",
@@ -72,6 +73,15 @@ def classify_http_error(
     if code == 404 or any(marker in msg for marker in _NOT_FOUND_MARKERS):
         return ModelUnavailableError(
             f"Model unavailable: {provider}:{model}",
+            provider=provider,
+            model=model,
+            retryable=False,
+            cause=exc,
+        )
+    if code in {401, 403} or any(marker in msg for marker in _KEY_MARKERS):
+        # The key of this provider is wrong. The next model may be from another one.
+        return ModelUnavailableError(
+            f"Key refused: {provider}:{model}",
             provider=provider,
             model=model,
             retryable=False,

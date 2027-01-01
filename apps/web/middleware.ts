@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
-const PUBLIC_PREFIXES = ["/login", "/auth", "/share", "/samples", "/brand", "/interesse"]
+const PUBLIC_PREFIXES = ["/login", "/auth", "/share", "/samples", "/brand", "/interesse", "/exemplo", "/resultados"]
 
 function isPublicPath(pathname: string) {
   if (pathname === "/") return true
   if (PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return true
   }
-  if (/^\/analyses\/[^/]+$/.test(pathname)) return true
+  if (/^\/(analyses|relatorios)\/[^/]+$/.test(pathname)) return true
   return false
 }
 
@@ -47,5 +47,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|brand/).*)"],
+  // Next.js cuts at 10 MB the body of every request that passes here, so uploads must not.
+  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico|brand/).*)"],
 }

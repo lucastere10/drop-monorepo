@@ -5,6 +5,7 @@ from core.services.dashboard_layout import validate_dashboard_layout
 
 
 class AnalysisSerializer(serializers.ModelSerializer):
+    summary = serializers.SerializerMethodField()
     is_anonymous = serializers.SerializerMethodField()
     is_expired = serializers.SerializerMethodField()
 
@@ -54,11 +55,35 @@ class AnalysisSerializer(serializers.ModelSerializer):
             return value or {}
         return validate_dashboard_layout(value, self.instance)
 
+    def get_summary(self, obj: Analysis) -> dict:
+        # Original rows are only for the jobs. No screen shows them.
+        return {k: v for k, v in (obj.summary or {}).items() if k != "sample_rows"}
+
     def get_is_anonymous(self, obj: Analysis) -> bool:
         return obj.is_anonymous
 
     def get_is_expired(self, obj: Analysis) -> bool:
         return obj.is_expired
+
+
+class PublicAnalysisSerializer(serializers.ModelSerializer):
+    """What a visitor who is not the owner may see. `summary` holds values from the file."""
+
+    class Meta:
+        model = Analysis
+        fields = (
+            "id",
+            "title",
+            "n_rows",
+            "n_cols",
+            "quality_score",
+            "quality_grade",
+            "is_public",
+            "overview_text",
+            "dashboard_layout",
+            "created_at",
+        )
+        read_only_fields = fields
 
 
 class AnalysisListSerializer(serializers.ModelSerializer):
