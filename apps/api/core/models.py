@@ -8,66 +8,6 @@ from django.db import models
 from django.utils import timezone
 
 
-# UploadedFile, Analysis, Conversation, Message, Insight, ChartSpec and ProductInterest are from the
-# version before the reports. Nothing creates them any more, but the database still has some rows, and
-# the clean up still deletes the expired ones.
-class UploadedFile(models.Model):
-    class Status(models.TextChoices):
-        STORED = "stored", "Stored"
-        PROCESSED = "processed", "Processed"
-        FAILED = "failed", "Failed"
-
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="files",
-        null=True,
-        blank=True,
-    )
-    original_name = models.CharField(max_length=255)
-    content_type = models.CharField(max_length=128, blank=True)
-    size_bytes = models.BigIntegerField()
-    storage_key = models.CharField(max_length=512)
-    status = models.CharField(max_length=16, choices=Status.choices, default=Status.STORED)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-
-class Analysis(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="analyses",
-        null=True,
-        blank=True,
-    )
-    uploaded_file = models.ForeignKey(
-        UploadedFile, on_delete=models.CASCADE, related_name="analyses"
-    )
-    title = models.CharField(max_length=200)
-    summary = models.JSONField(default=dict)
-    n_rows = models.IntegerField(default=0)
-    n_cols = models.IntegerField(default=0)
-    quality_score = models.FloatField(null=True, blank=True)
-    quality_grade = models.CharField(max_length=1, blank=True)
-    is_favorite = models.BooleanField(default=False)
-    is_public = models.BooleanField(default=False)
-    share_token = models.CharField(max_length=64, blank=True, db_index=True)
-    overview_text = models.TextField(blank=True)
-    overview_job_id = models.UUIDField(null=True, blank=True)
-    dashboard_layout = models.JSONField(default=dict, blank=True)
-    dashboard_job_id = models.UUIDField(null=True, blank=True)
-    expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    @staticmethod
-    def anonymous_expiry():
-        hours = getattr(settings, "ANONYMOUS_ANALYSIS_TTL_HOURS", 24)
-        return timezone.now() + timedelta(hours=hours)
-
-
 class ProtectedUpload(models.Model):
     """Tables that the browser masked before sending. The original files never get here."""
 
@@ -93,7 +33,7 @@ class ProtectedUpload(models.Model):
     @staticmethod
     def expiry_for(user):
         if user is None:
-            return Analysis.anonymous_expiry()
+            return timezone.now() + timedelta(hours=settings.ANONYMOUS_ANALYSIS_TTL_HOURS)
         return timezone.now() + timedelta(days=settings.PROTECTED_UPLOAD_TTL_DAYS)
 
 
@@ -170,56 +110,6 @@ class ReportMessage(models.Model):
     role = models.CharField(max_length=16, choices=Role.choices)
     content = models.TextField()
     meta = models.JSONField(default=dict, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-
-class Conversation(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    analysis = models.ForeignKey(Analysis, on_delete=models.CASCADE, related_name="conversations")
-    created_at = models.DateTimeField(auto_now_add=True)
-
-
-class Message(models.Model):
-    class Role(models.TextChoices):
-        USER = "user", "User"
-        ASSISTANT = "assistant", "Assistant"
-        SYSTEM = "system", "System"
-
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    conversation = models.ForeignKey(
-        Conversation, on_delete=models.CASCADE, related_name="messages"
-    )
-    role = models.CharField(max_length=16, choices=Role.choices)
-    content = models.TextField()
-    meta = models.JSONField(default=dict, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-
-class Insight(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    analysis = models.ForeignKey(Analysis, on_delete=models.CASCADE, related_name="insights")
-    kind = models.CharField(max_length=64, default="general")
-    content = models.TextField()
-    meta = models.JSONField(default=dict, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-
-class ChartSpec(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    analysis = models.ForeignKey(Analysis, on_delete=models.CASCADE, related_name="charts")
-    title = models.CharField(max_length=200, blank=True)
-    chart_type = models.CharField(max_length=64, default="bar")
-    spec = models.JSONField(default=dict)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-
-class ProductInterest(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.CharField(max_length=120)
-    email = models.EmailField()
-    interests = models.JSONField(default=list)
-    comment = models.TextField(blank=True)
-    analysis_id = models.UUIDField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
 

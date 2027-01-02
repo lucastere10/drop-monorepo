@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button"
 type Overview = {
   users_total: number
   users_active: number
-  analyses_total: number
-  analyses_anonymous: number
+  reports_total: number
+  reports_anonymous: number
   jobs_by_status: Record<string, number>
   credits_balance_sum: number
   tiers: { slug: string; name: string }[]
@@ -25,16 +25,16 @@ type AdminUser = {
   date_joined: string
   tier: string | null
   balance: number
-  analysis_count: number
+  report_count: number
 }
 
-type AdminAnalysis = {
+type AdminReport = {
   id: string
   title: string
+  source: string
   user_email: string | null
   is_anonymous: boolean
-  n_rows: number
-  n_cols: number
+  is_public: boolean
   created_at: string
   expires_at: string | null
 }
@@ -124,8 +124,8 @@ function UserRow({
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <p className="text-sm">{user.email}</p>
         <p className="font-mono text-[11px] text-muted-foreground">
-          {user.balance} {user.balance === 1 ? "crédito" : "créditos"} · {user.analysis_count}{" "}
-          {user.analysis_count === 1 ? "análise" : "análises"}
+          {user.balance} {user.balance === 1 ? "crédito" : "créditos"} · {user.report_count}{" "}
+          {user.report_count === 1 ? "relatório" : "relatórios"}
         </p>
       </div>
       <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -230,13 +230,13 @@ export default function AdminPage() {
     },
   })
 
-  const analyses = useQuery({
-    queryKey: ["admin", "analyses"],
+  const reports = useQuery({
+    queryKey: ["admin", "reports"],
     enabled: isStaff,
     queryFn: async () => {
-      const res = await fetch("/api/admin/analyses")
-      if (!res.ok) throw new Error(await readError(res, "Falha ao listar análises."))
-      return (await res.json()) as AdminAnalysis[]
+      const res = await fetch("/api/admin/reports")
+      if (!res.ok) throw new Error(await readError(res, "Falha ao listar relatórios."))
+      return (await res.json()) as AdminReport[]
     },
   })
 
@@ -264,8 +264,8 @@ export default function AdminPage() {
     ? [
         ["usuários", overview.data.users_total],
         ["ativos", overview.data.users_active],
-        ["análises", overview.data.analyses_total],
-        ["anônimas", overview.data.analyses_anonymous],
+        ["relatórios", overview.data.reports_total],
+        ["sem conta", overview.data.reports_anonymous],
         ["saldo", overview.data.credits_balance_sum],
       ]
     : []
@@ -333,34 +333,35 @@ export default function AdminPage() {
       </section>
 
       <section className="mt-10">
-        <SectionLabel>Análises</SectionLabel>
+        <SectionLabel>Relatórios</SectionLabel>
         <div className="mt-3 divide-y divide-border border-y border-border">
-          {analyses.isLoading ? (
+          {reports.isLoading ? (
             <p className="py-6 font-mono text-xs text-muted-foreground">carregando…</p>
           ) : null}
-          {analyses.error ? (
+          {reports.error ? (
             <p role="alert" className="py-6 text-sm text-destructive">
-              {analyses.error.message}
+              {reports.error.message}
             </p>
           ) : null}
-          {(analyses.data || []).map((row) => (
+          {(reports.data || []).map((row) => (
             <div key={row.id} className="flex items-baseline justify-between gap-4 py-4">
               <div className="min-w-0">
-                <p className="truncate text-sm">{row.title}</p>
+                <p className="truncate text-sm">{row.title || "sem título"}</p>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {row.is_anonymous ? "anônimo" : row.user_email}
+                  {row.is_anonymous ? "sem conta" : row.user_email}
                   {" · "}
                   {formatWhen(row.created_at)}
                   {row.expires_at ? ` · expira ${formatWhen(row.expires_at)}` : ""}
                 </p>
               </div>
-              <p className="shrink-0 font-mono text-[11px] text-muted-foreground">
-                {row.n_rows}×{row.n_cols}
+              <p className="max-w-[40%] truncate font-mono text-[11px] text-muted-foreground">
+                {row.is_public ? "link ativo · " : ""}
+                {row.source}
               </p>
             </div>
           ))}
-          {!analyses.isLoading && !analyses.error && (analyses.data || []).length === 0 ? (
-            <p className="py-6 font-mono text-xs text-muted-foreground">nenhuma análise</p>
+          {!reports.isLoading && !reports.error && (reports.data || []).length === 0 ? (
+            <p className="py-6 font-mono text-xs text-muted-foreground">nenhum relatório</p>
           ) : null}
         </div>
       </section>

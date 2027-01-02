@@ -7,22 +7,14 @@ from pathlib import Path
 from django.conf import settings
 from django.utils import timezone
 
-from core.models import (
-    Analysis,
-    ProtectedTable,
-    ProtectedUpload,
-    RateLimitEvent,
-    Report,
-    UploadedFile,
-)
+from core.models import ProtectedTable, ProtectedUpload, RateLimitEvent, Report
 from core.services.storage import get_storage
 
 logger = logging.getLogger(__name__)
 
 
-def cleanup_expired_uploads(*, days: int = 30) -> int:
-    """Delete expired data and stale upload files. Returns deleted count."""
-    storage = get_storage()
+def cleanup_expired_uploads() -> int:
+    """Delete what has expired, and files that nothing points to. Returns how many uploads."""
     deleted = 0
 
     # With or without an account.
@@ -40,28 +32,9 @@ def cleanup_expired_uploads(*, days: int = 30) -> int:
     # They hold the address of visitors, and only the last hour counts.
     RateLimitEvent.objects.filter(created_at__lt=timezone.now() - timedelta(days=1)).delete()
 
-    expired = Analysis.objects.filter(user__isnull=True, expires_at__lt=timezone.now())
-    for analysis in expired.select_related("uploaded_file"):
-        key = analysis.uploaded_file.storage_key
-        analysis.delete()
-        _delete_file(storage, key)
-        deleted += 1
-
-    cutoff = timezone.now() - timedelta(days=days)
-    for uf in UploadedFile.objects.filter(created_at__lt=cutoff):
-        has_public = uf.analyses.filter(is_public=True).exists()
-        if has_public:
-            continue
-        if uf.analyses.exists() and uf.user_id is not None:
-            continue
-        _delete_file(storage, uf.storage_key)
-        uf.delete()
-        deleted += 1
-
     root = Path(settings.LOCAL_STORAGE_ROOT)
     if root.exists():
-        keys = set(UploadedFile.objects.values_list("storage_key", flat=True))
-        keys.update(ProtectedTable.objects.values_list("storage_key", flat=True))
+        keys = set(ProtectedTable.objects.values_list("storage_key", flat=True))
         # The folder is shared by all instances: a recent file may be an upload in progress.
         recent = (timezone.now() - timedelta(days=1)).timestamp()
         for path in root.iterdir():

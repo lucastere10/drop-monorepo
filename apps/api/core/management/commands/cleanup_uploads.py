@@ -6,11 +6,8 @@ from core.services.cleanup import cleanup_expired_uploads
 
 
 class Command(BaseCommand):
-    help = "Delete expired uploads, anonymous analyses and old upload files"
-
-    def add_arguments(self, parser):
-        parser.add_argument("--days", type=int, default=30)
+    help = "Delete expired uploads and reports, and files that nothing points to"
 
     def handle(self, *args, **options):
-        deleted = cleanup_expired_uploads(days=options["days"])
-        self.stdout.write(self.style.SUCCESS(f"Cleaned {deleted} records/files"))
+        deleted = cleanup_expired_uploads()
+        self.stdout.write(self.style.SUCCESS(f"Deleted {deleted} uploads"))

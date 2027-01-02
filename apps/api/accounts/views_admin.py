@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 from accounts.services.admin_ops import (
     AdminOpsError,
     adjust_user_credits,
-    list_analyses,
+    list_reports,
     list_users,
     overview,
     parse_limit,
@@ -119,7 +119,7 @@ class UserCreditsView(AdminAPIView):
         return Response(payload)
 
 
-class AnalysesView(AdminAPIView):
+class ReportsView(AdminAPIView):
     def get(self, request):
         limit = parse_limit(request.query_params.get("limit"))
-        return Response(list_analyses(limit=limit))
+        return Response(list_reports(limit=limit))

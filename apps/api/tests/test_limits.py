@@ -1,27 +1,15 @@
+import os
 from datetime import timedelta
-from pathlib import Path
 
 import pytest
 from django.utils import timezone
 from rest_framework.test import APIClient
 
 from accounts.models import ActionCost, User
-from core.models import Analysis, UploadedFile
 from core.services.cleanup import cleanup_expired_uploads
 from core.services.limits import RateLimited, check_ai_jobs
-from core.services.storage import get_storage
 from tests.masked import people, send
 from workers.models import Job
-
-
-def _old_analysis(path: Path, name: str, **fields) -> Analysis:
-    """As the version before the reports left it: nothing creates one any more."""
-    with path.open("rb") as stream:
-        key = get_storage().save(filename=name, stream=stream)
-    file = UploadedFile.objects.create(
-        user=fields.get("user"), original_name=name, size_bytes=1, storage_key=key
-    )
-    return Analysis.objects.create(uploaded_file=file, title=name, **fields)
 
 
 def test_upload_rate_limit_with_an_account(db, settings):
@@ -45,22 +33,20 @@ def test_ai_jobs_rate_limit(db, settings):
         check_ai_jobs(user)
 
 
-def test_cleanup_deletes_expired_old_analyses_and_their_files(db, settings, tmp_path):
-    settings.LOCAL_STORAGE_ROOT = tmp_path / "uploads"
-    csv = tmp_path / "a.csv"
-    csv.write_text("name,value\na,1\n", encoding="utf-8")
-    now = timezone.now()
-    expired = _old_analysis(csv, "expired.csv", expires_at=now - timedelta(hours=1))
-    valid = _old_analysis(csv, "valid.csv", expires_at=now + timedelta(hours=1))
-    owner = User.objects.create_user(email="owner@example.com")
-    owned = _old_analysis(csv, "owned.csv", user=owner)
+def test_cleanup_deletes_files_that_nothing_points_to(db, settings, tmp_path):
+    settings.LOCAL_STORAGE_ROOT = tmp_path
+    assert send(APIClient(), people()).status_code == 201
+    used = set(tmp_path.iterdir())
+    old, new = tmp_path / "old.csv", tmp_path / "new.csv"
+    for path in (old, new, *used):
+        path.touch()
+    long_ago = (timezone.now() - timedelta(days=2)).timestamp()
+    for path in (old, *used):
+        os.utime(path, (long_ago, long_ago))
 
-    assert cleanup_expired_uploads(days=30) == 1
-    assert set(Analysis.objects.values_list("pk", flat=True)) == {valid.pk, owned.pk}
-    with pytest.raises(FileNotFoundError):
-        get_storage().open(expired.uploaded_file.storage_key)
-    for kept in (valid, owned):
-        assert get_storage().open(kept.uploaded_file.storage_key).exists()
+    cleanup_expired_uploads()
+    # A recent one may be an upload in progress.
+    assert set(tmp_path.iterdir()) == {new, *used}
 
 
 def test_cron_cleanup_requires_internal_token(db):
