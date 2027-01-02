@@ -49,7 +49,7 @@ export function drawLine(
   const every = Math.ceil(points.length / Math.floor((width - left) / 64))
 
   // The numbers worth reading without a pointer: both sides of the change, and the ends.
-  const change = points.findIndex((point) => point.highlight)
+  const change = short ? -1 : points.findIndex((point) => point.highlight)
   const last = points.length - 1
   const named: { index: number; anchor: "start" | "middle" | "end" }[] = [
     change > 0
@@ -60,8 +60,8 @@ export function drawLine(
   if (change > 0 && x(points[last].day) - x(points[change].day) > 90) {
     named.push({ index: change, anchor: "start" })
   }
-  // Nothing changed at a date: the highlights are the values worth naming, such as the highest.
-  if (change === 0) {
+  // For context, nothing changed at a date: a highlight is a value worth naming, as the highest.
+  if (short) {
     points.slice(1, last).forEach((point, i) => {
       const clear = [points[0], points[last]].every(
         (end) => Math.abs(x(end.day) - x(point.day)) > 140

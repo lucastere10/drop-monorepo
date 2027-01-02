@@ -123,6 +123,7 @@ def _chart(data: Dataset, measure: Column | None, events: str, time: Column) -> 
     else:
         series = np.bincount(when.of_row[when.of_row >= 0], minlength=size)
         label, format = _rows_of(data, events), "integer"
+    highest = int(np.argmax(series))
     days = data.values[time.key]
     cut = (when.of_row[days >= 0] < 0).any()
     name = when.name.capitalize() + (" completa" if when.name == "semana" else " completo") * bool(cut)
@@ -131,8 +132,8 @@ def _chart(data: Dataset, measure: Column | None, events: str, time: Column) -> 
         "x": axis(name, "date"),
         "y": axis(label[:1].upper() + label[1:], format),
         "data": [
-            {"x": day.isoformat(), "y": rounded(value, format)}
-            for day, value in zip(when.starts, series, strict=True)
+            {"x": day.isoformat(), "y": rounded(value, format), "highlight": i == highest}
+            for i, (day, value) in enumerate(zip(when.starts, series, strict=True))
         ],
         "marks": [],
     }

@@ -111,7 +111,7 @@
           "required": ["from", "to"],
           "properties": { "from": { "type": "string", "format": "date" }, "to": { "type": "string", "format": "date" } }
         },
-        "chart": { "$ref": "finding.schema.json#/properties/chart", "description": "A line by whole months or weeks: the first figure or, when it has no date, how many rows there are" }
+        "chart": { "$ref": "finding.schema.json#/properties/chart", "description": "A line by whole months or weeks: the first figure or, when it has no date, how many rows there are. The highest point has `highlight`" }
       }
     },
     "next_steps": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/text" } },
