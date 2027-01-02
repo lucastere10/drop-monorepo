@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import secrets
 from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
 from django.conf import settings
 from django.db import transaction
@@ -14,6 +15,9 @@ from core.models import ProtectedUpload, Report, ReportMessage, ReportVersion
 from core.services.limits import anonymous_jobs_today
 from core.services.report.facts import fill, needed
 from workers.models import Job
+
+if TYPE_CHECKING:  # It brings pandas, which is slow to load.
+    from core.services.findings.engine import Analysis
 
 logger = logging.getLogger(__name__)
 
@@ -93,15 +97,7 @@ def generate(job: Job) -> dict:
     over = report.user_id is None and anonymous_jobs_today() > settings.ANONYMOUS_AI_JOBS_PER_DAY
     llm = None if over else get_llm_client()
     composed = compose(llm, analysis.findings, analysis.quality, tables)
-    content = {
-        **composed.content,
-        "health": {
-            **analysis.health,
-            "hidden": len(analysis.quality) - len(composed.content["quality"]),
-        },
-    }
-    if size := overview(data, upload.manifest):
-        content["overview"] = size
+    content = with_facts(composed.content, analysis, overview(data, upload.manifest))
 
     report.candidates = {
         "findings": analysis.findings,
@@ -130,6 +126,13 @@ def generate(job: Job) -> dict:
         },
     )
     return {"report_id": str(report.id), "by_ai": composed.by_ai}
+
+
+def with_facts(content: dict, analysis: Analysis, size: dict | None) -> dict:
+    """The parts that no AI writes: the health of the data and the size of things."""
+    hidden = len(analysis.quality) - len(content["quality"])
+    out = {**content, "health": {**analysis.health, "hidden": hidden}}
+    return {**out, "overview": size} if size else out
 
 
 def _tell(job: Job, step: str) -> None:

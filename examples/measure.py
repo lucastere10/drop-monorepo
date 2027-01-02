@@ -43,6 +43,8 @@ from core.services.report import numbers
 from core.services.report.chat import Agent
 from core.services.report.compose import compose
 from core.services.report.facts import fill
+from core.services.report.overview import overview
+from core.services.report.service import with_facts
 from core.services.report.tables import describe_tables
 from django.conf import settings
 from tests import support_desk
@@ -64,7 +66,8 @@ class Company:
     def __init__(self, tables: dict[str, pd.DataFrame], manifest: dict | None):
         self.tables, self.manifest = tables, manifest
         self.analysis = analyze(tables, manifest)
-        self.content = compose(None, self.analysis.findings, self.analysis.quality, []).content
+        written = compose(None, self.analysis.findings, self.analysis.quality, []).content
+        self.content = with_facts(written, self.analysis, overview(tables, manifest))
         self.candidates = {
             "findings": self.analysis.findings,
             **describe_tables(tables, manifest),
