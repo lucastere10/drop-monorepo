@@ -17,6 +17,10 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        # They hold what the AI wrote about an analysis that is going away.
+        migrations.RunSQL(
+            "DELETE FROM workers_job WHERE analysis_id IS NOT NULL", migrations.RunSQL.noop
+        ),
         migrations.AlterField(
             model_name="job",
             name="analysis",
