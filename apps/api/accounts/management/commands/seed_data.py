@@ -5,8 +5,6 @@ from accounts.models import ActionCost, Tier
 DEFAULT_COSTS = [
     ("analysis.upload", 1, "Upload e profiling"),
     ("ai.overview", 5, "Overview em linguagem natural"),
-    ("ai.insights", 10, "Geração de insights"),
-    ("ai.chart", 8, "Geração de gráfico"),
     ("ai.chat_message", 3, "Mensagem de chat"),
 ]
 

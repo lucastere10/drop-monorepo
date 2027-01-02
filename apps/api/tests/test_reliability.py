@@ -11,7 +11,6 @@ from pathlib import Path
 import httpx
 import pytest
 from django.contrib.auth import get_user_model
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 from drop_ai.client import LLMClient
 from drop_ai.errors import ModelUnavailableError, classify_http_error
@@ -19,14 +18,16 @@ from drop_ai.registry import build_registry_from_mapping
 from rest_framework.test import APIClient
 
 from accounts.models import ActionCost, CreditTransaction
-from core.models import Analysis, Conversation, Message, UploadedFile
+from core.models import ProtectedUpload, Report, ReportMessage
+from core.services.report.compose import compose
 from setup.json_log import JsonFormatter
+from tests.masked import people, send
 from workers.models import Job
 from workers.services.dispatch import enqueue_job
 from workers.services.lifecycle import fail_stale_jobs
 from workers.services.runner import run_job
 
-OK = {"content": '{"answer": "ok", "charts": []}', "provider": "fake", "model": "fake"}
+OK = {"content": "Não consultei.", "provider": "fake", "model": "fake"}
 
 
 class _LLM:
@@ -61,24 +62,26 @@ def user(db):
 
 
 @pytest.fixture
-def chat_job(user):
-    """A charged chat job waiting in the queue. on_commit never fires inside the test."""
-    file = UploadedFile.objects.create(
-        user=user, original_name="a.csv", size_bytes=1, storage_key="k"
-    )
-    analysis = Analysis.objects.create(user=user, uploaded_file=file, title="a", summary={})
+def chat_job(user, settings, tmp_path):
+    """A charged question waiting in the queue. on_commit never fires inside the test."""
+    settings.LOCAL_STORAGE_ROOT = tmp_path
+    client = APIClient()
+    client.force_authenticate(user=user)
+    upload = ProtectedUpload.objects.get(pk=send(client, people()).json()["id"])
+    report = upload.reports.get()
+    report.content = compose(None, [], [], []).content
+    report.save()
     return enqueue_job(
         user=user,
-        job_type="ai_chat",
-        payload={"analysis_id": str(analysis.id), "message": "qual a média?"},
+        job_type="ai_report_chat",
+        payload={"report_id": str(report.id), "question": "qual a média?"},
         credit_action="ai.chat_message",
-        analysis=analysis,
     )
 
 
 def _deliver(worker, job, retry_count):
     return worker.post(
-        "/internal/workers/ai_chat/",
+        f"/internal/workers/{job.job_type}/",
         {"job_id": str(job.id)},
         format="json",
         HTTP_X_CLOUDTASKS_TASKRETRYCOUNT=str(retry_count),
@@ -92,7 +95,7 @@ def _refunds(job):
 
 
 def _use(monkeypatch, llm):
-    monkeypatch.setattr("workers.services.runner.get_llm_client", lambda: llm)
+    monkeypatch.setattr("workers.services.llm_factory.get_llm_client", lambda: llm)
     return llm
 
 
@@ -119,7 +122,7 @@ def test_transient_failure_is_retried_without_refund_or_repeated_question(
     second = _deliver(worker, chat_job, 1)
     assert second.status_code == 200
     assert second.json()["status"] == "succeeded"
-    assert Message.objects.filter(role=Message.Role.USER).count() == 1
+    assert ReportMessage.objects.filter(role=ReportMessage.Role.USER).count() == 1
 
 
 def test_last_attempt_fails_and_refunds_once(worker, chat_job, monkeypatch):
@@ -150,19 +153,32 @@ def test_job_cut_short_is_taken_over_by_the_next_attempt(chat_job, monkeypatch):
     assert chat_job.status == Job.Status.SUCCEEDED
 
 
+def test_a_job_of_the_old_version_fails_and_gives_the_credits_back(worker, user):
+    job = enqueue_job(
+        user=user, job_type="ai_insights", payload={}, credit_action="ai.chat_message"
+    )
+    resp = _deliver(worker, job, 0)
+    assert resp.status_code == 200 and resp.json()["status"] == "failed"
+    job.refresh_from_db()
+    assert job.error == "Unknown job type: ai_insights"
+    assert _refunds(job) == 1
+
+
 @pytest.mark.django_db(transaction=True)
-def test_queue_down_fails_the_job_instead_of_leaving_it_waiting(user, monkeypatch):
+def test_queue_down_fails_the_job_instead_of_leaving_it_waiting(
+    user, monkeypatch, settings, tmp_path
+):
     class Down:
         def enqueue(self, job):
             raise RuntimeError("queue down")
 
+    settings.LOCAL_STORAGE_ROOT = tmp_path
     monkeypatch.setattr("workers.services.dispatch.get_queue", Down)
     client = APIClient()
     client.force_authenticate(user=user)
-    file = SimpleUploadedFile("s.csv", b"a,b\n1,2\n", content_type="text/csv")
-    resp = client.post("/api/analyses/", {"file": file}, format="multipart")
+    resp = send(client, people())
     assert resp.status_code == 201
-    job = Job.objects.get(pk=resp.json()["overview_job_id"])
+    job = Job.objects.get(pk=Report.objects.get(pk=resp.json()["report_id"]).job_id)
     assert job.status == Job.Status.FAILED
     assert _refunds(job) == 1
 
@@ -180,11 +196,11 @@ def test_abandoned_job_ends_when_the_user_asks_for_it(user, chat_job):
 
 def test_chat_sends_the_latest_messages(chat_job, monkeypatch):
     llm = _use(monkeypatch, _LLM(OK))
-    conversation = Conversation.objects.create(analysis=chat_job.analysis)
+    report = Report.objects.get()
     for n in range(30):
-        Message.objects.create(conversation=conversation, role="assistant", content=f"m{n}")
+        ReportMessage.objects.create(report=report, role="assistant", content=f"m{n}")
     run_job(str(chat_job.id))
-    sent = [m["content"] for m in llm.requests[0]["messages"][1:]]
+    sent = [m["content"] for m in llm.requests[0]["messages"][2:]]
     assert sent[-2:] == ["m29", "qual a média?"]
     assert "m0" not in sent
 
@@ -211,6 +227,12 @@ def test_llm_timeout_goes_to_the_next_model_and_counts_as_transient():
         client.complete({"use": "chat", "messages": []})
     assert openai.calls == 1
     assert caught.value.transient  # even though the last model was only missing its key
+
+
+def test_health_checks_the_database(db, client):
+    resp = client.get("/health/")
+    assert resp.status_code == 200
+    assert resp.json()["status"] == "ok"
 
 
 def test_uptime_check_does_not_touch_the_database(client):

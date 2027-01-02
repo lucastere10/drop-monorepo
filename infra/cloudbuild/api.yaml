@@ -17,10 +17,6 @@ substitutions:
   _API_BASE_URL: "https://api.drop.example.com"
   _ALLOWED_HOSTS: "*"
   _EMAIL_FROM: "onboarding@resend.dev"
-  _LLM_OVERVIEW: openai:gpt-5.6-luna
-  _LLM_INSIGHTS: openai:gpt-5.6-luna
-  _LLM_CHAT: openai:gpt-5.6-luna
-  _LLM_CHARTS: openai:gpt-5.6-luna
   _CLOUD_TASKS_QUEUE: drop-jobs
   _UPLOADS_BUCKET: drop-uploads
 
@@ -118,5 +114,5 @@ steps:
           --execution-environment=gen2 \
           --add-volume=name=uploads,type=cloud-storage,bucket=${_UPLOADS_BUCKET} \
           --add-volume-mount=volume=uploads,mount-path=/data/uploads \
-          --set-env-vars="^|^DROP_ENV=${_DROP_ENV}|WEB_BASE_URL=${_WEB_BASE_URL}|API_BASE_URL=${_API_BASE_URL}|ALLOWED_HOSTS=${_ALLOWED_HOSTS}|EMAIL_FROM=${_EMAIL_FROM}|GCP_PROJECT=${PROJECT_ID}|GCP_LOCATION=${_REGION}|CLOUD_TASKS_QUEUE=${_CLOUD_TASKS_QUEUE}|LLM_OVERVIEW=${_LLM_OVERVIEW}|LLM_INSIGHTS=${_LLM_INSIGHTS}|LLM_CHAT=${_LLM_CHAT}|LLM_CHARTS=${_LLM_CHARTS}" \
+          --set-env-vars="^|^DROP_ENV=${_DROP_ENV}|WEB_BASE_URL=${_WEB_BASE_URL}|API_BASE_URL=${_API_BASE_URL}|ALLOWED_HOSTS=${_ALLOWED_HOSTS}|EMAIL_FROM=${_EMAIL_FROM}|GCP_PROJECT=${PROJECT_ID}|GCP_LOCATION=${_REGION}|CLOUD_TASKS_QUEUE=${_CLOUD_TASKS_QUEUE}" \
           --set-secrets=/secrets/drop.env=drop-env:latest
