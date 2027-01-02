@@ -1,6 +1,10 @@
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 import { fillFacts, formatCount } from "@/components/report/facts"
+import { Health } from "@/components/report/health"
+import { Overview } from "@/components/report/overview"
+import { Section } from "@/components/report/section"
+import { Summary } from "@/components/report/summary"
 import type { ChartType, Finding, Report } from "@/lib/contracts"
 import { cn } from "@/lib/utils"
 
@@ -48,8 +52,9 @@ export function ReportView({
   source,
   className,
 }: ReportViewProps) {
-  const { blocks, findings, quality, next_steps: nextSteps } = report
+  const { blocks, findings, quality, overview, health, next_steps: nextSteps } = report
   const text = (value: string) => <FilledText text={value} findings={findings} />
+  const first = overview ? 2 : 1
 
   return (
     <article className={cn("mx-auto w-full max-w-[44.5rem] px-5 print:max-w-none print:px-0", className)}>
@@ -57,50 +62,63 @@ export function ReportView({
         DRO/P
       </p>
 
-      <header className="report-enter">
-        <h1 className="font-bebas text-balance text-5xl leading-[0.95] tracking-wide sm:text-6xl print:text-5xl">
-          {text(report.headline)}
-        </h1>
-        <p className="mt-5 max-w-[60ch] text-pretty text-lg leading-relaxed">
-          {text(report.summary)}
-        </p>
-        {source ? <p className="mt-4 text-sm text-muted-foreground">{source}</p> : null}
-      </header>
+      <Summary report={report} text={text} source={source} />
 
-      {blocks.map((block, i) => {
-        const finding = findings.find((f) => f.id === block.finding_id)
-        return (
-          <Section
-            key={block.id}
-            id={block.id}
-            order={i + 1}
-            title={text(block.title)}
-            actions={blockActions?.(block.id, i)}
-            fresh={freshBlocks?.has(block.id)}
-          >
-            <p className="mt-2 max-w-[65ch] text-pretty leading-relaxed">{text(block.text)}</p>
-            {finding ? (
-              <figure className="mt-6">
-                {renderChart ? renderChart(finding) : <ChartPlace finding={finding} />}
-                <figcaption className="mt-3 space-y-1 text-sm text-muted-foreground">
-                  {finding.caveats.map((caveat) => (
-                    <p key={caveat}>{CAVEATS[caveat]}</p>
-                  ))}
-                  <p className="font-mono text-[11px]">
-                    {finding.kind === "requested"
-                      ? "Gráfico pedido no chat, direto dos dados"
-                      : `Base: ${formatCount(finding.n)} ${finding.n === 1 ? "linha" : "linhas"}`}
-                    {finding.scope ? ` · só ${finding.scope.label}: ${finding.scope.value}` : null}
-                  </p>
-                </figcaption>
-              </figure>
-            ) : null}
-          </Section>
-        )
-      })}
+      {overview ? (
+        <Section order={1} title="Panorama">
+          <Overview overview={overview} />
+        </Section>
+      ) : null}
 
-      {quality.length > 0 ? (
-        <Section order={blocks.length + 1} title="Ressalvas sobre os dados" canSplit>
+      {blocks.length > 0 ? (
+        <div id="achados" className="scroll-mt-11">
+          {blocks.map((block, i) => {
+            const finding = findings.find((f) => f.id === block.finding_id)
+            return (
+              <Section
+                key={block.id}
+                id={block.id}
+                order={i + first}
+                title={text(block.title)}
+                actions={blockActions?.(block.id, i)}
+                fresh={freshBlocks?.has(block.id)}
+                moves
+              >
+                <p className="mt-2 max-w-[65ch] text-pretty leading-relaxed">{text(block.text)}</p>
+                {finding ? (
+                  <figure className="mt-6">
+                    {renderChart ? renderChart(finding) : <ChartPlace finding={finding} />}
+                    <figcaption className="mt-3 space-y-1 text-sm text-muted-foreground">
+                      {finding.caveats.map((caveat) => (
+                        <p key={caveat}>
+                          {caveat === "depends_on_quality_issue" && health ? (
+                            <DependsOnHealth />
+                          ) : (
+                            CAVEATS[caveat]
+                          )}
+                        </p>
+                      ))}
+                      <p className="font-mono text-[11px]">
+                        {finding.kind === "requested"
+                          ? "Gráfico pedido no chat, direto dos dados"
+                          : `Base: ${formatCount(finding.n)} ${finding.n === 1 ? "linha" : "linhas"}`}
+                        {finding.scope ? ` · só ${finding.scope.label}: ${finding.scope.value}` : null}
+                      </p>
+                    </figcaption>
+                  </figure>
+                ) : null}
+              </Section>
+            )
+          })}
+        </div>
+      ) : null}
+
+      {health ? (
+        <Section id="saude" order={blocks.length + first} title="Saúde dos dados" canSplit>
+          <Health health={health} quality={quality} />
+        </Section>
+      ) : quality.length > 0 ? (
+        <Section id="ressalvas" order={blocks.length + first} title="Ressalvas sobre os dados" canSplit>
           <ul className="mt-3 divide-y divide-border">
             {quality.map((issue) => (
               <li
@@ -119,7 +137,7 @@ export function ReportView({
       ) : null}
 
       {nextSteps.length > 0 ? (
-        <Section order={blocks.length + 2} title="Próximos passos">
+        <Section id="passos" order={blocks.length + first + 1} title="Próximos passos">
           <ul className="mt-3 divide-y divide-border">
             {nextSteps.map((step) => (
               <li key={step} className="py-3 print:py-1 print:text-sm">
@@ -133,44 +151,18 @@ export function ReportView({
   )
 }
 
-function Section({
-  id,
-  order,
-  title,
-  actions,
-  fresh = false,
-  canSplit = false,
-  children,
-}: {
-  id?: string
-  order: number
-  title: ReactNode
-  actions?: ReactNode
-  fresh?: boolean
-  /** A long list may go on in the next page. Everything else stays in one piece. */
-  canSplit?: boolean
-  children: ReactNode
-}) {
+function DependsOnHealth() {
   return (
-    <section
-      id={id}
-      data-fresh={fresh || undefined}
-      className={cn(
-        "report-section group/section relative mt-12 scroll-mt-4 pt-8 print:mt-4 print:pt-4",
-        !canSplit && "break-inside-avoid"
-      )}
-      style={{ "--order": order, viewTransitionName: id && `block-${id}` } as CSSProperties}
-    >
-      <div className="report-enter">
-        <div className="flex items-start justify-between gap-4">
-          <h2 className="break-after-avoid text-balance text-xl font-semibold leading-snug">
-            {title}
-          </h2>
-          {actions ? <div className="-mt-1 shrink-0 print:hidden">{actions}</div> : null}
-        </div>
-        {children}
-      </div>
-    </section>
+    <>
+      Usa dados com problema. Veja em{" "}
+      <a
+        href="#saude"
+        className="underline decoration-border underline-offset-4 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 print:no-underline"
+      >
+        Saúde dos dados
+      </a>
+      .
+    </>
   )
 }
 

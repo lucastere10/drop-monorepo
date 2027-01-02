@@ -10,6 +10,7 @@ import { useAuth } from "@/components/auth-provider"
 import { BlockActions } from "@/components/report/block-actions"
 import { ChatPanel, SignInToAsk } from "@/components/report/chat-panel"
 import { FindingChart } from "@/components/report/charts/finding-chart"
+import { ReportBar } from "@/components/report/report-bar"
 import { ReportView } from "@/components/report/report-view"
 import { ReportWriting } from "@/components/report/report-writing"
 import { ShareStrip } from "@/components/report/share-strip"
@@ -17,6 +18,7 @@ import { SiteHeader } from "@/components/site-header"
 import { prefersReducedMotion } from "@/lib/motion"
 import { deleteOriginals, loadOriginals } from "@/lib/originals"
 import { hasTokens, reveal, revealAll } from "@/lib/real-names"
+import { reportParts } from "@/lib/report-health"
 import { formatDay, formatMoment, request, RequestError, type ReportDetail } from "@/lib/reports"
 import { cn } from "@/lib/utils"
 
@@ -161,6 +163,7 @@ export default function ReportPage() {
   return (
     <Page
       aside={chatOpen}
+      parts={reportParts(shown)}
       actions={
         <>
           {report.can_undo ? (
@@ -273,6 +276,7 @@ function withTransition(update: () => void) {
 }
 
 function Page({
+  parts,
   actions,
   strip,
   aside = false,
@@ -280,6 +284,8 @@ function Page({
 }: {
   /** The chat is open: leave room for it. */
   aside?: boolean
+  /** For the index, when there is a report to show. */
+  parts?: { id: string; label: string }[]
   actions?: ReactNode
   strip?: ReactNode
   children: ReactNode
@@ -288,14 +294,8 @@ function Page({
     <div className={cn(aside && "max-lg:pb-[80svh] lg:pr-100 print:p-0")}>
       <div className="print:hidden">
         <SiteHeader />
-        {actions ? (
-          <div role="toolbar" aria-label="Relatório" className="border-b border-border">
-            <div className="mx-auto flex h-11 max-w-[44.5rem] items-center justify-between gap-5 overflow-x-auto whitespace-nowrap px-5 text-sm sm:justify-end">
-              {actions}
-            </div>
-          </div>
-        ) : null}
       </div>
+      {parts ? <ReportBar parts={parts} actions={actions} aside={aside} /> : null}
       {strip}
       <main className="py-12 pb-24 sm:py-16 print:py-0">{children}</main>
     </div>

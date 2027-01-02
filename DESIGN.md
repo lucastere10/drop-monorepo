@@ -57,6 +57,11 @@ components:
   section-label:
     textColor: "{colors.ink-soft}"
     typography: "{typography.label}"
+  grade-card:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.mist}"
+    padding: "16px"
+    width: "176px"
 ---
 
 # Design System: DRO/P
@@ -153,6 +158,22 @@ Separadas por um fio de 1 px, texto à esquerda e contagem em mono à direita.
 ### Coluna protegida (assinatura)
 
 Uma coluna de planilha com nome, ícone e três valores. Exposta: vermelho, alerta e um tremor curto. Protegida: uma tarja passa por cima de cada valor e deixa o código no lugar, com o sinal de verificado.
+
+### Índice do relatório
+
+Uma linha que fica no alto enquanto a página rola: Resumo, Achados, Saúde dos dados e Próximos passos. São âncoras, não abas: o relatório é um documento só, e tudo vai para o PDF. A parte que está sendo lida fica em tinta, com um traço de 2 px embaixo. O índice se alinha ao texto, e as ações do relatório (compartilhar, salvar) ao cabeçalho. Em janela estreita as ações ganham uma linha própria, que sai com a rolagem. No celular cada parte mostra só a palavra principal. Não é impresso.
+
+### Cartão da nota (assinatura)
+
+O único bloco cheio de tinta na leitura: "Saúde dos dados", a nota de A a E em Bebas e uma frase com o motivo. Fica ao lado da manchete e leva à parte de saúde. Não muda de cor com a nota: a letra e a frase dizem tudo. No papel vira um contorno de 1 px, porque o navegador pode não imprimir fundos.
+
+### Panorama
+
+Números em Bebas de 36 px com o rótulo embaixo, e uma linha baixa do período, em tinta. O destaque marca só os pontos com número. Diz que conta todos os dados, porque o chat pode ter mudado o foco do resto.
+
+### Linha de problema
+
+Mensagem, barra, percentual e contagem. Todas as barras têm a mesma escala, escrita ao lado do primeiro grupo, e a menor ainda aparece. A barra é feita de bordas, para sair em qualquer impressão. A linha inteira abre a lista de onde está o problema ("Ver quais"), que não é impressa. O que passou leva o sinal de verificado; o que não deu para conferir, um círculo tracejado.
 
 ### Bloco do relatório
 
