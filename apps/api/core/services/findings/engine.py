@@ -12,10 +12,11 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from core.services.findings import dataset, stats
+from core.services.findings import dataset, stats, words
 from core.services.findings.candidate import Candidate, Search
 from core.services.findings.concentration import concentration
 from core.services.findings.dataset import Column
+from core.services.findings.health import health
 from core.services.findings.pairs import (
     determines,
     group_measures,
@@ -23,7 +24,7 @@ from core.services.findings.pairs import (
     in_bins,
     measure_pairs,
 )
-from core.services.findings.quality import Issue, find_issues
+from core.services.findings.quality import Doubt, Issue, check, write
 from core.services.findings.timeline import over_time
 
 ALPHA = 0.01
@@ -35,6 +36,8 @@ class Analysis:
     quality: list[dict]
     # How many crossings were tried. The p-values are corrected for this number.
     tests: int
+    # The grade of the data, what passed and what could not be checked, as in the report contract.
+    health: dict
 
 
 def analyze(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> Analysis:
@@ -43,7 +46,10 @@ def analyze(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> An
     Findings follow contracts/finding.schema.json and come ordered by strength.
     """
     data = dataset.build({t: df for t, df in tables.items() if len(df)}, manifest)
-    issues = find_issues(data)
+    checks = check(data)
+    for name in sorted(t for t, df in tables.items() if not len(df)):
+        what, why = f"a tabela {words.label(name)}", "ela veio sem linhas"
+        checks.doubts.append(Doubt("empty_values", what, why, 2))
     search = Search(data)
     for detector in (measure_pairs, group_pairs, group_measures, over_time, concentration):
         detector(search)
@@ -56,12 +62,13 @@ def analyze(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> An
     kept = _once(search, solid)
     findings, taken = [], set()
     for candidate, p in sorted(kept, key=lambda o: (-round(o[0].strength, 4), o[0].id)):
-        finding = _write(data, candidate, p, issues)
+        finding = _write(data, candidate, p, checks.issues)
         if finding["id"] in taken:  # Two names that only differ in accents or symbols.
             finding["id"] += f":{len(taken)}"
         taken.add(finding["id"])
         findings.append(finding)
-    return Analysis(findings, [issue.write() for issue in issues], search.tests)
+    quality = [write(data, issue) for issue in checks.issues]
+    return Analysis(findings, quality, search.tests, health(checks))
 
 
 def _write(data: dataset.Dataset, candidate: Candidate, p: float, issues: list[Issue]) -> dict:
@@ -93,7 +100,7 @@ def _caveats(data: dataset.Dataset, candidate: Candidate, issues: list[Issue]) -
     if candidate.kind in ("threshold", "relation"):
         out.append("not_a_cause")
     if any(
-        i.code != "empty_values" and used & set(i.columns) and i.count >= 0.05 * i.total
+        i.code != "empty_values" and i.level and used & set(i.columns) and i.share >= 0.05
         for i in issues
     ):
         out.append("depends_on_quality_issue")

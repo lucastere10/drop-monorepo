@@ -226,7 +226,10 @@ def test_masked_upload_gives_the_same_answer(shop, shop_result, tmp_path):
         tables[table["id"]] = pd.read_csv(path)
     result = analyze(tables, manifest)
     assert result.findings == shop_result.findings
-    assert result.quality == shop_result.quality
+    # Only the codes shown differ: the CPF is masked in one of them.
+    for masked, real in zip(result.quality, shop_result.quality, strict=True):
+        assert masked | {"rows": {}} == real | {"rows": {}}
+        assert len(masked["rows"]["values"]) == len(real["rows"]["values"])
 
     data = dataset.build(tables)  # Codes are recognised without the manifest too.
     assert {data.columns["clientes", c].role for c in MASKS} == {"identifier"}
