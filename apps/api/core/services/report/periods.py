@@ -112,11 +112,32 @@ class SameDays:
         )
         return f"de {first} a {last} de cada ano"
 
-    def rows(self, days: pd.Series) -> pd.Series:
-        month = days.dt.month if self.kind == "year" else 1
-        place = month * 100 + days.dt.day
-        low, high = (m * 100 + d for m, d in (self.since, self.until))
-        return (place >= low) & (place <= high)
+    def where(self, column: str) -> str:
+        """The same, in SQL."""
+        name = _quoted(column)
+        if self.kind == "month":
+            return f"day({name}) BETWEEN {self.since[1]} AND {self.until[1]}"
+        first, last = (f"'{month:02d}-{day:02d}'" for month, day in (self.since, self.until))
+        return f"strftime({name}, '%m-%d') BETWEEN {first} AND {last}"
+
+
+def _quoted(name: str) -> str:
+    return '"' + name.replace('"', '""') + '"'
+
+
+def only_same_days(sql: str, days: dict[str, SameDays]) -> str:
+    """The query with each of these tables, as in "pedidos.data", cut to the days in common."""
+    filters: dict[str, list[str]] = {}
+    for name, same in days.items():
+        table, column = name.rsplit(".", 1)
+        filters.setdefault(table, []).append(same.where(column))
+    cut = ", ".join(
+        f"{_quoted(table)} AS (\n  SELECT * FROM {_quoted(table)}\n  WHERE {' AND '.join(parts)}\n)"
+        for table, parts in filters.items()
+    )
+    # A query that already starts with WITH gets one more part in front.
+    rest = re.sub(r"^\s*with\b\s*", "", sql, count=1, flags=re.IGNORECASE)
+    return f"WITH {cut}{', ' if rest != sql else chr(10)}{rest.strip()}"
 
 
 def same_days(cover: Coverage, kind: str) -> SameDays | None:

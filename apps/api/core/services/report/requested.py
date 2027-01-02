@@ -50,12 +50,16 @@ def build(
     if kind == "scatter" and not all(_number(r[0]) for r in rows):
         raise ChartRefused("Na dispersão, x e y são números.")
 
+    names = _period_names(result.columns[0], x[0], rows, sql) if kind != "scatter" else {}
+    if names and kind != "line":
+        x = (x[0], "text")
     chosen = {words.plain(h) for h in highlight}
     data = []
     for row in rows:
-        point = {"x": row[0] if kind in ("line", "scatter") else str(row[0]), "y": row[1]}
+        name = names.get(row[0], str(row[0]))
+        point = {"x": row[0] if kind in ("line", "scatter") else name, "y": row[1]}
         if kind == "heatmap":
-            point = {"x": str(row[0]), "y": str(row[1]), "value": row[2]}
+            point = {"x": name, "y": str(row[1]), "value": row[2]}
         if chosen & {words.plain(v) for v in row[: width - 1]}:
             point["highlight"] = True
         data.append(point)
@@ -77,19 +81,31 @@ def build(
         "strength": 0,
         "p_value": None,
         "n": len(rows),
-        "facts": _facts(rows, kind, x, y, cell),
+        "facts": _facts(rows, kind, x, y, cell, names),
         "chart": chart,
         "caveats": [],
     }
 
 
-def _facts(rows: list[list], kind: str, x, y, cell) -> list[dict]:
-    monthly = kind == "line" and all(str(r[0])[8:10] == "01" for r in rows)
+def _period_names(column: str, label: str, rows: list[list], sql: str) -> dict:
+    """How people say a year or a month that came from the query as 2025 or 2025-01-01."""
+    values = [r[0] for r in rows]
+    called = {*words.tokens(column), *words.tokens(label)} & words.YEAR_WORDS
+    if called and all(isinstance(v, int) and 1900 <= v <= 2100 for v in values):
+        return {v: str(v) for v in values}
+    if not all(_day(v) and v[8:10] == "01" for v in values):
+        return {}
+    # Two Januaries are also the first days of two years: the query says which one it is.
+    if "'year'" in sql.lower() and all(v[5:7] == "01" for v in values):
+        return {v: v[:4] for v in values}
+    return {v: words.day(date.fromisoformat(v[:10]), whole_month=True) for v in values}
 
+
+def _facts(rows: list[list], kind: str, x, y, cell, names: dict) -> list[dict]:
     def name(value, format: str) -> tuple[str, str]:
         """A number or a date on the x axis keeps its format. The rest is text."""
-        if monthly:
-            return words.day(date.fromisoformat(value[:10]), whole_month=True), "text"
+        if value in names:
+            return names[value], "text"
         if format == "date" and _day(value):
             return value, "date"
         return (value, format) if _number(value) and format != "text" else (str(value), "text")
@@ -104,10 +120,11 @@ def _facts(rows: list[list], kind: str, x, y, cell) -> list[dict]:
     for i, row in enumerate(shown, start=1):
         value, format = name(row[0], "date" if kind == "line" else x[1])
         out.append(fact(f"x_{i}", x[0], value, format))
-        label = f"{y[0]}: {row[0]}"
+        label = f"{y[0]}: {names.get(row[0], row[0])}"
         if kind == "heatmap":
             out.append(fact(f"group_{i}", y[0], str(row[1]), "text"))
-            out.append(fact(f"y_{i}", f"{cell[0]}: {row[0]}, {row[1]}", row[2], cell[1]))
+            at = f"{names.get(row[0], row[0])}, {row[1]}"
+            out.append(fact(f"y_{i}", f"{cell[0]}: {at}", row[2], cell[1]))
         else:
             out.append(fact(f"y_{i}", label, row[1], y[1]))
     return out
