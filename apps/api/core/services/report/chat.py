@@ -78,7 +78,9 @@ nela. Só use outra conta, como pagamentos, se a pessoa pedir.
 - Os textos podem ter grafias diferentes para a mesma coisa. Veja os problemas conhecidos.
 
 PARA MUDAR O RELATÓRIO, use edit_report.
-- Só mude o que a pessoa pediu.
+- Só mude o que a pessoa pediu. Pedir para começar por um assunto, ou para destacá-lo, é pôr esse \
+bloco primeiro e manter todos os outros. Só remova um bloco quando ela pedir para tirar, ou para o \
+relatório falar só de uma parte.
 - Para dar foco a uma parte dos dados, como uma região ou um ano, use find_in_part: ela refaz a \
 busca de achados só nessa parte. Depois ponha no relatório os que interessam.
 - Para um gráfico que não existe, use make_chart e depois edit_report com add_block.
