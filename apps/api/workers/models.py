@@ -21,13 +21,6 @@ class Job(models.Model):
         null=True,
         blank=True,
     )
-    analysis = models.ForeignKey(
-        "core.Analysis",
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
-        related_name="jobs",
-    )
     job_type = models.CharField(max_length=64, db_index=True)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.QUEUED)
     payload = models.JSONField(default=dict, blank=True)

@@ -1,12 +1,10 @@
-import uuid
-
 import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from rest_framework.test import APIClient
 
 from accounts.models import CreditTransaction, Tier, User
-from core.models import Analysis, UploadedFile
+from core.models import Report
 
 
 def _user(email: str, *, staff: bool = False, superuser: bool = False) -> User:
@@ -29,22 +27,6 @@ def _client(user: User | None = None) -> APIClient:
     if user is not None:
         client.force_authenticate(user=user)
     return client
-
-
-def _analysis(*, user: User | None, title: str) -> Analysis:
-    uploaded = UploadedFile.objects.create(
-        user=user,
-        original_name="dados.csv",
-        size_bytes=12,
-        storage_key=f"uploads/{uuid.uuid4()}.csv",
-    )
-    return Analysis.objects.create(
-        user=user,
-        uploaded_file=uploaded,
-        title=title,
-        n_rows=4,
-        n_cols=2,
-    )
 
 
 @pytest.fixture
@@ -76,29 +58,25 @@ def test_me_includes_is_staff(db, staff, regular):
     assert regular_me.json()["is_staff"] is False
 
 
-def test_staff_lists_users_and_anonymous_analysis(db, staff):
-    _analysis(user=None, title="sem dono")
+def test_staff_sees_the_reports_and_who_made_them(db, staff, regular):
+    Report.objects.create(title="sem dono", source="a.csv", content={"headline": "x"})
+    Report.objects.create(title="com dono", user=regular, is_public=True)
     client = _client(staff)
 
-    users = client.get("/api/admin/users/")
-    assert users.status_code == 200
-    emails = {row["email"] for row in users.json()}
-    assert "staff@example.com" in emails
+    users = {row["email"]: row for row in client.get("/api/admin/users/").json()}
+    assert users["regular@example.com"]["report_count"] == 1
+    assert users["staff@example.com"]["report_count"] == 0
 
-    analyses = client.get("/api/admin/analyses/")
-    assert analyses.status_code == 200
-    rows = analyses.json()
-    anon = next(row for row in rows if row["title"] == "sem dono")
-    assert anon["is_anonymous"] is True
-    assert anon["user_email"] is None
-    assert "storage_key" not in anon
-    assert "summary" not in anon
+    rows = {row["title"]: row for row in client.get("/api/admin/reports/").json()}
+    assert rows["sem dono"]["is_anonymous"] and rows["sem dono"]["user_email"] is None
+    assert rows["com dono"]["user_email"] == "regular@example.com"
+    assert rows["com dono"]["is_public"]
+    # Neither what the report says nor how to open it.
+    assert not {"content", "candidates", "share_token"} & set(rows["com dono"])
 
-    overview = client.get("/api/admin/overview/")
-    assert overview.status_code == 200
-    body = overview.json()
-    assert body["analyses_anonymous"] == 1
-    assert body["users_total"] >= 1
+    body = client.get("/api/admin/overview/").json()
+    assert (body["reports_total"], body["reports_anonymous"]) == (2, 1)
+    assert body["users_total"] == 2
     assert "queued" in body["jobs_by_status"]
 
 
