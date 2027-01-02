@@ -86,6 +86,8 @@ class Dataset:
     levels: dict[tuple[str, str], list[str]] = field(default_factory=dict)
     # Quantity times price, for totals the file already has.
     expected: dict[tuple[str, str], np.ndarray] = field(default_factory=dict)
+    # Columns with more than one spelling, as they were before it was fixed.
+    written: dict[tuple[str, str], pd.Series] = field(default_factory=dict)
 
     def size(self, table: str) -> int:
         return len(self.tables[table])
@@ -158,7 +160,7 @@ class Dataset:
 
 def build(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> Dataset:
     described = {t["id"]: t["columns"] for t in (manifest or {}).get("tables", [])}
-    frames, columns, spellings = {}, {}, []
+    frames, columns, spellings, written = {}, {}, [], {}
     for table in sorted(tables):
         about = {c["name"]: c for c in described.get(table, [])}
         df = _typed(tables[table], about)
@@ -171,6 +173,7 @@ def build(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> Data
             if column.role in ("group", "place"):
                 unified, rows = _unify_spelling(df[name])
                 if len(rows):
+                    written[column.key] = df[name]
                     df[name] = unified
                     spellings.append(Spelling(table, name, rows))
         frames[table] = df
@@ -179,7 +182,7 @@ def build(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> Data
         for key in ((link.child, link.child_column), (link.parent, link.parent_column)):
             if columns[key].role == "measure":
                 columns[key] = Column(*key, "identifier", "text", words.label(key[1]))
-    data = Dataset(frames, columns, links, spellings)
+    data = Dataset(frames, columns, links, spellings, written=written)
     for column in columns.values():
         _encode(data, column)
     _add_revenue(data)
@@ -305,7 +308,7 @@ def keys(values: pd.Series) -> pd.Series:
     return values.astype("string").str.strip().str.casefold()
 
 
-def _entity(table: str, column: str) -> str:
+def entity(table: str, column: str) -> str:
     """What a key names: `pedidos.id`, `id_pedido` and `pedidoId` are all about `pedido`."""
     rest = [words.singular(w) for w in words.tokens(column) if w not in words.GENERIC_ID_WORDS]
     return " ".join(rest or [words.singular(w) for w in words.tokens(table)])
@@ -332,12 +335,12 @@ def find_links(
             if child == parent or c_number != p_number:
                 continue
             inside = len(c_set & p_set) / len(c_set)
-            named = _entity(child, child_name) == _entity(parent, parent_name)
+            named = entity(child, child_name) == entity(parent, parent_name)
             # Small whole numbers fit inside any list of ids, so numbers need the name to agree.
             enough = inside >= 0.5 if named else inside >= 0.9 and not c_number and len(c_set) >= 5
             if not enough or (c_column.role == "measure" and not named):
                 continue
-            own_key = _entity(parent, parent_name) == _entity(parent, "id")
+            own_key = entity(parent, parent_name) == entity(parent, "id")
             score = (unique == 1, round(inside, 2), named, own_key, unique)
             options.append((score, Link(child, child_name, parent, parent_name)))
 
@@ -395,10 +398,10 @@ def _add_revenue(data: Dataset) -> None:
         parts = [quantity.key, price.key]
         discount = _named(own, words.DISCOUNT_WORDS)
         if discount and discount.format == "percent":
-            amount = amount * (1 - data.values[discount.key] / 100)
+            amount = amount * (1 - np.nan_to_num(data.values[discount.key]) / 100)
             parts.append(discount.key)
         elif discount and np.nanmax(data.values[discount.key]) <= 1:
-            amount = amount * (1 - data.values[discount.key])
+            amount = amount * (1 - np.nan_to_num(data.values[discount.key]))
             parts.append(discount.key)
         parts = tuple(parts)
         for column in own:
