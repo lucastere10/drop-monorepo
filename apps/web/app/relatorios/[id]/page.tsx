@@ -54,7 +54,12 @@ export default function ReportPage() {
     mutationFn: ({ path = "", method = "POST", body }: Change) =>
       request<ReportDetail>(`${url}${path}`, method, body),
     onMutate: () => setNotice(""),
-    onSuccess: (next) => withTransition(() => client.setQueryData(key, next)),
+    onSuccess: (next, { toTop }) =>
+      withTransition(() => {
+        client.setQueryData(key, next)
+        // Inside the transition, or it would cancel the scroll.
+        if (toTop) window.scrollTo({ top: 0, behavior: "instant" })
+      }),
     onError: (error) => setNotice(error.message),
   })
   const { mutate } = change
@@ -146,7 +151,7 @@ export default function ReportPage() {
       const target = changed.length > 0 ? document.getElementById(changed[0]) : null
       const behavior = prefersReducedMotion() ? "auto" : "smooth"
       if (target) target.scrollIntoView({ behavior, block: "start" })
-      else goToTop()
+      else window.scrollTo({ top: 0, behavior })
     })
   }
 
@@ -182,13 +187,7 @@ export default function ReportPage() {
           {report.is_public ? null : (
             <HeaderButton
               disabled={change.isPending}
-              onClick={() =>
-                mutate(
-                  { method: "PATCH", body: { is_public: true } },
-                  // The bar follows the reader, and the link is at the start of the page.
-                  { onSuccess: goToTop }
-                )
-              }
+              onClick={() => mutate({ method: "PATCH", body: { is_public: true }, toTop: true })}
             >
               Compartilhar
             </HeaderButton>
@@ -273,11 +272,13 @@ export default function ReportPage() {
   )
 }
 
-function goToTop() {
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })
+type Change = {
+  path?: string
+  method?: string
+  body?: unknown
+  /** What changes is at the start of the page, and the reader may be far from it. */
+  toTop?: boolean
 }
-
-type Change = { path?: string; method?: string; body?: unknown }
 
 /** Blocks slide to their new place instead of jumping. */
 function withTransition(update: () => void) {
