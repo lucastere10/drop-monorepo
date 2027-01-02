@@ -46,7 +46,14 @@ example and the types together. `apps/api/tests/test_contracts.py` checks the ex
   code replaces it with the value from `facts`. A digit typed by the AI fails the check.
   Numbers in words (`dez dias`) need the same care: the schema cannot catch them.
 - `blocks` is empty when nothing in the data was strong enough. The report then says so.
-- `quality` lists problems found in the data, with counts computed by code.
+- `quality` lists problems found in the data, with counts computed by code. `effect` says what each
+  one can do to the report, and `rows` says where it is. `rows` leaves the report in the public link.
+- `health` says what was checked: the grade, what passed, and what could not be checked. The grade
+  follows the worst problem, because an average hides it: 37 orders without payment in 4.000 is still
+  99% right. An empty `passed` is never shown as good news.
+- `overview` shows the size of things, always from all the rows, even after the chat gives the report a
+  narrower focus.
+- `health` and `overview` came later. A report without them is valid and still opens.
 
 ## Examples
 

@@ -31,18 +31,96 @@
         "additionalProperties": false,
         "required": ["code", "columns", "count", "total", "message"],
         "properties": {
-          "code": { "enum": ["missing_match", "duplicate", "value_mismatch", "empty_values", "different_spelling"] },
+          "code": { "$ref": "#/$defs/check" },
           "columns": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "table.column" },
           "count": { "type": "integer", "minimum": 1 },
           "total": { "type": "integer", "minimum": 1 },
-          "message": { "type": "string" }
+          "message": { "type": "string" },
+          "effect": {
+            "enum": ["total", "gap", "look"],
+            "description": "total: it can change a sum or a count; gap: something is missing or written in two ways; look: it may be right, and it does not change the grade. Reports made before the health part do not have it"
+          },
+          "rows": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "values"],
+            "properties": {
+              "label": { "type": "string", "description": "What the values are, such as Pedido, or Linha" },
+              "values": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string" } }
+            },
+            "description": "Where the problem is: the first ones, in the order of the file. Never in the public link"
+          }
         }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grade", "reason", "passed", "not_checked", "hidden"],
+      "description": "What was checked in the data. Written by code, never by the AI. Reports made before it do not have it",
+      "properties": {
+        "grade": { "enum": ["A", "B", "C", "D", "E"], "description": "Follows the worst problem, not an average" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "passed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "message"],
+            "properties": { "code": { "$ref": "#/$defs/check" }, "message": { "type": "string", "maxLength": 90 } }
+          },
+          "description": "The most useful to trust the report come first"
+        },
+        "not_checked": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "message"],
+            "properties": { "code": { "$ref": "#/$defs/check" }, "message": { "type": "string", "maxLength": 200 } }
+          },
+          "description": "What should have been checked and could not be, and why"
+        },
+        "hidden": { "type": "integer", "minimum": 0, "description": "Problems found that are not in `quality`, which lists the worst ones" }
+      }
+    },
+    "overview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["figures"],
+      "description": "The size of things, from all the rows. Computed by code. Reports made before it do not have it",
+      "properties": {
+        "figures": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value", "format"],
+            "properties": {
+              "label": { "type": "string", "description": "In small letters: receita, pedidos" },
+              "value": { "type": "number" },
+              "format": { "enum": ["integer", "decimal", "percent", "currency"] }
+            }
+          }
+        },
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "to"],
+          "properties": { "from": { "type": "string", "format": "date" }, "to": { "type": "string", "format": "date" } }
+        },
+        "chart": { "$ref": "finding.schema.json#/properties/chart", "description": "A line: the first figure over time" }
       }
     },
     "next_steps": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/text" } },
     "findings": { "type": "array", "items": { "$ref": "finding.schema.json" }, "description": "The ones of the blocks, and any other that a text cites" }
   },
   "$defs": {
+    "check": {
+      "enum": ["missing_match", "duplicate", "value_mismatch", "impossible_value", "empty_values", "different_spelling", "extreme_value"]
+    },
     "text": {
       "type": "string",
       "minLength": 1,

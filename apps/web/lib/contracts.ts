@@ -127,17 +127,48 @@ export type Finding = {
   )[]
 }
 
+export type CheckCode =
+  | "missing_match"
+  | "duplicate"
+  | "value_mismatch"
+  | "impossible_value"
+  | "empty_values"
+  | "different_spelling"
+  | "extreme_value"
+
 export type QualityIssue = {
-  code:
-    | "missing_match"
-    | "duplicate"
-    | "value_mismatch"
-    | "empty_values"
-    | "different_spelling"
+  code: CheckCode
   columns: string[]
   count: number
   total: number
   message: string
+  /**
+   * total: it can change a sum or a count. gap: something is missing or written in two ways.
+   * look: it may be right, and it does not change the grade.
+   */
+  effect?: "total" | "gap" | "look"
+  /** The first ones, at most 20. Never in the public link. */
+  rows?: { label: string; values: string[] }
+}
+
+/** What was checked in the data. Written by code. */
+export type Health = {
+  /** Follows the worst problem, not an average. */
+  grade: "A" | "B" | "C" | "D" | "E"
+  reason: string
+  /** The most useful to trust the report come first. */
+  passed: { code: CheckCode; message: string }[]
+  not_checked: { code: CheckCode; message: string }[]
+  /** Problems found that are not in `quality`, which lists the worst ones. */
+  hidden: number
+}
+
+/** The size of things, from all the rows. */
+export type Overview = {
+  figures: { label: string; value: number; format: "integer" | "decimal" | "percent" | "currency" }[]
+  period?: { from: string; to: string }
+  /** A line: the first figure over time. */
+  chart?: FindingChart
 }
 
 /** Numbers in `headline`, `summary`, `title` and `text` come as {{finding_id#fact_id}}. */
@@ -146,6 +177,9 @@ export type Report = {
   headline: string
   summary: string
   blocks: { id: string; finding_id: string; title: string; text: string }[]
+  /** Reports made before these two parts do not have them. */
+  overview?: Overview
+  health?: Health
   quality: QualityIssue[]
   next_steps: string[]
   findings: Finding[]

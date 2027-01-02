@@ -28,6 +28,150 @@
       "text": "No {{category_cross:clientes.regiao>produtos.categoria#group}}, {{category_cross:clientes.regiao>produtos.categoria#share}} dos itens são da categoria {{category_cross:clientes.regiao>produtos.categoria#category}}. Nas outras regiões, são {{category_cross:clientes.regiao>produtos.categoria#elsewhere}}."
     }
   ],
+  "overview": {
+    "figures": [
+      {
+        "label": "receita",
+        "value": 2887463.47,
+        "format": "currency"
+      },
+      {
+        "label": "pedidos",
+        "value": 4000,
+        "format": "integer"
+      },
+      {
+        "label": "clientes",
+        "value": 1200,
+        "format": "integer"
+      }
+    ],
+    "period": {
+      "from": "2025-07-01",
+      "to": "2026-12-31"
+    },
+    "chart": {
+      "type": "line",
+      "x": {
+        "label": "Mês",
+        "format": "date"
+      },
+      "y": {
+        "label": "Receita",
+        "format": "currency"
+      },
+      "data": [
+        {
+          "x": "2025-07-01",
+          "y": 183602,
+          "highlight": true
+        },
+        {
+          "x": "2025-08-01",
+          "y": 174563
+        },
+        {
+          "x": "2025-09-01",
+          "y": 175434
+        },
+        {
+          "x": "2025-10-01",
+          "y": 147828
+        },
+        {
+          "x": "2025-11-01",
+          "y": 192547
+        },
+        {
+          "x": "2025-12-01",
+          "y": 158319
+        },
+        {
+          "x": "2026-01-01",
+          "y": 180936
+        },
+        {
+          "x": "2026-02-01",
+          "y": 162610
+        },
+        {
+          "x": "2026-03-01",
+          "y": 196864,
+          "highlight": true
+        },
+        {
+          "x": "2026-04-01",
+          "y": 142810
+        },
+        {
+          "x": "2026-05-01",
+          "y": 158203
+        },
+        {
+          "x": "2026-06-01",
+          "y": 130425
+        },
+        {
+          "x": "2026-07-01",
+          "y": 149546
+        },
+        {
+          "x": "2026-08-01",
+          "y": 154930
+        },
+        {
+          "x": "2026-09-01",
+          "y": 154129
+        },
+        {
+          "x": "2026-10-01",
+          "y": 151388
+        },
+        {
+          "x": "2026-11-01",
+          "y": 143731
+        },
+        {
+          "x": "2026-12-01",
+          "y": 129597,
+          "highlight": true
+        }
+      ],
+      "marks": []
+    }
+  },
+  "health": {
+    "grade": "B",
+    "reason": "São poucos erros. O que mais pesa: pedidos sem pagamento registrado, 0,9% deles.",
+    "passed": [
+      {
+        "code": "missing_match",
+        "message": "Todo item tem um pedido"
+      },
+      {
+        "code": "missing_match",
+        "message": "Todo item tem um produto do catálogo"
+      },
+      {
+        "code": "missing_match",
+        "message": "Todo pagamento tem um pedido"
+      },
+      {
+        "code": "missing_match",
+        "message": "Todo produto tem um fornecedor"
+      },
+      {
+        "code": "duplicate",
+        "message": "Nenhum pedido repetido em Pedidos"
+      },
+      {
+        "code": "impossible_value",
+        "message": "Nenhum valor ou quantidade negativa"
+      }
+    ],
+    "not_checked": [],
+    "hidden": 0
+  },
   "quality": [
     {
       "code": "missing_match",
@@ -37,7 +181,33 @@
       ],
       "count": 37,
       "total": 4000,
-      "message": "Pedidos sem pagamento registrado"
+      "message": "Pedidos sem pagamento registrado",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00303",
+          "P00346",
+          "P00683",
+          "P00741",
+          "P00806",
+          "P00820",
+          "P00885",
+          "P00898",
+          "P00948",
+          "P01153",
+          "P01184",
+          "P01328",
+          "P01381",
+          "P01457",
+          "P01481",
+          "P01562",
+          "P01570",
+          "P01827",
+          "P01877",
+          "P02160"
+        ]
+      }
     },
     {
       "code": "missing_match",
@@ -47,7 +217,33 @@
       ],
       "count": 25,
       "total": 4000,
-      "message": "Pedidos de clientes que não estão no cadastro"
+      "message": "Pedidos de clientes que não estão no cadastro",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00222",
+          "P00249",
+          "P00618",
+          "P01297",
+          "P01515",
+          "P01583",
+          "P01805",
+          "P01902",
+          "P02038",
+          "P02052",
+          "P02068",
+          "P02499",
+          "P02542",
+          "P02593",
+          "P02750",
+          "P02808",
+          "P02838",
+          "P02886",
+          "P02996",
+          "P03036"
+        ]
+      }
     },
     {
       "code": "value_mismatch",
@@ -58,7 +254,31 @@
       ],
       "count": 18,
       "total": 3975,
-      "message": "Pagamentos com valor diferente do pedido"
+      "message": "Pagamentos com valor diferente do pedido",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00227",
+          "P00582",
+          "P00718",
+          "P00722",
+          "P01044",
+          "P01275",
+          "P01464",
+          "P01495",
+          "P02308",
+          "P02452",
+          "P02624",
+          "P02866",
+          "P03336",
+          "P03383",
+          "P03470",
+          "P03650",
+          "P03698",
+          "P03790"
+        ]
+      }
     },
     {
       "code": "duplicate",
@@ -67,7 +287,25 @@
       ],
       "count": 12,
       "total": 3975,
-      "message": "Pedidos pagos duas vezes"
+      "message": "Pedidos pagos duas vezes",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00223",
+          "P00445",
+          "P01373",
+          "P01594",
+          "P01792",
+          "P02250",
+          "P02340",
+          "P02864",
+          "P02895",
+          "P02935",
+          "P03024",
+          "P03196"
+        ]
+      }
     },
     {
       "code": "duplicate",
@@ -76,7 +314,8 @@
       ],
       "count": 9,
       "total": 1209,
-      "message": "Clientes cadastrados duas vezes"
+      "message": "Clientes cadastrados duas vezes",
+      "effect": "total"
     },
     {
       "code": "empty_values",
@@ -85,7 +324,8 @@
       ],
       "count": 320,
       "total": 4000,
-      "message": "Pedidos sem nota"
+      "message": "Pedidos sem nota",
+      "effect": "gap"
     },
     {
       "code": "different_spelling",
@@ -94,7 +334,8 @@
       ],
       "count": 40,
       "total": 1209,
-      "message": "Mesma cidade escrita de formas diferentes"
+      "message": "Mesma cidade escrita de formas diferentes",
+      "effect": "gap"
     }
   ],
   "next_steps": [
