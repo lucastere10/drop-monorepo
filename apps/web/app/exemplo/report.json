@@ -157,7 +157,7 @@
   },
   "health": {
     "grade": "B",
-    "reason": "São poucos erros. O que mais pesa: pedidos sem pagamento registrado, 0,9% deles.",
+    "reason": "Poucos problemas. O que mais pesa: pedidos sem pagamento (0,9%).",
     "passed": [
       {
         "code": "missing_match",
@@ -165,7 +165,7 @@
       },
       {
         "code": "missing_match",
-        "message": "Todo item tem um produto do catálogo"
+        "message": "Todo item tem um produto"
       },
       {
         "code": "missing_match",
@@ -177,11 +177,19 @@
       },
       {
         "code": "duplicate",
-        "message": "Nenhum pedido repetido em Pedidos"
+        "message": "Nenhum código repetido em Clientes, Fornecedores, Pagamentos e mais 2"
+      },
+      {
+        "code": "empty_values",
+        "message": "Nenhum campo vazio nas colunas usadas de Clientes, Fornecedores, Itens e mais 2"
       },
       {
         "code": "impossible_value",
-        "message": "Nenhum valor ou quantidade negativa"
+        "message": "Nada abaixo de zero em quantidade, preço unitário, prazo em dias e mais 3"
+      },
+      {
+        "code": "impossible_value",
+        "message": "Nenhuma data muito longe das outras em Clientes, Pagamentos e Pedidos"
       }
     ],
     "not_checked": [],
@@ -196,7 +204,7 @@
       ],
       "count": 37,
       "total": 4000,
-      "message": "Pedidos sem pagamento registrado",
+      "message": "Pedidos sem pagamento",
       "effect": "total",
       "rows": {
         "label": "Pedido",
@@ -225,6 +233,30 @@
       }
     },
     {
+      "code": "duplicate",
+      "columns": [
+        "clientes.cpf"
+      ],
+      "count": 9,
+      "total": 1209,
+      "message": "Clientes com CPF repetido",
+      "effect": "total",
+      "rows": {
+        "label": "CPF",
+        "values": [
+          "CPF 0558",
+          "CPF 0608",
+          "CPF 1178",
+          "CPF 0889",
+          "CPF 1004",
+          "CPF 0599",
+          "CPF 1174",
+          "CPF 0304",
+          "CPF 1093"
+        ]
+      }
+    },
+    {
       "code": "missing_match",
       "columns": [
         "pedidos.id_cliente",
@@ -232,7 +264,7 @@
       ],
       "count": 25,
       "total": 4000,
-      "message": "Pedidos de clientes que não estão no cadastro",
+      "message": "Pedidos com cliente que não está em Clientes",
       "effect": "total",
       "rows": {
         "label": "Pedido",
@@ -265,33 +297,34 @@
       "columns": [
         "pagamentos.valor",
         "itens.quantidade",
-        "itens.preco_unitario"
+        "itens.preco_unitario",
+        "itens.desconto_pct"
       ],
       "count": 18,
       "total": 3975,
-      "message": "Pagamentos com valor diferente do pedido",
+      "message": "Pagamentos com valor diferente da soma de Itens",
       "effect": "total",
       "rows": {
-        "label": "Pedido",
+        "label": "Pagamento",
         "values": [
-          "P00227",
-          "P00582",
-          "P00718",
-          "P00722",
-          "P01044",
-          "P01275",
-          "P01464",
-          "P01495",
-          "P02308",
-          "P02452",
-          "P02624",
-          "P02866",
-          "P03336",
-          "P03383",
-          "P03470",
-          "P03650",
-          "P03698",
-          "P03790"
+          "G00227",
+          "G00582",
+          "G00718",
+          "G00722",
+          "G01044",
+          "G01275",
+          "G01464",
+          "G01495",
+          "G02308",
+          "G02452",
+          "G02624",
+          "G02866",
+          "G03336",
+          "G03383",
+          "G03470",
+          "G03650",
+          "G03698",
+          "G03790"
         ]
       }
     },
@@ -302,35 +335,25 @@
       ],
       "count": 12,
       "total": 3975,
-      "message": "Pedidos pagos duas vezes",
+      "message": "Pagamentos com pedido repetido",
       "effect": "total",
       "rows": {
         "label": "Pedido",
         "values": [
-          "P00223",
-          "P00445",
-          "P01373",
+          "P03024",
           "P01594",
-          "P01792",
-          "P02250",
           "P02340",
           "P02864",
           "P02895",
-          "P02935",
-          "P03024",
-          "P03196"
+          "P01373",
+          "P01792",
+          "P00223",
+          "P02250",
+          "P00445",
+          "P03196",
+          "P02935"
         ]
       }
-    },
-    {
-      "code": "duplicate",
-      "columns": [
-        "clientes.cpf"
-      ],
-      "count": 9,
-      "total": 1209,
-      "message": "Clientes cadastrados duas vezes",
-      "effect": "total"
     },
     {
       "code": "empty_values",
@@ -340,7 +363,32 @@
       "count": 320,
       "total": 4000,
       "message": "Pedidos sem nota",
-      "effect": "gap"
+      "effect": "gap",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00007",
+          "P00022",
+          "P00030",
+          "P00042",
+          "P00043",
+          "P00048",
+          "P00070",
+          "P00078",
+          "P00086",
+          "P00088",
+          "P00089",
+          "P00095",
+          "P00099",
+          "P00115",
+          "P00135",
+          "P00141",
+          "P00171",
+          "P00195",
+          "P00205",
+          "P00209"
+        ]
+      }
     },
     {
       "code": "different_spelling",
@@ -349,8 +397,33 @@
       ],
       "count": 40,
       "total": 1209,
-      "message": "Mesma cidade escrita de formas diferentes",
-      "effect": "gap"
+      "message": "Clientes com outra grafia em cidade, como “SAO PAULO”",
+      "effect": "gap",
+      "rows": {
+        "label": "Cliente",
+        "values": [
+          "C0010",
+          "C0023",
+          "C0065",
+          "C0066",
+          "C0079",
+          "C0092",
+          "C0139",
+          "C0146",
+          "C0167",
+          "C0174",
+          "C0184",
+          "C0203",
+          "C0206",
+          "C0227",
+          "C0238",
+          "C0239",
+          "C0307",
+          "C0312",
+          "C0339",
+          "C0398"
+        ]
+      }
     }
   ],
   "next_steps": [

@@ -149,6 +149,10 @@ _ACCENTS = {
     "orgao": "órgão",
     "mao": "mão",
     "liquido": "líquido",
+    "matricula": "matrícula",
+    "historico": "histórico",
+    "lancamento": "lançamento",
+    "lancamentos": "lançamentos",
     "maximo": "máximo",
     "minimo": "mínimo",
     "cpf": "CPF",
@@ -165,7 +169,7 @@ _TAKES_DE = _words(
 )
 _ADJECTIVES = _words(
     "unitario unitaria medio media total bruto liquido final inicial maximo minimo mensal anual "
-    "diario real"
+    "diario real extra extras"
 )
 MONTHS = (
     "janeiro",

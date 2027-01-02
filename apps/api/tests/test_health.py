@@ -476,3 +476,41 @@ def test_it_follows_the_contract_and_is_the_same_every_time():
         assert (result.health, result.quality) == (again.health, again.quality)
         order = [("total", "gap", "look").index(q["effect"]) for q in result.quality]
         assert order == sorted(order)
+
+
+def test_equal_answers_by_chance_are_not_a_repeated_row():
+    rng = np.random.default_rng(3)
+    survey = pd.DataFrame(
+        {
+            "idade": rng.integers(18, 60, 400),
+            "recomendaria": rng.choice(["Sim", "Não"], 400),
+            "loja": rng.choice(["Centro", "Norte", "Sul"], 400),
+        }
+    )
+    assert survey.duplicated().sum() > 100
+    assert analyze({"respostas": survey}).health["grade"] == "A"
+    # The same lines pasted twice are still found, when the table can tell them apart.
+    survey["valor"] = rng.uniform(1, 900, 400).round(2)
+    pasted = analyze({"respostas": pd.concat([survey, survey[:40]], ignore_index=True)})
+    assert [(q["code"], q["count"]) for q in pasted.quality] == [("duplicate", 40)]
+
+
+def test_what_leaves_the_stock_may_be_below_zero():
+    rng = np.random.default_rng(4)
+    kind = rng.choice(["entrada", "saida"], 500, p=[0.3, 0.7])
+    amount = rng.integers(1, 50, 500)
+    stock = pd.DataFrame({"tipo": kind, "quantidade": np.where(kind == "saida", -amount, amount)})
+    assert analyze({"movimentos": stock}).health["not_checked"] == []
+    # Without the column that explains it, nobody can say that it is right.
+    alone = analyze({"movimentos": stock[["quantidade"]].assign(dia=range(500))}).health
+    assert [c["code"] for c in alone["not_checked"]] == ["impossible_value"]
+
+
+def test_a_total_names_only_what_it_has():
+    rng = np.random.default_rng(5)
+    units, price = rng.integers(1, 9, 300), rng.uniform(5, 90, 300).round(2)
+    freight = rng.uniform(1, 30, 300).round(2)
+    table = pd.DataFrame({"quantidade": units, "preco": price, "frete": freight})
+    table["total"] = (units * price + freight).round(2)
+    passed = [c["message"] for c in analyze({"vendas": table}).health["passed"]]
+    assert "Vendas: total igual a quantidade vezes preço com frete em 300 linhas" in passed

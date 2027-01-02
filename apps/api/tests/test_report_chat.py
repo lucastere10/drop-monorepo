@@ -827,3 +827,26 @@ def test_nothing_of_a_question_stays_after_the_report(visit, settings):
     cleanup_expired_uploads()
     assert [job.payload for job in jobs.all()] == [{}, {}]
     assert not RateLimitEvent.objects.exists()
+
+
+def test_knows_the_grade_of_the_data_and_the_size_of_things():
+    content = compose(None, [finding()], [], []).content
+    health = {
+        "grade": "B",
+        "reason": "Poucos problemas. O que mais pesa: pedidos sem pagamento (0,9%).",
+        "passed": [{"code": "missing_match", "message": "Todo item tem um pedido"}],
+        "not_checked": [],
+        "hidden": 0,
+    }
+    figures = [{"label": "receita", "value": 2887463.47, "format": "currency"}]
+    llm = Script("A nota é B: 0,9% dos pedidos estão sem pagamento. A receita é R$ 2.887.463,47.")
+    answer = agent(llm, content={**content, "health": health, "overview": {"figures": figures}}).answer(
+        "Por que essa nota?", []
+    )
+    assert answer.unchecked == []
+    told = llm.requests[0]["messages"][1]["content"]
+    assert "B, de A (melhor) a E (pior)" in told and "Todo item tem um pedido" in told
+    # A report made before the health part still has a conversation.
+    old = Script("Não sei.")
+    agent(old).answer("Por que essa nota?", [])
+    assert "saude_dos_dados" not in old.requests[0]["messages"][1]["content"]

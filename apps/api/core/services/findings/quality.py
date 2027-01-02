@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from core.services.findings import words
+from core.services.findings import stats, words
 from core.services.findings.dataset import Column, Dataset, Link, entity, keys
 
 # Values that should appear once in a register. Names repeat by chance, so they are not here.
@@ -216,7 +216,7 @@ def _amounts(data: Dataset, out: Checks) -> None:
             max(
                 (
                     _Compared(c, v, amount, 0.02, lines.parts, extras)
-                    for extras, v in enumerate(_with_extras(data, c))
+                    for extras, v in _with_extras(data, c)
                 ),
                 key=lambda o: o.agree,
             )
@@ -245,7 +245,7 @@ class _Compared:
     def __init__(self, column: Column, value, amount, slack, parts, extras, *, seen_from=None):
         self.column, self.parts = column, parts
         # Equal only after taking out the freight and the discount of other columns.
-        self.extras = " com frete e desconto" if extras else ""
+        self.extras = f" com {extras}" if extras else ""
         self.known = np.isfinite(value) & np.isfinite(amount)
         self.wrong = self.known & (np.abs(value - amount) > slack)
         self.agree = 1 - self.wrong.sum() / max(self.known.sum(), 1)
@@ -326,7 +326,7 @@ def _against_lines(data: Dataset, out: Checks, lines: Column, owner: str) -> Non
         found = []
         for other in _totals(data, table):
             options = []
-            for extras, value in enumerate(_with_extras(data, other)):
+            for extras, value in _with_extras(data, other):
                 each = np.where(at >= 0, total[at], np.nan)
                 options.append(_Compared(other, value, each, slack[at], lines.parts, extras))
                 # A purchase paid in parts only agrees when the parts are added up.
@@ -343,16 +343,20 @@ def _against_lines(data: Dataset, out: Checks, lines: Column, owner: str) -> Non
         _tell(data, out, table, found, f"a soma de {_table(lines.table)}")
 
 
-def _with_extras(data: Dataset, column: Column) -> list[np.ndarray]:
+def _with_extras(data: Dataset, column: Column) -> list[tuple[str, np.ndarray]]:
     """The amount as it is, and without the freight and the discount that the table also has."""
     value = data.values[column.key]
-    change = np.zeros(len(value))
+    change, taken = np.zeros(len(value)), []
     for name, cells in data.tables[column.table].items():
         found = set(words.tokens(name))
         sign = -1 if found & words.FEE_WORDS else 1 if found & words.DISCOUNT_WORDS else 0
         if sign and not found & words.PERCENT_WORDS and pd.api.types.is_numeric_dtype(cells):
             change += sign * cells.to_numpy("float64", na_value=0)
-    return [value, value + change] if change.any() else [value]
+            taken.append("desconto" if sign > 0 else words.inline(words.label(str(name))))
+    options = [("", value)]
+    if change.any():
+        options.append((words.listing(list(dict.fromkeys(taken)), 2), value + change))
+    return options
 
 
 # --- links ------------------------------------------------------------------------------------------
@@ -495,6 +499,8 @@ def _duplicates(data: Dataset, out: Checks) -> None:
             if columns and len(df) > 1:
                 message = f"Linhas inteiras repetidas em {_table(table)}"
                 again = df.duplicated().to_numpy()
+                if again.any() and _equal_by_chance(df, int(again.sum())):
+                    continue
                 wrong = out.found("duplicate", columns, len(df), message, again)
                 if not wrong and _table(table) not in clean_codes:
                     out.ok("duplicate", f"Nenhuma linha repetida em {_table(table)}")
@@ -502,6 +508,14 @@ def _duplicates(data: Dataset, out: Checks) -> None:
         out.ok("duplicate", f"Nenhum código repetido em {words.listing(clean_codes)}")
     for table, names in clean_documents.items():
         out.ok("duplicate", f"{_table(table)} sem repetição de {words.listing(names)}")
+
+
+def _equal_by_chance(df: pd.DataFrame, seen: int) -> bool:
+    """Two people can give the same answers to a short survey. Mix each column on its own: if rows
+    still repeat about as much, being equal says nothing."""
+    rng = stats.seeded(f"duplicate:{'>'.join(df.columns)}")
+    mixed = pd.DataFrame({name: rng.permutation(df[name].to_numpy()) for name in df.columns})
+    return seen <= 3 * int(mixed.duplicated().sum())
 
 
 # --- values that cannot be ----------------------------------------------------------------------------
@@ -531,6 +545,8 @@ def _impossible(data: Dataset, out: Checks) -> None:
         ):
             # A mistake is rare. What is in many rows may have a reason that the names do not tell.
             if wrong.sum() > most * known:
+                if clean is positive and _sign_by_kind(data, column):
+                    continue
                 why = f"{_percent(wrong.mean())} das linhas estão {text}, e isso pode ter um motivo"
                 out.doubts.append(Doubt("impossible_value", where, why, 1))
                 continue
@@ -566,6 +582,19 @@ def _are_refunds(data: Dataset, column: Column, below: np.ndarray) -> bool:
             refund = [bool(_REFUND.search(words.plain(v))) for v in data.levels[other.key]]
             if np.mean([v >= 0 and refund[v] for v in values[below]]) > 0.5:
                 return True
+    return False
+
+
+def _sign_by_kind(data: Dataset, column: Column) -> bool:
+    """What leaves the stock is below zero and what enters is not: another column says which is which."""
+    below = data.values[column.key] < 0
+    for group in data.of(column.table, "group"):
+        code = data.values[group.key]
+        size = np.bincount(code[code >= 0], minlength=len(data.levels[group.key]))
+        part = np.bincount(code[code >= 0], below[code >= 0], len(size))[size > 0] / size[size > 0]
+        always, never = part >= MOSTLY, part <= 1 - MOSTLY
+        if (always | never).all() and always.any() and never.any():
+            return True
     return False
 
 

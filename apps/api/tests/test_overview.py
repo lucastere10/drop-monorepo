@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from core.services.findings import analyze
 from core.services.report.overview import overview
 from tests import support_desk
 from tests.masked import masked_vaga_lume
@@ -34,6 +35,9 @@ def figures(found: dict) -> dict:
 def test_the_example_has_what_the_code_finds(shop, report):
     found = overview(*shop)
     assert found == report["overview"]
+    analysis = analyze(*shop)
+    assert analysis.quality == report["quality"]
+    assert {**analysis.health, "hidden": 0} == report["health"]
     assert figures(found) == {"receita": 2887463.47, "pedidos": 4000, "clientes": 1200}
     assert sum(point["y"] for point in found["chart"]["data"]) == pytest.approx(2887463.47, abs=0.1)
 
