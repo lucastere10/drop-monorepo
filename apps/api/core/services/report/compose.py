@@ -13,7 +13,7 @@ from core.services.report.facts import Aliases, describe, needed, prepare
 logger = logging.getLogger(__name__)
 
 MAX_FINDINGS = 25
-MAX_QUALITY = 8
+MAX_QUALITY = 12
 # The first answer and two chances to correct it.
 TRIES = 3
 

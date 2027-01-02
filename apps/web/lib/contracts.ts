@@ -167,7 +167,7 @@ export type Health = {
 export type Overview = {
   figures: { label: string; value: number; format: "integer" | "decimal" | "percent" | "currency" }[]
   period?: { from: string; to: string }
-  /** A line: the first figure over time. */
+  /** A line by whole months or weeks: the first figure or, without a date, how many rows. */
   chart?: FindingChart
 }
 
