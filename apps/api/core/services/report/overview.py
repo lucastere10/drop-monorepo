@@ -28,6 +28,9 @@ def overview(tables: dict[str, pd.DataFrame], manifest: dict | None = None) -> d
     figures.append(_count(data, events))
     if owner := _owner(data, [events, *([measure.table] if measure else [])]):
         figures.append(_count(data, owner))
+    if len(figures) == 1:
+        size = sum(len(df.columns) for df in tables.values())
+        figures.append({"label": "colunas", "value": size, "format": "integer"})
     out = {"figures": figures[:3]}
     for time in data.of(events, "time")[:1]:
         days = data.values[time.key]

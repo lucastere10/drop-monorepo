@@ -27,7 +27,12 @@ Em um chat de IA, o arquivo é enviado como está e a resposta se perde na conve
 
 1. **Soltar:** CSV, Excel ou JSON abrem no navegador.
 2. **Proteger:** as colunas com dados pessoais são mascaradas, à vista da pessoa.
-3. **Ler:** manchete, 3 a 5 achados com gráfico, ressalvas e próximos passos.
+3. **Ler:** um documento só, com índice:
+   - **Resumo:** manchete, nota dos dados, o que dá para confiar e o que conferir antes.
+   - **Panorama:** os números principais e um gráfico do período.
+   - **Achados:** 3 a 5, cada um com seu gráfico.
+   - **Saúde dos dados:** o que foi conferido, o que passou, o que falhou e em quais linhas.
+   - **Próximos passos.**
 4. **Entregar:** PDF ou link.
 
 O relatório é lido na tela e em papel A4.
@@ -37,9 +42,12 @@ O relatório é lido na tela e em papel A4.
 - **O envio só manda dados mascarados.** Os nomes reais ficam no IndexedDB do navegador de quem enviou, e voltam só para a tela e o PDF dessa pessoa.
 - **Sem conta dá para fazer tudo**, inclusive conversar: 10 perguntas por relatório, que dura 24 horas. A conta serve para guardar e continuar.
 - O código calcula todos os números. A IA escolhe os achados e escreve o texto, mas não digita números.
+- **A nota dos dados, de A a E, vem do código e segue o pior problema**, nunca uma média: 37 pedidos sem pagamento em 4.000 ainda são 99% certos. Uma verificação que não pôde ser feita aparece no relatório e impede o A.
+- Gráfico não tem área própria: aparece no panorama, nos achados e na saúde dos dados.
+- O link público não mostra em quais linhas estão os problemas.
 - Dizer **"os nomes que o Drop reconhece"**, nunca "os nomes" ou "todos os nomes": a máscara ainda deixa passar alguns, como um primeiro nome raro em uma coluna de título desconhecido.
 - Dizer **"mascarado"**, nunca "anonimizado": dá para recuperar os nomes, então a LGPD ainda trata os dados como pessoais.
-- Termos: achado, ressalva, próximo passo, exemplo. Não usar "sample", "insight" ou "dataset" em telas novas.
+- Termos: achado, saúde dos dados, próximo passo, exemplo. Não usar "sample", "insight" ou "dataset" em telas novas.
 - Os formatos trocados entre as partes estão em `contracts/`.
 
 ## Brand Commitments

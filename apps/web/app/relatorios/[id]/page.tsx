@@ -146,7 +146,7 @@ export default function ReportPage() {
       const target = changed.length > 0 ? document.getElementById(changed[0]) : null
       const behavior = prefersReducedMotion() ? "auto" : "smooth"
       if (target) target.scrollIntoView({ behavior, block: "start" })
-      else window.scrollTo({ top: 0, behavior })
+      else goToTop()
     })
   }
 
@@ -182,7 +182,13 @@ export default function ReportPage() {
           {report.is_public ? null : (
             <HeaderButton
               disabled={change.isPending}
-              onClick={() => mutate({ method: "PATCH", body: { is_public: true } })}
+              onClick={() =>
+                mutate(
+                  { method: "PATCH", body: { is_public: true } },
+                  // The bar follows the reader, and the link is at the start of the page.
+                  { onSuccess: goToTop }
+                )
+              }
             >
               Compartilhar
             </HeaderButton>
@@ -265,6 +271,10 @@ export default function ReportPage() {
       />
     </Page>
   )
+}
+
+function goToTop() {
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })
 }
 
 type Change = { path?: string; method?: string; body?: unknown }

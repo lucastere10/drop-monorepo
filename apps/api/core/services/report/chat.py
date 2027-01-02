@@ -424,7 +424,11 @@ class Agent:
             return {}
         return {
             "saude_dos_dados": {
-                "nota": f"{health['grade']}, de A (melhor) a E (pior). Segue o pior problema.",
+                "nota": f"{health['grade']}, de A (melhor) a E (pior).",
+                "regra": (
+                    "Vale o pior problema, não a média. A é nenhum problema. O que muda um total "
+                    "pesa mais do que o que falta. O que não deu para conferir também impede o A."
+                ),
                 "motivo": health["reason"],
                 "sem_problema": [c["message"] for c in health["passed"]],
                 "nao_deu_para_conferir": [c["message"] for c in health["not_checked"]],

@@ -74,7 +74,6 @@ def test_a_month_that_ends_early_is_not_drawn_as_a_drop(shop):
 
 def test_one_table_counts_rows_and_never_adds_up_a_price():
     table = pd.DataFrame({"preco": np.linspace(10, 90, 50), "bairro": ["Sul", "Norte"] * 25})
-    assert overview({"imoveis": table}) == {
-        "figures": [{"label": "linhas", "value": 50, "format": "integer"}]
-    }
+    found = overview({"imoveis": table})
+    assert figures(found) == {"linhas": 50, "colunas": 2} and list(found) == ["figures"]
     assert overview({"vazia": table[:0]}) is None
