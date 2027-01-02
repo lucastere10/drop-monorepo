@@ -64,6 +64,8 @@ não têm isso. Nunca troque por algo parecido sem avisar.
 responda zero.
 - Ao dizer quem ou qual, use o nome e não o código interno: ligue a tabela que tem o nome. Um \
 nome protegido, como "Pessoa 0012", serve.
+- Se perguntarem da nota ou da qualidade dos dados, use "saude_dos_dados" e "problemas_conhecidos". \
+Não invente outra nota.
 - Não cite nome de tabela nem de coluna. Fale como a pessoa fala.
 - Andar junto não é causar. Não afirme causa.
 
@@ -76,7 +78,9 @@ nela. Só use outra conta, como pagamentos, se a pessoa pedir.
 - Os textos podem ter grafias diferentes para a mesma coisa. Veja os problemas conhecidos.
 
 PARA MUDAR O RELATÓRIO, use edit_report.
-- Só mude o que a pessoa pediu.
+- Só mude o que a pessoa pediu. Pedir para começar por um assunto, ou para destacá-lo, é pôr esse \
+bloco primeiro e manter todos os outros. Só remova um bloco quando ela pedir para tirar, ou para o \
+relatório falar só de uma parte.
 - Para dar foco a uma parte dos dados, como uma região ou um ano, use find_in_part: ela refaz a \
 busca de achados só nessa parte. Depois ponha no relatório os que interessam.
 - Para um gráfico que não existe, use make_chart e depois edit_report com add_block.
@@ -259,6 +263,10 @@ class Agent:
             self._learn(finding)
         for issue in self.content["quality"]:
             self.known.add(issue["count"], issue["total"])
+        # A report made before the health and the overview has none of them.
+        self.known.add_text(json.dumps(self.content.get("health", {}), ensure_ascii=False))
+        for figure in self.content.get("overview", {}).get("figures", []):
+            self.known.add(figure["value"])
         self.shape = (
             self.candidates
             if "tables" in self.candidates
@@ -404,12 +412,30 @@ class Agent:
                 "tabelas": self.shape["tables"],
                 "ligacoes": self.shape["links"],
                 "medidas": self.shape.get("measures", []),
+                **self._health(),
                 "problemas_conhecidos": [
                     f"{q['message']}: {q['count']} de {q['total']}" for q in c["quality"]
                 ],
             },
             ensure_ascii=False,
         )
+
+    def _health(self) -> dict:
+        health = self.content.get("health")
+        if not health:
+            return {}
+        return {
+            "saude_dos_dados": {
+                "nota": f"{health['grade']}, de A (melhor) a E (pior).",
+                "regra": (
+                    "Vale o pior problema, não a média. A é nenhum problema. O que muda um total "
+                    "pesa mais do que o que falta. O que não deu para conferir também impede o A."
+                ),
+                "motivo": health["reason"],
+                "sem_problema": [c["message"] for c in health["passed"]],
+                "nao_deu_para_conferir": [c["message"] for c in health["not_checked"]],
+            }
+        }
 
     # --- the tools ----------------------------------------------------------------------------------
 

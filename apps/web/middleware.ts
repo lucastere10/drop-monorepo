@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
-const PUBLIC_PREFIXES = ["/login", "/auth", "/share", "/samples", "/brand", "/interesse", "/exemplo", "/resultados"]
+const PUBLIC_PREFIXES = ["/login", "/auth", "/share", "/samples", "/brand", "/exemplo", "/resultados"]
 
 function isPublicPath(pathname: string) {
   if (pathname === "/") return true
   if (PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return true
   }
+  // Links of the old analyses are still around: they end in "not found", not in the login.
   if (/^\/(analyses|relatorios)\/[^/]+$/.test(pathname)) return true
   return false
 }

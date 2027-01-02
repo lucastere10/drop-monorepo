@@ -4,9 +4,11 @@ import { cache } from "react"
 
 import { FindingChart } from "@/components/report/charts/finding-chart"
 import { PrintButton } from "@/components/report/print-button"
+import { ReportBar } from "@/components/report/report-bar"
 import { ReportView } from "@/components/report/report-view"
 import { SiteHeader } from "@/components/site-header"
 import { apiBaseUrl } from "@/lib/api"
+import { reportParts } from "@/lib/report-health"
 import type { SharedReport } from "@/lib/reports"
 
 type Props = { params: Promise<{ token: string }> }
@@ -39,6 +41,7 @@ export default async function SharedReportPage({ params }: Props) {
       <div className="print:hidden">
         <SiteHeader rightExtra={found ? <PrintButton /> : null} />
       </div>
+      {found ? <ReportBar parts={reportParts(report.content)} /> : null}
       <main className="py-12 sm:py-16 print:py-0">
         {found ? (
           <ReportView

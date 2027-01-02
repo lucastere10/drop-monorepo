@@ -161,15 +161,6 @@
   }
 }
 
-.drop-dashboard .react-grid-item.react-grid-placeholder {
-  background: var(--foreground);
-  opacity: 0.08;
-}
-
-.drop-dashboard .react-grid-item > .react-resizable-handle::after {
-  border-color: var(--muted-foreground);
-}
-
 @keyframes stream-blink {
   0%,
   100% {

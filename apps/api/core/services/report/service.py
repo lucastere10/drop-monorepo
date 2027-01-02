@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import secrets
 from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
 from django.conf import settings
 from django.db import transaction
@@ -14,6 +15,9 @@ from core.models import ProtectedUpload, Report, ReportMessage, ReportVersion
 from core.services.limits import anonymous_jobs_today
 from core.services.report.facts import fill, needed
 from workers.models import Job
+
+if TYPE_CHECKING:  # It brings pandas, which is slow to load.
+    from core.services.findings.engine import Analysis
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +80,7 @@ def generate(job: Job) -> dict:
     from core.services.findings import analyze
     from core.services.protected_upload import load_protected_tables
     from core.services.report.compose import compose
+    from core.services.report.overview import overview
     from core.services.report.tables import describe_tables
     from workers.services.llm_factory import get_llm_client
 
@@ -92,15 +97,16 @@ def generate(job: Job) -> dict:
     over = report.user_id is None and anonymous_jobs_today() > settings.ANONYMOUS_AI_JOBS_PER_DAY
     llm = None if over else get_llm_client()
     composed = compose(llm, analysis.findings, analysis.quality, tables)
+    content = with_facts(composed.content, analysis, overview(data, upload.manifest))
 
     report.candidates = {
         "findings": analysis.findings,
         "quality": analysis.quality,
         **describe_tables(data, upload.manifest),
     }
-    report.content = composed.content
+    report.content = content
     report.written_by_ai = composed.by_ai
-    report.title = title_of(composed.content)
+    report.title = title_of(content)
     report.save()
     if not composed.by_ai:
         _give_back(job)
@@ -114,11 +120,19 @@ def generate(job: Job) -> dict:
                 "by_ai": composed.by_ai,
                 "tests": analysis.tests,
                 "findings": len(analysis.findings),
-                "blocks": len(composed.content["blocks"]),
+                "blocks": len(content["blocks"]),
+                "grade": analysis.health["grade"],
             }
         },
     )
     return {"report_id": str(report.id), "by_ai": composed.by_ai}
+
+
+def with_facts(content: dict, analysis: Analysis, size: dict | None) -> dict:
+    """The parts that no AI writes: the health of the data and the size of things."""
+    hidden = len(analysis.quality) - len(content["quality"])
+    out = {**content, "health": {**analysis.health, "hidden": hidden}}
+    return {**out, "overview": size} if size else out
 
 
 def _tell(job: Job, step: str) -> None:
@@ -289,6 +303,12 @@ def arrange(report: Report, block_ids: list[str]) -> None:
         raise ReportError("invalid_blocks", "A lista de blocos não é a deste relatório.")
     if block_ids != list(blocks):
         save_content(report, {**report.content, "blocks": [blocks[i] for i in block_ids]})
+
+
+def shared_content(report: Report) -> dict:
+    """What the public link shows. Which rows have a problem is for who will correct them."""
+    quality = [{k: v for k, v in q.items() if k != "rows"} for q in report.content["quality"]]
+    return {**report.content, "quality": quality}
 
 
 def set_public(report: Report, public: bool) -> None:

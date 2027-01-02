@@ -33,10 +33,6 @@ class Tool(TypedDict):
 
 
 UseCase = Literal[
-    "overview",
-    "insights",
-    "chat",
-    "charts",
     "report",
     "report_chat",
 ]

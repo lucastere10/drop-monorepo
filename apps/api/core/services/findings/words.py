@@ -17,6 +17,8 @@ ID_WORDS = _words(
 )
 # An identifier word that says nothing about which entity it identifies.
 GENERIC_ID_WORDS = _words("id ids cod codigo code uuid guid chave key numero number num")
+# `Nº do pedido` is a code too, when its values do not repeat.
+NUMBER_WORDS = _words("no nr nro num numero number")
 PLACE_WORDS = _words(
     "cidade city municipio uf estado state regiao region bairro distrito pais country provincia "
     "filial unidade_federativa"
@@ -51,6 +53,44 @@ OUTCOME_WORDS = (
         "faturamento cancelamentos reclamacoes complaints"
     )
     | QUANTITY_WORDS
+)
+# Money that goes with a sale but is never the sum of its lines.
+EXTRA_WORDS = _words(
+    "frete freight shipping entrega imposto impostos tax taxa fee tarifa juros multa custo cost lucro "
+    "profit margem comissao commission"
+)
+# The ones of them that an order total usually includes.
+FEE_WORDS = _words("frete freight shipping imposto impostos tax taxa fee juros multa")
+# A register has one row per thing, so the same document twice is a mistake.
+REGISTER_WORDS = _words(
+    "cliente customer client fornecedor supplier vendor funcionario employee colaborador aluno student "
+    "paciente patient empresa company usuario user pessoa person people contato contact vendedor seller "
+    "agent agente membro member produto product"
+)
+# Filled only when something happened, so an empty cell is not a gap.
+OPTIONAL_WORDS = _words(
+    "obs observacao observacoes comentario comentarios comment comments note notes complemento motivo "
+    "reason cancelamento cancelado cancelled canceled churn devolucao devolvido return returned refund "
+    "estorno cupom coupon voucher indicacao referral apelido nickname demissao desligamento termino "
+    "encerramento encerrado closed resolved fim end saida deleted excluido"
+)
+SHARE_WORDS = _words(
+    "participacao share ocupacao occupancy presenca frequencia attendance conclusao completion "
+    "aproveitamento"
+)
+DURATION_WORDS = _words(
+    "entrega delivery espera wait duracao duration tempo time atendimento handling idade age prazo"
+)
+# These may be below zero: early is a negative delay.
+SIGNED_WORDS = _words(
+    "atraso delay vencimento due saldo balance diferenca difference variacao change restante restantes "
+    "remaining ajuste adjustment"
+)
+# Dates that are expected to be far ahead or far behind the others.
+FAR_DATE_WORDS = _words(
+    "vencimento due validade expira expiracao expiration expires previsao previsto prevista expected "
+    "agendado agendamento scheduled fim end termino contrato contract nascimento birth birthday birthdate "
+    "fundacao founded garantia warranty"
 )
 LABEL_WORDS = _words("nome name produto product titulo title descricao description item")
 
@@ -109,6 +149,10 @@ _ACCENTS = {
     "orgao": "órgão",
     "mao": "mão",
     "liquido": "líquido",
+    "matricula": "matrícula",
+    "historico": "histórico",
+    "lancamento": "lançamento",
+    "lancamentos": "lançamentos",
     "maximo": "máximo",
     "minimo": "mínimo",
     "cpf": "CPF",
@@ -125,7 +169,7 @@ _TAKES_DE = _words(
 )
 _ADJECTIVES = _words(
     "unitario unitaria medio media total bruto liquido final inicial maximo minimo mensal anual "
-    "diario real"
+    "diario real extra extras"
 )
 MONTHS = (
     "janeiro",
@@ -197,6 +241,48 @@ def label(name: str) -> str:
 def inline(text: str) -> str:
     """A label in the middle of a sentence. Acronyms keep their capitals."""
     return text if text[:2].isupper() else text[:1].lower() + text[1:]
+
+
+_FEMININE = _words("filial rede base fonte classe parte chave fase loja")
+_MASCULINE = _words("dia sistema problema programa mapa tema idioma cinema")
+
+
+def feminine(word: str) -> bool:
+    """By how the word ends, which is right for almost every name of a table or column."""
+    last = singular((tokens(word) or [""])[0])
+    if last in _FEMININE | _MASCULINE:
+        return last in _FEMININE
+    return last.endswith(("a", "cao", "sao", "dade", "gem", "tude"))
+
+
+def rows_of(table: str) -> str:
+    """The rows of a table, to start a sentence: `Pedidos`, or `Linhas de Work stress`."""
+    return label(table) if _is_plural(table) else f"Linhas de {label(table)}"
+
+
+def one_of(table: str) -> str | None:
+    """`pedidos` gives `pedido`. None when the name of the table is not the name of its rows."""
+    found = tokens(table)
+    return _accented(singular(found[0])) if len(found) == 1 and _is_plural(table) else None
+
+
+def _is_plural(table: str) -> bool:
+    found = tokens(table)
+    return bool(found) and any(
+        len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is"))
+        for w in (found[0], found[-1])
+    )
+
+
+def listing(names: list[str], most: int = 4) -> str:
+    """`a, b e c`, or `a, b e mais 5`."""
+    if len(names) > most:
+        names = [*names[: most - 1], f"mais {len(names) - most + 1}"]
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} e {names[-1]}"
+
+
+def clip(text: str, most: int) -> str:
+    return text if len(text) <= most else f"{text[: most - 1].rstrip()}…"
 
 
 def number(value: float) -> str:

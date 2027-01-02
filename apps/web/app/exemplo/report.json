@@ -28,6 +28,173 @@
       "text": "No {{category_cross:clientes.regiao>produtos.categoria#group}}, {{category_cross:clientes.regiao>produtos.categoria#share}} dos itens são da categoria {{category_cross:clientes.regiao>produtos.categoria#category}}. Nas outras regiões, são {{category_cross:clientes.regiao>produtos.categoria#elsewhere}}."
     }
   ],
+  "overview": {
+    "figures": [
+      {
+        "label": "receita",
+        "value": 2887463.47,
+        "format": "currency"
+      },
+      {
+        "label": "pedidos",
+        "value": 4000,
+        "format": "integer"
+      },
+      {
+        "label": "clientes",
+        "value": 1200,
+        "format": "integer"
+      }
+    ],
+    "period": {
+      "from": "2025-07-01",
+      "to": "2026-12-31"
+    },
+    "chart": {
+      "type": "line",
+      "x": {
+        "label": "Mês",
+        "format": "date"
+      },
+      "y": {
+        "label": "Receita",
+        "format": "currency"
+      },
+      "data": [
+        {
+          "x": "2025-07-01",
+          "y": 183601.87,
+          "highlight": false
+        },
+        {
+          "x": "2025-08-01",
+          "y": 174563.44,
+          "highlight": false
+        },
+        {
+          "x": "2025-09-01",
+          "y": 175434.35,
+          "highlight": false
+        },
+        {
+          "x": "2025-10-01",
+          "y": 147827.98,
+          "highlight": false
+        },
+        {
+          "x": "2025-11-01",
+          "y": 192547.46,
+          "highlight": false
+        },
+        {
+          "x": "2025-12-01",
+          "y": 158319.1,
+          "highlight": false
+        },
+        {
+          "x": "2026-01-01",
+          "y": 180935.7,
+          "highlight": false
+        },
+        {
+          "x": "2026-02-01",
+          "y": 162610.23,
+          "highlight": false
+        },
+        {
+          "x": "2026-03-01",
+          "y": 196864.46,
+          "highlight": true
+        },
+        {
+          "x": "2026-04-01",
+          "y": 142809.63,
+          "highlight": false
+        },
+        {
+          "x": "2026-05-01",
+          "y": 158203.38,
+          "highlight": false
+        },
+        {
+          "x": "2026-06-01",
+          "y": 130425.06,
+          "highlight": false
+        },
+        {
+          "x": "2026-07-01",
+          "y": 149546.09,
+          "highlight": false
+        },
+        {
+          "x": "2026-08-01",
+          "y": 154929.73,
+          "highlight": false
+        },
+        {
+          "x": "2026-09-01",
+          "y": 154129.4,
+          "highlight": false
+        },
+        {
+          "x": "2026-10-01",
+          "y": 151387.7,
+          "highlight": false
+        },
+        {
+          "x": "2026-11-01",
+          "y": 143730.91,
+          "highlight": false
+        },
+        {
+          "x": "2026-12-01",
+          "y": 129596.99,
+          "highlight": false
+        }
+      ],
+      "marks": []
+    }
+  },
+  "health": {
+    "grade": "B",
+    "reason": "Poucos problemas. O que mais pesa: pedidos sem pagamento (0,9%).",
+    "passed": [
+      {
+        "code": "missing_match",
+        "message": "Todo item tem um pedido"
+      },
+      {
+        "code": "missing_match",
+        "message": "Todo item tem um produto"
+      },
+      {
+        "code": "missing_match",
+        "message": "Todo pagamento tem um pedido"
+      },
+      {
+        "code": "missing_match",
+        "message": "Todo produto tem um fornecedor"
+      },
+      {
+        "code": "duplicate",
+        "message": "Nenhum código repetido em Clientes, Fornecedores, Pagamentos e mais 2"
+      },
+      {
+        "code": "empty_values",
+        "message": "Nenhum campo vazio nas colunas usadas de Clientes, Fornecedores, Itens e mais 2"
+      },
+      {
+        "code": "impossible_value",
+        "message": "Nada abaixo de zero em quantidade, preço unitário, prazo em dias e mais 3"
+      },
+      {
+        "code": "impossible_value",
+        "message": "Nenhuma data muito longe das outras em Clientes, Pagamentos e Pedidos"
+      }
+    ],
+    "not_checked": [],
+    "hidden": 0
+  },
   "quality": [
     {
       "code": "missing_match",
@@ -37,7 +204,57 @@
       ],
       "count": 37,
       "total": 4000,
-      "message": "Pedidos sem pagamento registrado"
+      "message": "Pedidos sem pagamento",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00303",
+          "P00346",
+          "P00683",
+          "P00741",
+          "P00806",
+          "P00820",
+          "P00885",
+          "P00898",
+          "P00948",
+          "P01153",
+          "P01184",
+          "P01328",
+          "P01381",
+          "P01457",
+          "P01481",
+          "P01562",
+          "P01570",
+          "P01827",
+          "P01877",
+          "P02160"
+        ]
+      }
+    },
+    {
+      "code": "duplicate",
+      "columns": [
+        "clientes.cpf"
+      ],
+      "count": 9,
+      "total": 1209,
+      "message": "Clientes com CPF repetido",
+      "effect": "total",
+      "rows": {
+        "label": "CPF",
+        "values": [
+          "CPF 0558",
+          "CPF 0608",
+          "CPF 1178",
+          "CPF 0889",
+          "CPF 1004",
+          "CPF 0599",
+          "CPF 1174",
+          "CPF 0304",
+          "CPF 1093"
+        ]
+      }
     },
     {
       "code": "missing_match",
@@ -47,18 +264,69 @@
       ],
       "count": 25,
       "total": 4000,
-      "message": "Pedidos de clientes que não estão no cadastro"
+      "message": "Pedidos com cliente que não está em Clientes",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00222",
+          "P00249",
+          "P00618",
+          "P01297",
+          "P01515",
+          "P01583",
+          "P01805",
+          "P01902",
+          "P02038",
+          "P02052",
+          "P02068",
+          "P02499",
+          "P02542",
+          "P02593",
+          "P02750",
+          "P02808",
+          "P02838",
+          "P02886",
+          "P02996",
+          "P03036"
+        ]
+      }
     },
     {
       "code": "value_mismatch",
       "columns": [
         "pagamentos.valor",
         "itens.quantidade",
-        "itens.preco_unitario"
+        "itens.preco_unitario",
+        "itens.desconto_pct"
       ],
       "count": 18,
       "total": 3975,
-      "message": "Pagamentos com valor diferente do pedido"
+      "message": "Pagamentos com valor diferente da soma de Itens",
+      "effect": "total",
+      "rows": {
+        "label": "Pagamento",
+        "values": [
+          "G00227",
+          "G00582",
+          "G00718",
+          "G00722",
+          "G01044",
+          "G01275",
+          "G01464",
+          "G01495",
+          "G02308",
+          "G02452",
+          "G02624",
+          "G02866",
+          "G03336",
+          "G03383",
+          "G03470",
+          "G03650",
+          "G03698",
+          "G03790"
+        ]
+      }
     },
     {
       "code": "duplicate",
@@ -67,16 +335,25 @@
       ],
       "count": 12,
       "total": 3975,
-      "message": "Pedidos pagos duas vezes"
-    },
-    {
-      "code": "duplicate",
-      "columns": [
-        "clientes.cpf"
-      ],
-      "count": 9,
-      "total": 1209,
-      "message": "Clientes cadastrados duas vezes"
+      "message": "Pagamentos com pedido repetido",
+      "effect": "total",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P03024",
+          "P01594",
+          "P02340",
+          "P02864",
+          "P02895",
+          "P01373",
+          "P01792",
+          "P00223",
+          "P02250",
+          "P00445",
+          "P03196",
+          "P02935"
+        ]
+      }
     },
     {
       "code": "empty_values",
@@ -85,7 +362,33 @@
       ],
       "count": 320,
       "total": 4000,
-      "message": "Pedidos sem nota"
+      "message": "Pedidos sem nota",
+      "effect": "gap",
+      "rows": {
+        "label": "Pedido",
+        "values": [
+          "P00007",
+          "P00022",
+          "P00030",
+          "P00042",
+          "P00043",
+          "P00048",
+          "P00070",
+          "P00078",
+          "P00086",
+          "P00088",
+          "P00089",
+          "P00095",
+          "P00099",
+          "P00115",
+          "P00135",
+          "P00141",
+          "P00171",
+          "P00195",
+          "P00205",
+          "P00209"
+        ]
+      }
     },
     {
       "code": "different_spelling",
@@ -94,7 +397,33 @@
       ],
       "count": 40,
       "total": 1209,
-      "message": "Mesma cidade escrita de formas diferentes"
+      "message": "Clientes com outra grafia em cidade, como “SAO PAULO”",
+      "effect": "gap",
+      "rows": {
+        "label": "Cliente",
+        "values": [
+          "C0010",
+          "C0023",
+          "C0065",
+          "C0066",
+          "C0079",
+          "C0092",
+          "C0139",
+          "C0146",
+          "C0167",
+          "C0174",
+          "C0184",
+          "C0203",
+          "C0206",
+          "C0227",
+          "C0238",
+          "C0239",
+          "C0307",
+          "C0312",
+          "C0339",
+          "C0398"
+        ]
+      }
     }
   ],
   "next_steps": [

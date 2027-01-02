@@ -10,6 +10,7 @@ import { useAuth } from "@/components/auth-provider"
 import { BlockActions } from "@/components/report/block-actions"
 import { ChatPanel, SignInToAsk } from "@/components/report/chat-panel"
 import { FindingChart } from "@/components/report/charts/finding-chart"
+import { ReportBar } from "@/components/report/report-bar"
 import { ReportView } from "@/components/report/report-view"
 import { ReportWriting } from "@/components/report/report-writing"
 import { ShareStrip } from "@/components/report/share-strip"
@@ -17,6 +18,7 @@ import { SiteHeader } from "@/components/site-header"
 import { prefersReducedMotion } from "@/lib/motion"
 import { deleteOriginals, loadOriginals } from "@/lib/originals"
 import { hasTokens, reveal, revealAll } from "@/lib/real-names"
+import { reportParts } from "@/lib/report-health"
 import { formatDay, formatMoment, request, RequestError, type ReportDetail } from "@/lib/reports"
 import { cn } from "@/lib/utils"
 
@@ -52,7 +54,12 @@ export default function ReportPage() {
     mutationFn: ({ path = "", method = "POST", body }: Change) =>
       request<ReportDetail>(`${url}${path}`, method, body),
     onMutate: () => setNotice(""),
-    onSuccess: (next) => withTransition(() => client.setQueryData(key, next)),
+    onSuccess: (next, { toTop }) =>
+      withTransition(() => {
+        client.setQueryData(key, next)
+        // Inside the transition, or it would cancel the scroll.
+        if (toTop) window.scrollTo({ top: 0, behavior: "instant" })
+      }),
     onError: (error) => setNotice(error.message),
   })
   const { mutate } = change
@@ -161,6 +168,7 @@ export default function ReportPage() {
   return (
     <Page
       aside={chatOpen}
+      parts={reportParts(shown)}
       actions={
         <>
           {report.can_undo ? (
@@ -179,7 +187,7 @@ export default function ReportPage() {
           {report.is_public ? null : (
             <HeaderButton
               disabled={change.isPending}
-              onClick={() => mutate({ method: "PATCH", body: { is_public: true } })}
+              onClick={() => mutate({ method: "PATCH", body: { is_public: true }, toTop: true })}
             >
               Compartilhar
             </HeaderButton>
@@ -264,7 +272,13 @@ export default function ReportPage() {
   )
 }
 
-type Change = { path?: string; method?: string; body?: unknown }
+type Change = {
+  path?: string
+  method?: string
+  body?: unknown
+  /** What changes is at the start of the page, and the reader may be far from it. */
+  toTop?: boolean
+}
 
 /** Blocks slide to their new place instead of jumping. */
 function withTransition(update: () => void) {
@@ -273,6 +287,7 @@ function withTransition(update: () => void) {
 }
 
 function Page({
+  parts,
   actions,
   strip,
   aside = false,
@@ -280,6 +295,8 @@ function Page({
 }: {
   /** The chat is open: leave room for it. */
   aside?: boolean
+  /** For the index, when there is a report to show. */
+  parts?: { id: string; label: string }[]
   actions?: ReactNode
   strip?: ReactNode
   children: ReactNode
@@ -288,14 +305,8 @@ function Page({
     <div className={cn(aside && "max-lg:pb-[80svh] lg:pr-100 print:p-0")}>
       <div className="print:hidden">
         <SiteHeader />
-        {actions ? (
-          <div role="toolbar" aria-label="Relatório" className="border-b border-border">
-            <div className="mx-auto flex h-11 max-w-[44.5rem] items-center justify-between gap-5 overflow-x-auto whitespace-nowrap px-5 text-sm sm:justify-end">
-              {actions}
-            </div>
-          </div>
-        ) : null}
       </div>
+      {parts ? <ReportBar parts={parts} actions={actions} aside={aside} /> : null}
       {strip}
       <main className="py-12 pb-24 sm:py-16 print:py-0">{children}</main>
     </div>

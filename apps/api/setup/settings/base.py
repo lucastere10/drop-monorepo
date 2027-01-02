@@ -173,24 +173,14 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 _LLM_PRIMARY_REF = "openai:gpt-5.6-luna"
 
 
-def _llm_use(env_name: str, max_tokens: int | None = None) -> dict[str, Any]:
+def _llm_use(env_name: str) -> dict[str, Any]:
     provider, model = parse_model_ref(os.getenv(env_name, "") or _LLM_PRIMARY_REF)
-    entry: dict[str, Any] = {
-        "provider": provider,
-        "model": model,
-    }
-    if max_tokens is not None:
-        entry["max_tokens"] = max_tokens
-    return entry
+    return {"provider": provider, "model": model}
 
 
 LLM_CONFIG = {
     "uses": {
-        "overview": _llm_use("LLM_OVERVIEW", 2048),
-        "insights": _llm_use("LLM_INSIGHTS", 4096),
-        "chat": _llm_use("LLM_CHAT", 2048),
-        "charts": _llm_use("LLM_CHARTS", 2048),
-        # No limit here: the thinking of the model counts, and a cut answer is not valid JSON.
+        # No limit of tokens: the thinking of the model counts, and a cut answer is not valid JSON.
         "report": _llm_use("LLM_REPORT"),
         "report_chat": _llm_use("LLM_REPORT_CHAT"),
     },
@@ -212,7 +202,6 @@ RATE_LIMIT_MAGIC_LINK_PER_HOUR = int(os.getenv("RATE_LIMIT_MAGIC_LINK_PER_HOUR",
 RATE_LIMIT_ANON_UPLOAD_PER_HOUR = int(os.getenv("RATE_LIMIT_ANON_UPLOAD_PER_HOUR", "10"))
 RATE_LIMIT_AUTH_UPLOAD_PER_HOUR = int(os.getenv("RATE_LIMIT_AUTH_UPLOAD_PER_HOUR", "30"))
 RATE_LIMIT_AI_JOBS_PER_HOUR = int(os.getenv("RATE_LIMIT_AI_JOBS_PER_HOUR", "40"))
-RATE_LIMIT_INTEREST_PER_HOUR = int(os.getenv("RATE_LIMIT_INTEREST_PER_HOUR", "5"))
 # Without an account nobody pays for the AI. The last one is for all visitors together, reports and
 # questions: at about US$ 0.003 each, it holds the cost of a day near one dollar.
 ANONYMOUS_QUESTIONS_PER_REPORT = int(os.getenv("ANONYMOUS_QUESTIONS_PER_REPORT", "10"))

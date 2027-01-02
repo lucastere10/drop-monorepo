@@ -9,6 +9,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from accounts.models import ActionCost, User
 from core.models import ProtectedUpload, Report
 from core.services.cleanup import cleanup_expired_uploads
+from core.services.findings.engine import Analysis
 from core.services.report import check, template
 from core.services.report.compose import compose
 from core.services.report.facts import Aliases, fill, show
@@ -64,6 +65,8 @@ def finding(**changes):
         **changes,
     }
 
+
+HEALTH = {"grade": "A", "reason": "Nada errado.", "passed": [], "not_checked": []}
 
 GOOD = {
     "manchete": "Entregas lentas vêm com notas menores",
@@ -266,6 +269,8 @@ def test_an_upload_becomes_a_report_with_no_other_request(vaga_lume, ai):
     follows_contract("report", report.content)
     assert report.written_by_ai and report.title == "O que os dados mostram"
     assert len(report.content["quality"]) == 7
+    assert report.content["health"]["hidden"] == 0
+    assert report.content["overview"]["figures"][0]["value"] == 2887463.47
     assert len(report.candidates["findings"]) > len(report.content["findings"]) == 3
     body = client.get(f"/api/reports/{report.id}/").json()
     assert body["status"] == "ready" and body["content"] == report.content
@@ -298,7 +303,7 @@ def test_gives_the_credits_back_when_the_ai_did_not_write(db, ai, monkeypatch):
     before = user.credit_account.balance
     monkeypatch.setattr(
         "core.services.findings.analyze",
-        lambda *a: type("A", (), {"findings": [finding()], "quality": [], "tests": 1})(),
+        lambda *a: Analysis([finding()], [], 1, HEALTH),
     )
     ai.answers = [RuntimeError("down")]
     report = make(client)
@@ -338,7 +343,7 @@ def test_a_summary_keeps_its_numbers_when_their_block_leaves(db, ai, monkeypatch
     other = finding(id="threshold:a>b")
     monkeypatch.setattr(
         "core.services.findings.analyze",
-        lambda *a: type("A", (), {"findings": [finding(), other], "quality": [], "tests": 1})(),
+        lambda *a: Analysis([finding(), other], [], 1, HEALTH),
     )
     second = {"achado": "F2", "titulo": "Outro", "texto": "Outro texto."}
     ai.answers = [{**GOOD, "blocos": [*GOOD["blocos"], second]}]
@@ -357,6 +362,10 @@ def test_the_link_shows_only_the_report(vaga_lume):
     visitor = APIClient()
     shared = visitor.get(f"/api/share/reports/{token}/")
     assert set(shared.json()) == {"title", "source", "content", "created_at"}
+    follows_contract("report", shared.json()["content"])
+    # Which rows have a problem is for who will correct them.
+    assert any("rows" in issue for issue in client.get(url).json()["content"]["quality"])
+    assert not any("rows" in issue for issue in shared.json()["content"]["quality"])
     assert visitor.get(url).status_code == 404
     assert client.patch(url, {"is_public": False}, format="json").json()["share_token"] == ""
     assert visitor.get(f"/api/share/reports/{token}/").status_code == 404

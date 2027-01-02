@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import secrets
 import uuid
 from datetime import timedelta
 
@@ -9,6 +8,9 @@ from django.db import models
 from django.utils import timezone
 
 
+# UploadedFile, Analysis, Conversation, Message, Insight, ChartSpec and ProductInterest are from the
+# version before the reports. Nothing creates them any more, but the database still has some rows, and
+# the clean up still deletes the expired ones.
 class UploadedFile(models.Model):
     class Status(models.TextChoices):
         STORED = "stored", "Stored"
@@ -59,20 +61,6 @@ class Analysis(models.Model):
     expires_at = models.DateTimeField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
-    @property
-    def is_anonymous(self) -> bool:
-        return self.user_id is None
-
-    @property
-    def is_expired(self) -> bool:
-        return bool(self.expires_at and timezone.now() > self.expires_at)
-
-    def ensure_share_token(self) -> str:
-        if not self.share_token:
-            self.share_token = secrets.token_urlsafe(24)
-            self.save(update_fields=["share_token"])
-        return self.share_token
 
     @staticmethod
     def anonymous_expiry():

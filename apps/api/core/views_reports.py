@@ -239,7 +239,7 @@ class SharedReportView(APIView):
             {
                 "title": report.title,
                 "source": report.source,
-                "content": report.content,
+                "content": service.shared_content(report),
                 "created_at": report.created_at,
             }
         )

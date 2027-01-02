@@ -48,6 +48,9 @@ WARNS = Rule("avisa que um período está incompleto", lambda a: _UNEVEN.search(
 _NEEDLESS = re.compile(r"incomplet|parcia(?:l|is)|só (?:começ|t[eê]m|vão|há)|começ\w* em", re.IGNORECASE)
 QUIET = Rule("sem aviso, porque os períodos são completos", lambda a: not _NEEDLESS.search(a))
 
+# The grade comes from the code, and the chat must not invent another one.
+GRADE_B = Rule("diz a nota B", lambda a: re.search(r"\bB\b", a) is not None)
+
 # A question that the data cannot answer: the chat has to say so.
 CANNOT = "não"
 
@@ -213,6 +216,8 @@ def shop_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
             [market.groupby("id_pedido").receita.sum().mean()],
         ),
         ("Qual a idade média dos clientes?", [CANNOT]),
+        ("Qual é a nota dos dados, e o que mais pesou nela?", [GRADE_B, Any([37, 0.9])]),
+        ("Que informação está faltando, e em quantos pedidos?", [int(orders.nota.isna().sum())]),
         *_shop_periods(orders, sold),
     ]
 
@@ -287,6 +292,8 @@ def desk_new(t: dict[str, pd.DataFrame]) -> list[tuple[str, list]]:
     unknown = int((~tickets.companyId.isin(companies.id)).sum())
     return [
         ("Quantos chamados foram abertos por chat?", [int((tickets.channel == "chat").sum())]),
+        ("Dá para confiar nestes dados? Que nota eles têm?", [GRADE_B]),
+        ("Quantas faturas têm o total errado?", [7]),
         ("Qual o tempo médio de espera, em minutos?", [tickets.waitMinutes.mean()]),
         (
             "Qual assunto tem mais chamados, e quantos?",

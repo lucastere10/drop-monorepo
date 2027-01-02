@@ -19,7 +19,7 @@ import { drawPoints } from "./point-chart"
 
 const DRAW: Record<
   ChartType,
-  (chart: FindingChartData, width: number) => Drawing
+  (chart: FindingChartData, width: number, short?: boolean) => Drawing
 > = {
   strip: drawPoints,
   scatter: drawPoints,
@@ -45,14 +45,17 @@ const NAMES: Record<ChartType, string> = {
 /** The drawing of one finding. The title and the text belong to whoever shows it. */
 export function FindingChart({
   chart,
+  short = false,
   className,
 }: {
   chart: FindingChartData
+  /** A lower line, for context and not for the finding itself. */
+  short?: boolean
   className?: string
 }) {
   const draw = useCallback(
-    (width: number) => DRAW[chart.type](chart, width),
-    [chart]
+    (width: number) => DRAW[chart.type](chart, width, short),
+    [chart, short]
   )
   const table = useMemo(() => tableOf(chart), [chart])
   const marks = chart.marks.map((mark) => mark.label).join(", ")
