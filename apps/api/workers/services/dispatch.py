@@ -5,7 +5,6 @@ import logging
 from django.db import transaction
 
 from accounts.services.credits import debit
-from core.models import Analysis
 from workers.models import Job
 from workers.services.lifecycle import fail_job
 from workers.services.queue import get_queue
@@ -20,12 +19,10 @@ def enqueue_job(
     job_type: str,
     payload: dict,
     credit_action: str,
-    analysis: Analysis | None = None,
     charge: bool = True,
 ) -> Job:
     job = Job.objects.create(
         user=user,
-        analysis=analysis,
         job_type=job_type,
         payload=payload,
         credit_action=credit_action or "",

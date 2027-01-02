@@ -15,7 +15,7 @@ Monorepo: API Django (`apps/api`) + web Next.js (`apps/web`).
 
 ```powershell
 copy .env.example .env
-# OPENAI_API_KEY / GEMINI_API_KEY — necessários para overview, chat, insights
+# OPENAI_API_KEY / GEMINI_API_KEY — necessários para o texto do relatório e a conversa
 
 make dev
 ```

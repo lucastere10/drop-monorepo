@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     qc.setQueryData(["auth", "me"], null)
     await qc.invalidateQueries({ queryKey: ["auth"] })
     await qc.invalidateQueries({ queryKey: ["credits"] })
-    await qc.invalidateQueries({ queryKey: ["analyses"] })
+    await qc.invalidateQueries({ queryKey: ["reports"] })
   }, [qc])
 
   const refresh = useCallback(async () => {

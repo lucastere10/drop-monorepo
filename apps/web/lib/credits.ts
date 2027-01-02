@@ -1,4 +1,4 @@
-/** Below this, insights (the costliest live action) may fail. */
+/** A new report costs 6. Below this, the next one may fail. */
 export const LOW_CREDITS_THRESHOLD = 10
 
 export const LOW_CREDITS_DISMISS_KEY = "drop.lowCreditsDismissedBalance"

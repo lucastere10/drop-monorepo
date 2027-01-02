@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  Database,
   FileUp,
   PanelLeftClose,
   PanelLeftOpen,
@@ -22,7 +21,6 @@ import { cn } from "@/lib/utils"
 const NAV = [
   { href: "/dashboard", label: "Novo", Icon: FileUp },
   { href: "/analyses", label: "Relatórios", Icon: FileText },
-  { href: "/datasets", label: "Datasets", Icon: Database },
   { href: "/admin", label: "Admin", Icon: Shield, staffOnly: true },
 ]
 

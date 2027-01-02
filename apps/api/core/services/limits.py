@@ -9,7 +9,7 @@ from core.models import RateLimitEvent
 from setup.http import visitor_key
 from workers.models import Job
 
-AI_JOB_TYPES = ("ai_overview", "ai_insights", "ai_chat", "ai_charts", "ai_report", "ai_report_chat")
+AI_JOB_TYPES = ("ai_report", "ai_report_chat")
 
 RATE_LIMIT_MESSAGE = "Muitas solicitações. Tente mais tarde."
 
@@ -51,14 +51,6 @@ def check_upload(request) -> None:
         scope="anon_upload",
         key=visitor_key(request),
         limit=int(settings.RATE_LIMIT_ANON_UPLOAD_PER_HOUR),
-    )
-
-
-def check_interest(request) -> None:
-    check_and_hit(
-        scope="interest",
-        key=visitor_key(request),
-        limit=int(settings.RATE_LIMIT_INTEREST_PER_HOUR),
     )
 
 

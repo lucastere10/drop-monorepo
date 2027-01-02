@@ -227,7 +227,7 @@ def test_limits_of_the_plan_count_all_tables_together(visitor, owner, user, sett
     assert send(visitor, big).json()["code"] == "file_too_large"
 
 
-def test_hourly_limit_is_shared_with_the_upload_of_one_file(visitor, settings):
+def test_hourly_limit_of_a_visitor(visitor, settings):
     settings.RATE_LIMIT_ANON_UPLOAD_PER_HOUR = 2
     RateLimitEvent.objects.create(scope="anon_upload", key="127.0.0.1")
     assert send(visitor, people()).status_code == 201
@@ -235,12 +235,12 @@ def test_hourly_limit_is_shared_with_the_upload_of_one_file(visitor, settings):
     assert (resp.status_code, resp.json()["code"]) == (429, "rate_limited")
 
 
-def test_an_upload_costs_the_same_as_before(owner, user, storage):
+def test_what_an_upload_costs(owner, user, storage):
     account = user.credit_account
     before = account.balance
     assert send(owner, people()).status_code == 201
     account.refresh_from_db()
-    # 1 for the upload and 5 for the text, as an upload of one file costs.
+    # 1 for the upload and 5 for the text.
     assert account.balance == before - 6
 
     account.balance = 0
