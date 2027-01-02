@@ -12,7 +12,11 @@ import {
 } from "./format"
 import { linear, textWidth, ticks } from "./scale"
 
-export function drawLine(chart: FindingChart, width: number): Drawing {
+export function drawLine(
+  chart: FindingChart,
+  width: number,
+  short = false
+): Drawing {
   const points = chart.data
     .map((point) => ({
       date: String(point.x),
@@ -23,7 +27,9 @@ export function drawLine(chart: FindingChart, width: number): Drawing {
     .sort((a, b) => a.day - b.day)
   const monthly = isMonthly(points.map((point) => point.date))
   const values = points.map((point) => point.value)
-  const height = Math.round(Math.min(300, Math.max(230, width * 0.44)))
+  const height = short
+    ? 180
+    : Math.round(Math.min(300, Math.max(230, width * 0.44)))
   const bottom = height - 28
   const marks = chart.marks.filter((mark) => mark.axis === "x")
   const top = marks.length ? 34 : 20
@@ -31,7 +37,7 @@ export function drawLine(chart: FindingChart, width: number): Drawing {
   const yTicks = ticks(
     Math.min(0, ...values),
     Math.max(...values),
-    4,
+    short ? 2 : 4,
     values.every(Number.isInteger)
   )
   const left =
@@ -45,7 +51,7 @@ export function drawLine(chart: FindingChart, width: number): Drawing {
   // The numbers worth reading without a pointer: both sides of the change, and the ends.
   const change = points.findIndex((point) => point.highlight)
   const last = points.length - 1
-  const named: { index: number; anchor: "start" | "end" }[] = [
+  const named: { index: number; anchor: "start" | "middle" | "end" }[] = [
     change > 0
       ? { index: change - 1, anchor: "end" }
       : { index: 0, anchor: "start" },
@@ -53,6 +59,29 @@ export function drawLine(chart: FindingChart, width: number): Drawing {
   ]
   if (change > 0 && x(points[last].day) - x(points[change].day) > 90) {
     named.push({ index: change, anchor: "start" })
+  }
+  // Nothing changed at a date: the highlights are the values worth naming, such as the highest.
+  if (change === 0) {
+    points.slice(1, last).forEach((point, i) => {
+      const clear = [points[0], points[last]].every(
+        (end) => Math.abs(x(end.day) - x(point.day)) > 140
+      )
+      if (point.highlight && clear) named.push({ index: i + 1, anchor: "middle" })
+    })
+  }
+  /**
+   * Where a number goes. In a low chart the line would cross one above a valley, so that one goes
+   * below, and a rule is never behind it: on paper the number has no halo.
+   */
+  const labelY = (index: number) => {
+    const at = y(values[index])
+    if (!short) return at - 10
+    const beside = [values[index - 1], values[index + 1]].filter((value) => value !== undefined)
+    const usual = beside.reduce((sum, value) => sum + value, 0) / beside.length
+    const below = usual > values[index] && bottom - at > 44
+    const text = at + (below ? 20 : -10)
+    const rule = yTicks.map(y).find((line) => line > text - 14 && line < text + 4)
+    return rule === undefined ? text : below ? rule + 16 : rule - 6
   }
   const path = (from: number, to: number) =>
     points
@@ -125,7 +154,7 @@ export function drawLine(chart: FindingChart, width: number): Drawing {
           {change > 0 && <path d={path(0, change + 1)} stroke="var(--quiet)" />}
           <path
             d={path(Math.max(change, 0), points.length)}
-            stroke="var(--accent-mark)"
+            stroke={short ? "var(--ink)" : "var(--accent-mark)"}
           />
         </g>
         {active !== null && points[active] && (
@@ -161,9 +190,15 @@ export function drawLine(chart: FindingChart, width: number): Drawing {
             key={index}
             x={
               x(points[index].day) +
-              (index === last ? 4 : index === 0 ? 0 : anchor === "end" ? -8 : 8)
+              (index === last
+                ? 4
+                : index === 0 || anchor === "middle"
+                  ? 0
+                  : anchor === "end"
+                    ? -8
+                    : 8)
             }
-            y={y(points[index].value) - 10}
+            y={labelY(index)}
             anchor={anchor}
           >
             {formatShort(points[index].value, chart.y.format)}

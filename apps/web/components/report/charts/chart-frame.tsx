@@ -324,7 +324,7 @@ export function KeyValue({
 }: {
   x: number
   y: number
-  anchor: "start" | "end"
+  anchor: "start" | "middle" | "end"
   children: ReactNode
 }) {
   return (

@@ -2,9 +2,11 @@ import type { Metadata } from "next"
 
 import { FindingChart } from "@/components/report/charts/finding-chart"
 import { PrintButton } from "@/components/report/print-button"
+import { ReportBar } from "@/components/report/report-bar"
 import { ReportView } from "@/components/report/report-view"
 import { SiteHeader } from "@/components/site-header"
 import type { Report } from "@/lib/contracts"
+import { reportParts } from "@/lib/report-health"
 
 // A copy of contracts/examples/report.json: see scripts/sync-example.mjs.
 import example from "./report.json"
@@ -21,6 +23,7 @@ export default function ExampleReportPage() {
       <div className="print:hidden">
         <SiteHeader rightExtra={<PrintButton />} />
       </div>
+      <ReportBar parts={reportParts(example as Report)} />
       <main className="py-12 sm:py-16 print:py-0">
         <ReportView
           report={example as Report}
